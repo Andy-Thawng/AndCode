@@ -1,0 +1,67 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+import { NavLink, Link, useLocation } from 'react-router-dom'
+import { House, BookOpen, BrainCircuit, RotateCcw, ClipboardList, FlaskConical, ChartNoAxesCombined, Settings, CodeXml, Wifi, WifiOff, ChevronRight, DownloadCloud } from 'lucide-react'
+import { useProfile } from '../storage/ProfileContext'
+import { usePwa } from '../pwa/PwaContext'
+import { DEFAULT_PREFERENCES, resolveAppearance } from '../domain/preferences'
+
+export const nav=[
+ {to:'/',name:'Home',icon:House},{to:'/learn',name:'Learn',icon:BookOpen},{to:'/practice',name:'Practice',icon:BrainCircuit},
+ {to:'/review',name:'Review',icon:RotateCcw},{to:'/exams',name:'Exams',icon:ClipboardList},
+ {to:'/lab',name:'Lab',icon:FlaskConical},{to:'/progress',name:'Progress',icon:ChartNoAxesCombined},{to:'/settings',name:'Settings',icon:Settings}
+]
+function Brand(){return <Link to="/" className="brand"><span className="brand-icon"><CodeXml size={24} strokeWidth={2.5}/></span><div><strong>And<span>Code</span></strong><small>ITPEC FE Preparation</small></div></Link>}
+export function Shell({children}:{children:ReactNode}){
+  const {profile,loading,error,retry}=useProfile()
+  const pwa=usePwa()
+  const path=useLocation()
+  const main=useRef<HTMLElement>(null)
+  const previous=useRef(path.pathname)
+  const prefs=profile?.preferences??DEFAULT_PREFERENCES
+  useEffect(()=>{
+    const query=matchMedia('(prefers-color-scheme: dark)')
+    const apply=()=>{
+      const root=document.documentElement
+      root.dataset.palette=prefs.palette
+      root.dataset.appearance=resolveAppearance(prefs,query.matches)
+      root.dataset.reduceMotion=prefs.reducedMotion?'true':'false'
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(root).getPropertyValue('--bg').trim())
+    }
+    apply();query.addEventListener('change',apply);return()=>query.removeEventListener('change',apply)
+  },[prefs.palette,prefs.appearance,prefs.reducedMotion])
+  useEffect(()=>{
+    const item=nav.find(n=>n.to===path.pathname)
+    document.title=(item?.name??'Page not found')+' · AndCode'
+    if(previous.current!==path.pathname){window.scrollTo(0,0);main.current?.focus();previous.current=path.pathname}
+  },[path.pathname])
+  return <>
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <aside className="sidebar">
+      <Brand/>
+      <nav aria-label="Main navigation" className="sidebar-nav">
+        {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20}/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15}/></NavLink>)}
+      </nav>
+      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.0.0</small></div>
+    </aside>
+    <div className="workspace">
+      <header className="topbar">
+        <div className="mobile-brand"><Brand/></div>
+        <span className="desktop-context">ITPEC FE Preparation</span>
+        <div className="topbar-actions">
+          <span className="connection-label" title={pwa.online?'Network available':'Offline'}>{pwa.online?<Wifi size={18}/>:<WifiOff size={18}/>}<span>{pwa.online?'Online':'Offline'}</span></span>
+          <Link to="/settings" className="icon-button" aria-label="Settings"><Settings size={21}/></Link>
+        </div>
+      </header>
+      <main id="main-content" className="main" ref={main} tabIndex={-1}>
+        {pwa.update&&<div className="update-banner" role="status"><DownloadCloud size={21}/><span>Application update available.</span><button className="button secondary small" onClick={()=>void pwa.applyUpdate()}>Apply update</button></div>}
+        {error&&<div className="error-banner" role="alert">{error} <button className="button secondary small" onClick={retry}>Retry</button></div>}
+        {loading&&<div className="sr-only" role="status">Opening local storage.</div>}
+        {children}
+      </main>
+      <footer className="main-footer">AndCode <span>·</span> Designed and developed by Andy</footer>
+    </div>
+    <nav aria-label="Mobile navigation" className="tabbar">
+      {nav.slice(0,5).map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'tab-item'+(isActive?' active':'')}><n.icon size={21}/><span>{n.name}</span></NavLink>)}
+    </nav>
+  </>
+}
