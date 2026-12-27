@@ -11,7 +11,7 @@ import {useStudy} from '../storage/StudyContext'
 import {actExam,startExam,remainingSeconds,clockLabel,type ExamAction} from '../storage/examRepository'
 import {SessionList,StudyWarning,ProgressLine} from '../components/StudyControls'
 export function Exams(){
- const {sessions,loading,error,commit}=useStudy(),navigate=useNavigate(),[selected,setSelected]=useState<MiniPlanId>('a5'),[confirm,setConfirm]=useState(false),[busy,setBusy]=useState(false),[problem,setProblem]=useState('')
+ const {sessions,loading,error,commit,profileId}=useStudy(),navigate=useNavigate(),[selected,setSelected]=useState<MiniPlanId>('a5'),[confirm,setConfirm]=useState(false),[busy,setBusy]=useState(false),[problem,setProblem]=useState('')
  const plan=miniPlan(selected)!,count=eligible({...defaultFilters,subject:plan.subject}).length
  const active=sessions.find(s=>s.kind!=='learn'&&unfinished(s))
  const history=sessions.filter((s):s is ExamSession=>s.kind==='exam'&&s.status==='completed')
@@ -21,7 +21,7 @@ export function Exams(){
  <div className="exam-setup-facts"><span><ListChecks size={18}/> {plan.count} questions</span><span><Clock size={18}/> {plan.seconds/60} minutes</span><span>{count} available</span></div>
  <p>Answer order is shuffled and saved. Change choices, flag items and revisit questions until submission. No hints or feedback during the timer. Time continues if you leave or refresh.</p>
  {active&&<Notice>Finish or resume your unfinished practice, review or timed session before starting another.</Notice>}{(error||problem)&&<p className="error-banner" role="alert">{error||problem}</p>}
- {!confirm?<button className="button primary" disabled={loading||busy||!!error||!!active||count<plan.count} onClick={()=>setConfirm(true)}>Prepare timed test</button>:<div className="lesson-feedback"><strong>Ready to start?</strong><p>The {plan.seconds/60}-minute timer begins immediately and cannot be paused. Unanswered items count as incorrect in the total score.</p><div className="button-row"><button className="button secondary" onClick={()=>setConfirm(false)} disabled={busy}>Cancel</button><button className="button primary" disabled={busy||loading||!!active||!!error||count<plan.count} onClick={async()=>{setBusy(true);setProblem('');try{const s=await startExam(selected);commit(s);navigate('/exams/session/'+s.id)}catch(e){setProblem(e instanceof Error?e.message:'Could not start timed practice.')}finally{setBusy(false)}}}>Start timed test</button></div></div>}
+ {!confirm?<button className="button primary" disabled={loading||busy||!!error||!!active||count<plan.count} onClick={()=>setConfirm(true)}>Prepare timed test</button>:<div className="lesson-feedback"><strong>Ready to start?</strong><p>The {plan.seconds/60}-minute timer begins immediately and cannot be paused. Unanswered items count as incorrect in the total score.</p><div className="button-row"><button className="button secondary" onClick={()=>setConfirm(false)} disabled={busy}>Cancel</button><button className="button primary" disabled={busy||loading||!!active||!!error||count<plan.count} onClick={async()=>{setBusy(true);setProblem('');try{const s=await startExam(selected,undefined,undefined,profileId);commit(s);navigate('/exams/session/'+s.id)}catch(e){setProblem(e instanceof Error?e.message:'Could not start timed practice.')}finally{setBusy(false)}}}>Start timed test</button></div></div>}
  </Panel>
  {history.length>0&&<Panel><h2>Timed test history</h2><div className="lesson-list">{history.map(s=>{const r=results(s);return <Link key={s.id} to={'/exams/session/'+s.id} className="lesson-row"><div><strong>{miniPlan(s.planId)?.title} · {r.correct} / {r.total} correct</strong><p>{new Date(s.endedAt!).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})} · {s.finishReason==='expired'?'Time expired':'Submitted'}</p></div><Status>Results</Status></Link>})}</div></Panel>}
  <Panel><h2>Full exam formats</h2><p>Unavailable until the reviewed item bank and verified exam rules support complete simulations.</p><div className="subject-grid">{examPlans.map(e=><div key={e.subject} className="lab-number"><span>{e.title} · Planned</span><strong>{e.questions} questions</strong><p>{e.minutes} minutes · {e.description}</p></div>)}</div><p>Combined full mock and past-paper simulation remain planned.</p></Panel>
@@ -35,7 +35,7 @@ function ActiveExam({s}:{s:ExamSession}){
  async function run(action:ExamAction){
   if(lock.current)return
   lock.current=true;setBusy(true);setProblem('')
-  try{commit(await actExam(s.id,s.revision,action));if(action.type==='goto')setConfirm(false)}catch(e){setProblem(e instanceof Error?e.message:'Unable to save test.')}finally{lock.current=false;setBusy(false)}
+  try{commit(await actExam(s.id,s.revision,action,undefined,undefined,s.profileId));if(action.type==='goto')setConfirm(false)}catch(e){setProblem(e instanceof Error?e.message:'Unable to save test.')}finally{lock.current=false;setBusy(false)}
  }
  const disabled=busy||expired
  return <><PageHeading title="Timed pilot test" description={miniPlan(s.planId)?.title}/><StudyWarning/>
@@ -59,5 +59,5 @@ export function ExamSessionPage(){
  const {sessionId}=useParams(),{sessions,loading,error}=useStudy(),s=sessions.find((v):v is ExamSession=>v.kind==='exam'&&v.id===sessionId)
  if(loading)return <Panel><p role="status">Opening timed session…</p></Panel>
  if(!s)return <Panel><EmptyState icon={GraduationCap} title="Timed session unavailable" description={error??'The saved timed session was not found.'} action={<Link className="button secondary" to="/exams">Back to exams</Link>}/></Panel>
- return s.status==='completed'?<ExamResults s={s}/>:<>{error&&<Notice>{error}</Notice>}<ActiveExam key={s.id} s={s}/></>
+ return s.status==='completed'?<ExamResults s={s}/>:<>{error&&<Notice>{error}</Notice>}<ActiveExam key={s.profileId+":"+s.id} s={s}/></>
 }

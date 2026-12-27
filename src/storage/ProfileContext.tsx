@@ -24,7 +24,7 @@ export function ProfileProvider({children}:{children:ReactNode}) {
     return()=>{active=false;subscription?.unsubscribe()}
   },[retryKey])
   async function save(patch:Partial<Preferences>){
-    const row=await updatePreferences(patch)
+    const row=await updatePreferences(patch,undefined,profile?.profileId)
     setProfile(old=>!old||row.revision>=old.revision?row:old)
   }
   return <Context.Provider value={{profile,error,loading,retry:()=>setRetryKey(n=>n+1),save}}>{children}</Context.Provider>

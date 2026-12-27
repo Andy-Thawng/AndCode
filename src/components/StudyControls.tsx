@@ -10,7 +10,7 @@ export function useSessionAction(){
  async function run(s:StudySession,a:Action,after?:()=>void){
   if(lock.current)return
   lock.current=true;setBusy(true);setError('')
-  try{commit(await act(s.id,s.revision,a));after?.()}catch(e){setError(e instanceof Error?e.message:'Study state could not be saved. Try again.') }
+  try{commit(await act(s.id,s.revision,a,undefined,s.profileId));after?.()}catch(e){setError(e instanceof Error?e.message:'Study state could not be saved. Try again.') }
   finally{lock.current=false;setBusy(false)}
  }
  return {busy,error,run}

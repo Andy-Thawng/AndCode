@@ -4,6 +4,7 @@ import { useProfile } from '../storage/ProfileContext'
 import { usePwa } from '../pwa/PwaContext'
 import { createBackup, parseBackup, restoreBackup, markExported, openProfile, type FoundationBackup } from '../storage/database'
 import { palettes, preferenceSchema, type Preferences } from '../domain/preferences'
+import { FullBackupPanel } from '../components/FullBackupPanel'
 import { PageHeading, Panel, Notice, ExternalLink } from '../components/UI'
 function SettingsRow({icon:Icon,title,description}:{icon:typeof Target,title:string,description?:string}){
  return <div className="settings-title"><span className="feature-icon"><Icon size={21}/></span><div><h2>{title}</h2>{description&&<p>{description}</p>}</div></div>
@@ -92,11 +93,13 @@ export function Settings(){
  </Panel>
  <Panel className="settings-panel">
   <SettingsRow icon={HardDrive} title="Local data" description="Your settings, pilot study records and bookmarks are stored on this device, not in the cloud."/>
-  <p className="storage-info">{storageInfo}</p><p className="helper-text">Clearing site data or browser eviction can remove local records. Back up your settings regularly.</p>
+  <p className="storage-info">{storageInfo}</p><p className="helper-text">Clearing site data or browser eviction can remove local records. Back up your study data regularly.</p>
   <div className="button-row"><button className="button secondary" onClick={()=>void requestPersistence()}>Request persistent storage</button><button aria-label="Refresh storage status" className="icon-button" onClick={()=>void inspectStorage()}><RefreshCw size={18}/></button></div>
   <div className="divider"/>
-  <h3>Settings backup</h3><p className="helper-text">This backup contains settings only, not pilot study history, bookmarks or lab activity. Do not clear site data to update; full study backup/restore is planned.</p>
-  <p className="helper-text">Last export requested: {lastExport?new Date(lastExport).toLocaleString('en-GB',{timeZone:'Asia/Yangon'}):'Never'}</p>
+  <FullBackupPanel/>
+  <div className="divider"/>
+  <h3>Settings-only backup</h3><p className="helper-text">For compatibility with older versions: settings only, not study records. Use full study backup for recovery.</p>
+  <p className="helper-text">Last backup export requested (either scope): {lastExport?new Date(lastExport).toLocaleString('en-GB',{timeZone:'Asia/Yangon'}):'Never'}</p>
   <div className="button-row"><button className="button primary" disabled={busy} onClick={()=>void exportSettings()}><Download size={18}/> Export JSON</button>
   <button className="button secondary" disabled={busy} onClick={()=>fileRef.current?.click()}><Upload size={18}/> Import JSON</button>
   <input className="sr-only" type="file" ref={fileRef} tabIndex={-1} aria-label="Choose backup file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];if(file)void readFile(file)}}/></div>
@@ -109,6 +112,6 @@ export function Settings(){
   {pwa.installSupported&&!pwa.standalone?<button className="button primary" onClick={()=>void pwa.install()}>Install AndCode</button>:!pwa.standalone&&<p className="helper-text">On iPhone, open in Safari, tap Share, then Add to Home Screen. On desktop, use the browser install option if offered.</p>}
   <p className="helper-text">First load needs internet. Offline readiness means the foundation shell is cached; future content will have its own download status.</p>
  </Panel>
- <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.5.0 · Exam Engine (Phase 3.6)</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">Cloud synchronization and full study backup/restore are later milestones.</p></Panel>
+ <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.6.0 · Study Data Backup &amp; Restore (Phase 3.7)</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">Cloud synchronization remains a later milestone; full backups are manual and local.</p></Panel>
  </>
 }

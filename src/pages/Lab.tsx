@@ -1,3 +1,4 @@
+import {useProfile} from '../storage/ProfileContext'
 import {useRef,useState} from 'react'
 import {Link,useSearchParams} from 'react-router-dom'
 import {ArrowLeft,ArrowRight,Binary,Check,RotateCcw,Workflow} from 'lucide-react'
@@ -7,9 +8,9 @@ import {completeLab} from '../storage/labRepository'
 import {useLab} from '../storage/LabContext'
 import {ProgressLine} from '../components/StudyControls'
 function SaveActivity({id,descriptor}:{id:string,descriptor:LabDescriptor}){
- const {activities,loading,error}=useLab(),[busy,setBusy]=useState(false),[saved,setSaved]=useState(false),[problem,setProblem]=useState(''),lock=useRef(false)
+ const {profile}=useProfile(),{activities,loading,error}=useLab(),[busy,setBusy]=useState(false),[saved,setSaved]=useState(false),[problem,setProblem]=useState(''),lock=useRef(false)
  const recorded=saved||activities.some(a=>a.id===id)
- return <div className="lab-save"><p className="helper-text">Record a completed guided exercise separately from practice and exam scores.</p><button className="button secondary" disabled={recorded||loading||busy||!!error} onClick={async()=>{if(lock.current)return;lock.current=true;setBusy(true);setProblem('');try{await completeLab(id,descriptor);setSaved(true)}catch{setProblem('The exercise could not be recorded. Your calculation is still available.')}finally{setBusy(false);lock.current=false}}}>{recorded?<><Check size={17}/> Activity recorded</>:busy?'Recording…':'Record completed exercise'}</button>{(problem||error)&&<p role="alert">{problem||error}</p>}</div>
+ return <div className="lab-save"><p className="helper-text">Record a completed guided exercise separately from practice and exam scores.</p><button className="button secondary" disabled={recorded||loading||busy||!!error} onClick={async()=>{if(lock.current)return;lock.current=true;setBusy(true);setProblem('');try{await completeLab(id,descriptor,undefined,profile?.profileId);setSaved(true)}catch{setProblem('The exercise could not be recorded. Your calculation is still available.')}finally{setBusy(false);lock.current=false}}}>{recorded?<><Check size={17}/> Activity recorded</>:busy?'Recording…':'Record completed exercise'}</button>{(problem||error)&&<p role="alert">{problem||error}</p>}</div>
 }
 const examples=[{input:'45',from:10,to:2,label:'45 decimal → binary'},{input:'101101',from:2,to:10,label:'101101 binary → decimal'},{input:'3B',from:16,to:8,label:'3B hexadecimal → octal'}] as const
 function NumberLab(){

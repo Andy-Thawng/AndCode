@@ -40,9 +40,10 @@ export async function openProfile(database=db):Promise<LocalProfile> {
   })
 }
 // Patch validated fields against the latest committed data, rather than overwriting stale tabs.
-export async function updatePreferences(patch:Partial<Preferences>,database=db) {
+export async function updatePreferences(patch:Partial<Preferences>,database=db,expectedProfileId?:string) {
   return database.transaction('rw',database.profiles,async()=>{
     const row=validateProfile(await database.profiles.get('personal'))
+    if(expectedProfileId!==undefined&&row.profileId!==expectedProfileId)throw Error('Study data was replaced. Reopen the latest state.')
     const updated=validateProfile({...row,preferences:preferenceSchema.parse({...row.preferences,...patch}),revision:row.revision+1,updatedAt:new Date().toISOString()})
     await database.profiles.put(updated)
     return updated

@@ -11,7 +11,7 @@ import {useStudy} from '../storage/StudyContext'
 import {startPractice} from '../storage/studyRepository'
 import {ProgressLine,SessionList,StudyWarning,useSessionAction} from '../components/StudyControls'
 export function Practice(){
- const {sessions,loading,error,commit}=useStudy(),navigate=useNavigate(),[params]=useSearchParams()
+ const {sessions,loading,error,commit,profileId}=useStudy(),navigate=useNavigate(),[params]=useSearchParams()
  const initial=params.get('lesson')??'all'
  const [filters,setFilters]=useState<Filters>({...defaultFilters,lesson:(catalog?.pilots.some(p=>p.id===initial)?initial:'all')})
  const [count,setCount]=useState('5'),[busy,setBusy]=useState(false),[problem,setProblem]=useState('')
@@ -30,7 +30,7 @@ export function Practice(){
  <p role="status">{available} unique questions available.</p>
  {Number(count)>available&&<Notice>Not enough matching questions. Lower the requested number or change your filters.</Notice>}
  {active&&<Notice>Finish or resume your unfinished practice, review or timed session before starting another.</Notice>}{(error||problem)&&<div role="alert" className="error-banner">{error||problem}</div>}
- <button className="button primary" disabled={loading||busy||!!active||!!error||!Number.isInteger(Number(count))||Number(count)<1||Number(count)>available} onClick={async()=>{setBusy(true);setProblem('');try{const s=await startPractice(filters,Number(count));commit(s);navigate('/practice/session/'+s.id)}catch(e){setProblem(e instanceof Error?e.message:'Unable to start practice.')}finally{setBusy(false)}}}>Start pilot practice</button></Panel>
+ <button className="button primary" disabled={loading||busy||!!active||!!error||!Number.isInteger(Number(count))||Number(count)<1||Number(count)>available} onClick={async()=>{setBusy(true);setProblem('');try{const s=await startPractice(filters,Number(count),undefined,profileId);commit(s);navigate('/practice/session/'+s.id)}catch(e){setProblem(e instanceof Error?e.message:'Unable to start practice.')}finally{setBusy(false)}}}>Start pilot practice</button></Panel>
  {history.length>0&&<Panel><h2>Past practice sessions</h2><div className="lesson-list">{history.map(s=><Link key={s.id} to={'/practice/session/'+s.id} className="lesson-row"><div><strong>{results(s).correct} / {s.slots.length} correct</strong><p>{new Date(s.updatedAt).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})}</p></div><span className="status-tag">Results</span></Link>)}</div></Panel>}
  <Link className="text-link" to="/lab">Interactive Lab</Link></>
 }
@@ -56,5 +56,5 @@ export function PracticeSessionPage(){
  const s=sessions.find((v):v is PracticeSession=>v.id===sessionId&&v.kind==='practice')
  if(loading)return <Panel><p role="status">Opening saved practice…</p></Panel>
  if(!s||error||s.status==='abandoned'||(s.mode==='review')!==reviewRoute)return <Panel><EmptyState icon={BookOpen} title={reviewRoute?'Review unavailable':'Practice unavailable'} description={error??'This session is missing or was discarded.'} action={<Link className="button secondary" to={reviewRoute?'/review':'/practice'}>{reviewRoute?'Back to Review':'Back to Practice'}</Link>}/></Panel>
- return s.status==='completed'?<Results s={s}/>:<ActivePractice key={s.id} s={s}/>
+ return s.status==='completed'?<Results s={s}/>:<ActivePractice key={s.profileId+":"+s.id} s={s}/>
 }

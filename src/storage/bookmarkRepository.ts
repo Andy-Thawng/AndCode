@@ -5,9 +5,10 @@ export async function listBookmarks(database=db){
  const p=validateProfile(await database.profiles.get('personal'))
  return (await database.bookmarks.where('profileId').equals(p.profileId).toArray()).map(b=>bookmarkSchema.parse(b)).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)||a.id.localeCompare(b.id))
 }
-export async function setBookmark(target:BookmarkTarget,saved:boolean,database:AndCodeDB=db){
+export async function setBookmark(target:BookmarkTarget,saved:boolean,database:AndCodeDB=db,expectedProfileId?:string){
  return database.transaction('rw',database.profiles,database.bookmarks,async()=>{
   const p=validateProfile(await database.profiles.get('personal')),id=bookmarkId(p.profileId,target.type,target.targetId,target.version)
+  if(expectedProfileId!==undefined&&p.profileId!==expectedProfileId)throw Error("Study data was replaced.")
   if(!saved){await database.bookmarks.delete(id);return}
   const valid=target.type==='lesson'?pilotById(target.targetId)?.version===target.version:availableQuestions().some(q=>q.id===target.targetId&&q.version===target.version)
   if(!valid)throw Error('This content version is not currently available to bookmark.')

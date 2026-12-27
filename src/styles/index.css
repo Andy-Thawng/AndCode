@@ -317,3 +317,13 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;text-align:right;overflow-wrap
 .exam-question-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .exam-timer-panel{position:sticky;top:0;z-index:10}
 @media(max-width:599px){.exam-timer-panel{padding:10px 12px;gap:8px}.exam-timer{padding:8px 12px}.exam-timer strong{font-size:26px}.exam-timer-panel>p{font-size:12px}}
+
+/* Full study backup and restore */
+[aria-label="Full study backup"]{display:flex;flex-direction:column;gap:10px;min-width:0}
+.backup-table-wrap{min-width:0}
+.backup-counts{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.backup-counts th,.backup-counts td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+.backup-counts tr>:first-child{text-align:left;width:50%}
+.backup-counts tbody th{font-weight:500}
+.backup-confirm{align-items:flex-start;line-height:1.5}
+.backup-confirm input{flex-shrink:0;margin-top:3px}
