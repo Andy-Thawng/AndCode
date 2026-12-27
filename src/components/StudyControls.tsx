@@ -18,7 +18,7 @@ export function useSessionAction(){
 export function SessionList({sessions}:{sessions:StudySession[]}){
  const rows=sessions.filter(unfinished)
  if(!rows.length)return null
- return <Panel><h2>Continue studying</h2><div className="lesson-list">{rows.map(s=><Link className="lesson-row" key={s.id} to={resumeUrl(s)}><div><strong>{s.kind==='learn'?s.pilot.title:'Pilot practice · '+s.slots.length+' questions'}</strong><p>{s.kind==='learn'?'Section '+(s.position+1)+' of '+(s.pilot.sections.length+3):'Question '+(s.position+1)+' of '+s.slots.length} · {s.status==='paused'?'Paused':'Saved'}</p></div><span className="status-tag">Resume</span></Link>)}</div></Panel>
+ return <Panel><h2>Continue studying</h2><div className="lesson-list">{rows.map(s=><Link className="lesson-row" key={s.id} to={resumeUrl(s)}><div><strong>{s.kind==='learn'?s.pilot.title:(s.mode==='review'?'Pilot review':'Pilot practice')+' · '+s.slots.length+' questions'}</strong><p>{s.kind==='learn'?'Section '+(s.position+1)+' of '+(s.pilot.sections.length+3):'Question '+(s.position+1)+' of '+s.slots.length} · {s.status==='paused'?'Paused':'Saved'}</p></div><span className="status-tag">Resume</span></Link>)}</div></Panel>
 }
 export function StudyWarning(){return <Notice>Pilot mode · Author-checked drafts awaiting independent review. Saved activity is separate from released exam-preparation metrics.</Notice>}
 export function ProgressLine({value,max,label}:{value:number,max:number,label:string}){return <div className="study-progress"><div><strong>{label}</strong><span>{value} / {max}</span></div><progress value={value} max={max} aria-label={label}/></div>}

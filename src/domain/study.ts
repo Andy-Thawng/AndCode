@@ -11,7 +11,9 @@ export const filtersSchema=z.object({subject:z.enum(['all','A','B']),module:z.st
 export type Filters=z.infer<typeof filtersSchema>
 export const defaultFilters:Filters={subject:'all',module:'all',lesson:'all',difficulty:'all'}
 const learning=z.object({...base,kind:z.literal('learn'),pilot:pilotSchema,position:z.number().int().nonnegative(),furthest:z.number().int().nonnegative(),hints:z.number().int().nonnegative(),solution:z.boolean()}).strict()
-const practice=z.object({...base,kind:z.literal('practice'),filters:filtersSchema,position:z.number().int().nonnegative(),slots:z.array(slot).min(1).max(100)}).strict()
+export const reviewTypes=['daily','mistakes','bookmarks','custom'] as const
+export type ReviewType=typeof reviewTypes[number]
+const practice=z.object({...base,kind:z.literal('practice'),mode:z.literal('review').optional(),reviewType:z.enum(reviewTypes).optional(),filters:filtersSchema,position:z.number().int().nonnegative(),slots:z.array(slot).min(1).max(100)}).strict()
 export const sessionSchema=z.discriminatedUnion('kind',[learning,practice]).superRefine((s,ctx)=>{
  const fail=()=>ctx.addIssue({code:'custom',message:'Inconsistent study session'})
  if((s.status==='completed'||s.status==='abandoned')!==Boolean(s.endedAt))fail()
@@ -19,6 +21,7 @@ export const sessionSchema=z.discriminatedUnion('kind',[learning,practice]).supe
   const last=s.pilot.sections.length+2
   if(s.position>s.furthest||s.furthest>last||s.hints>s.pilot.guided.hints.length||s.status==='completed'&&s.furthest!==last)fail()
  }else{
+  if(Boolean(s.mode)!==Boolean(s.reviewType))fail()
   if(s.position>=s.slots.length||new Set(s.slots.map(x=>x.question.id)).size!==s.slots.length)fail()
   s.slots.forEach((x,i)=>{
    const ids=x.question.options.map(o=>o.id)
@@ -32,7 +35,7 @@ export type StudySession=z.infer<typeof sessionSchema>
 export type LearningSession=Extract<StudySession,{kind:'learn'}>
 export type PracticeSession=Extract<StudySession,{kind:'practice'}>
 export const unfinished=(s:StudySession)=>s.status==='active'||s.status==='paused'
-export const resumeUrl=(s:StudySession)=>s.kind==='learn'?'/learn/lesson/'+s.pilot.id:'/practice/session/'+s.id
+export const resumeUrl=(s:StudySession)=>s.kind==='learn'?'/learn/lesson/'+s.pilot.id:(s.mode==='review'?'/review/session/':'/practice/session/')+s.id
 export function eligible(f:Filters):Question[]{
  return (catalog?.pilots??[]).flatMap(p=>p.questions).filter(q=>(f.subject==='all'||q.lessonId[0]===f.subject)&&(f.module==='all'||q.lessonId.split('.')[0]===f.module)&&(f.lesson==='all'||q.lessonId===f.lesson)&&(f.difficulty==='all'||q.difficulty===f.difficulty))
 }
@@ -42,7 +45,7 @@ export function results(s:PracticeSession){
  return {total:s.slots.length,answered,correct,incorrect:answered-correct,unanswered:s.slots.length-answered,raw:Math.round(100*correct/s.slots.length),accuracy:answered?Math.round(100*correct/answered):null}
 }
 export function metrics(sessions:StudySession[],today=dayKey()){
- const attempts=sessions.flatMap(s=>s.kind==='practice'?s.slots.flatMap((x,i)=>x.answer?[{...x.answer,key:x.question.id+'@'+x.question.version,id:x.question.id,lessonId:x.question.lessonId,tie:s.id+':'+i}]:[]):[]).sort((a,b)=>a.submittedAt.localeCompare(b.submittedAt)||a.tie.localeCompare(b.tie))
+ const attempts=sessions.flatMap(s=>s.kind==='practice'?s.slots.flatMap((x,i)=>x.answer?[{...x.answer,key:x.question.id+'@'+x.question.version,id:x.question.id,lessonId:x.question.lessonId,mode:s.mode??'practice',tie:s.id+':'+i}]:[]):[]).sort((a,b)=>a.submittedAt.localeCompare(b.submittedAt)||a.tie.localeCompare(b.tie))
  const first=new Map<string,typeof attempts[number]>(),latest=new Map<string,typeof attempts[number]>()
  attempts.forEach(a=>{if(!first.has(a.key))first.set(a.key,a);latest.set(a.key,a)})
  const completed=new Set(sessions.flatMap(s=>s.kind==='learn'&&s.status==='completed'?[s.pilot.id+'@'+s.pilot.version]:[]))

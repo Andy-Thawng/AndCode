@@ -4,6 +4,7 @@ import {ArrowLeft,BookOpen,CheckCircle2,ChevronRight,ClipboardList,LockKeyhole} 
 import {Panel,PageHeading,Notice,Status,EmptyState,ExternalLink} from '../components/UI'
 import {catalog,moduleById,pilotById,plannedLessonById} from '../content/repository'
 import type {ContentBlock,Pilot} from '../content/schema'
+import {BookmarkButton} from '../components/BookmarkButton'
 import {useStudy} from '../storage/StudyContext'
 import {startLearning} from '../storage/studyRepository'
 import {unfinished,type LearningSession} from '../domain/study'
@@ -47,5 +48,5 @@ export function LessonPage(){
  const {lessonId=''}=useParams();const entry=plannedLessonById(lessonId);const p=pilotById(lessonId)
  if(!entry)return <ContentError/>
  return <><Link className="text-link" to={'/learn/module/'+entry.module.id}><ArrowLeft size={18}/> {entry.module.title}</Link><PageHeading title={entry.lesson.title} description={entry.lesson.id+' · '+difficultyLabels[entry.lesson.difficulty]}/>
- {p?<><StudyWarning/><Reader key={p.id} pilot={p}/></>:<Panel><EmptyState icon={LockKeyhole} title="Lesson planned" description={entry.lesson.objective}/><p>Learning material is not yet available for this lesson.</p></Panel>}</>
+ {p?<><StudyWarning/><BookmarkButton target={{type:'lesson',targetId:p.id,version:p.version}}/><Reader key={p.id} pilot={p}/></>:<Panel><EmptyState icon={LockKeyhole} title="Lesson planned" description={entry.lesson.objective}/><p>Learning material is not yet available for this lesson.</p></Panel>}</>
 }

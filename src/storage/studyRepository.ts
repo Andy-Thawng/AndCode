@@ -1,6 +1,8 @@
 import {db,validateProfile,type AndCodeDB} from './database'
 import {sessionSchema,eligible,shuffle,unfinished,filtersSchema,type Filters,type StudySession,type LearningSession,type PracticeSession} from '../domain/study'
 import {pilotById} from '../content/repository'
+import {queue,type ReviewSelection} from '../domain/review'
+import {listBookmarks} from './bookmarkRepository'
 import {dayKey} from '../domain/preferences'
 const iso=()=>new Date().toISOString()
 const base=(profileId:string)=>({id:crypto.randomUUID(),profileId,status:'active' as const,classification:'pilot' as const,revision:0,startedAt:iso(),updatedAt:iso(),endedAt:null})
@@ -24,8 +26,19 @@ export async function startPractice(filters:Filters,count:number,database=db):Pr
  return database.transaction('rw',database.profiles,database.sessions,async()=>{
   const p=validateProfile(await database.profiles.get('personal'))
   const existing=(await listSessions(database)).find(s=>s.kind==='practice'&&unfinished(s))
-  if(existing)throw Error('Resume or discard your unfinished practice session first.')
+  if(existing)throw Error('Resume or discard your unfinished practice or review session first.')
   const row=sessionSchema.parse({...base(p.profileId),kind:'practice',filters:f,position:0,slots:shuffle(q).slice(0,count).map(question=>({question,optionOrder:shuffle(question.options.map(o=>o.id)),selected:null,answer:null,skipped:false}))}) as PracticeSession
+  await database.sessions.add(row);return row
+ })
+}
+export async function startReview(selection:ReviewSelection,count:number,database=db):Promise<PracticeSession>{
+ const filters=filtersSchema.parse(selection.filters)
+ return database.transaction('rw',database.profiles,database.sessions,database.bookmarks,async()=>{
+  const p=validateProfile(await database.profiles.get('personal')),sessions=await listSessions(database),bookmarks=await listBookmarks(database)
+  if(sessions.some(s=>s.kind==='practice'&&unfinished(s)))throw Error('Resume or discard your unfinished practice or review session first.')
+  const q=queue(sessions,bookmarks,{...selection,filters})
+  if(!Number.isInteger(count)||count<1||count>q.length||count>100)throw Error('Not enough matching review questions.')
+  const row=sessionSchema.parse({...base(p.profileId),kind:'practice',mode:'review',reviewType:selection.type,filters,position:0,slots:q.slice(0,count).map(question=>({question,optionOrder:shuffle(question.options.map(o=>o.id)),selected:null,answer:null,skipped:false}))}) as PracticeSession
   await database.sessions.add(row);return row
  })
 }

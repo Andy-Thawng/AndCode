@@ -32,7 +32,7 @@ export function Shell({children}:{children:ReactNode}){
     apply();query.addEventListener('change',apply);return()=>query.removeEventListener('change',apply)
   },[prefs.palette,prefs.appearance,prefs.reducedMotion])
   useEffect(()=>{
-    const item=nav.find(n=>n.to===path.pathname||(n.to==='/learn'||n.to==='/practice')&&path.pathname.startsWith(n.to+'/'))
+    const item=nav.find(n=>n.to===path.pathname||(n.to==='/learn'||n.to==='/practice'||n.to==='/review')&&path.pathname.startsWith(n.to+'/'))
     document.title=(item?.name??'Page not found')+' · AndCode'
     if(previous.current!==path.pathname){window.scrollTo(0,0);main.current?.focus();previous.current=path.pathname}
   },[path.pathname])
@@ -43,7 +43,7 @@ export function Shell({children}:{children:ReactNode}){
       <nav aria-label="Main navigation" className="sidebar-nav">
         {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20}/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15}/></NavLink>)}
       </nav>
-      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.2.0</small></div>
+      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.3.0</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
