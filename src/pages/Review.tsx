@@ -1,3 +1,4 @@
+import {displayRationale} from '../content/feedback'
 import {useState} from 'react'
 import {Link,useNavigate} from 'react-router-dom'
 import {RotateCcw,ListChecks,Bookmark as BookmarkIcon,CheckCircle2} from 'lucide-react'
@@ -16,7 +17,7 @@ const presets:ReviewType[]=['daily','mistakes','bookmarks','custom']
 function MistakeCard({item,today}:{item:ReviewItem,today:string}){
  const q=item.question,last=item.attempts[item.attempts.length-1],available=availableQuestions().some(v=>keyOf(v)===item.key)
  return <details className="study-detail"><summary><strong>{pilotById(q.lessonId)?.title??q.lessonId} · {q.id}</strong><span className="review-subtitle">{item.latestCorrect?'Corrected':'Needs review'} · {item.wrong} incorrect · {item.due<today?'Overdue':item.due===today?'Due today':'Due '+item.due}{!available?' · Historical version':''}</span></summary>
- <Blocks items={q.stem}/><p>Latest answer: {q.options.find(o=>o.id===last.optionId)?.text??'Unavailable'} ({last.correct?'Correct':'Incorrect'})</p><p><strong>Correct answer:</strong> {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{q.rationale}</p><ul className="lesson-bullets">{q.options.map(o=><li key={o.id}><strong>{o.text}:</strong> {o.explanation}</li>)}</ul>
+ <Blocks items={q.stem}/><p>Latest answer: {q.options.find(o=>o.id===last.optionId)?.text??'Unavailable'} ({last.correct?'Correct':'Incorrect'})</p><p><strong>Correct answer:</strong> {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p><ul className="lesson-bullets">{q.options.map(o=><li key={o.id}><strong>{o.text}:</strong> {o.explanation}</li>)}</ul>
  <h3>Answer history</h3><ul className="lesson-bullets">{[...item.attempts].reverse().map(a=><li key={a.tie}>{a.day} · {a.mode==='exam'?'Timed practice':a.mode==='review'?'Review':'Practice'} · {a.correct?'Correct':'Incorrect'} — {q.options.find(o=>o.id===a.optionId)?.text}</li>)}</ul><div className="button-row"><Link className="text-link" to={'/learn/lesson/'+q.lessonId}>Review related lesson</Link><BookmarkButton target={{type:'question',targetId:q.id,version:q.version}} available={available}/></div>
  </details>
 }

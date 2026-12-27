@@ -7,6 +7,7 @@ import { SessionList,ProgressLine } from '../components/StudyControls'
 import { useProfile } from '../storage/ProfileContext'
 import { daysUntil, DEFAULT_PREFERENCES } from '../domain/preferences'
 import { planned } from '../domain/planning'
+import { previewCounts } from '../content/repository'
 import { Panel, SectionHeading, TextLink } from '../components/UI'
 
 const actions=[
@@ -29,7 +30,7 @@ export function Home(){
     </section>
     <Panel className="review-card"><div className="panel-top"><span className="feature-icon"><RotateCcw size={22}/></span><span className="quiet-label">Pilot review</span></div><div className="stat-big">{loading||error?'—':review.due} <span>due</span></div><p>{error?'Study storage unavailable.':loading?'Opening study history…':review.due?review.overdue+' overdue · draft pilot questions':'No pilot questions are due for review.'}</p><TextLink to="/review">View review</TextLink></Panel>
   </div>
-  {error?<Panel><p role="alert">{error}</p></Panel>:!loading&&<><SessionList sessions={sessions}/><Panel><h2>Pilot study today</h2><ProgressLine value={pilot.today} max={goal} label="Daily pilot goal"/><p>{pilot.today} distinct original pilot questions answered today · {pilot.completed} / 3 pilot lessons completed. These do not count toward released exam metrics.</p><TextLink to="/practice">Practice pilot questions</TextLink></Panel></>}
+  {error?<Panel><p role="alert">{error}</p></Panel>:!loading&&<><SessionList sessions={sessions}/><Panel><h2>Pilot study today</h2><ProgressLine value={pilot.today} max={goal} label="Daily pilot goal"/><p>{pilot.today} distinct original pilot questions answered today · {pilot.completed} / {previewCounts.lessons} pilot lessons completed. These do not count toward released exam metrics.</p><TextLink to="/practice">Practice pilot questions</TextLink></Panel></>}
   <SectionHeading title="Study paths" action={<TextLink to="/learn">All topics</TextLink>}/>
   <div className="subject-grid">
     <Link to="/learn?subject=A" className="path-card"><span className="feature-icon"><Layers3 size={22}/></span><div><span className="subject-label">Subject A</span><h3>Fundamental knowledge</h3><p>Technology, management and strategy</p><span className="path-detail">138 lessons planned</span></div><ArrowRight className="path-arrow" size={20}/></Link>
@@ -37,7 +38,7 @@ export function Home(){
   </div>
   <SectionHeading title="Quick access"/>
   <div className="quick-grid">{actions.map(a=><Link className="quick-card" key={a.to} to={a.to}><a.icon size={21}/><div><strong>{a.title}</strong><span>{a.description}</span></div><ArrowRight size={17} className="quick-arrow"/></Link>)}</div>
-  <Panel className="foundation-panel"><div className="feature-icon"><ShieldCheck size={22}/></div><div><h2>Curriculum and pilot previews</h2><p>{planned.lessons} lessons are planned. Three pilot lessons are available to preview. Released learning content is pending independent review.</p></div><Link className="text-link" to="/learn">Browse lessons <ArrowRight size={16}/></Link></Panel>
+  <Panel className="foundation-panel"><div className="feature-icon"><ShieldCheck size={22}/></div><div><h2>Curriculum and pilot previews</h2><p>{planned.lessons} lessons are planned. {previewCounts.lessons} pilot lessons and {previewCounts.questions} original questions are available. Released learning content is pending independent review.</p></div><Link className="text-link" to="/learn">Browse lessons <ArrowRight size={16}/></Link></Panel>
   {days!==null&&<Panel className="foundation-panel"><CalendarDays size={24}/><div><h2>Exam date</h2><p>{days>0?days+' days remaining':days===0?'Exam day':'Exam date has passed'}</p></div><TextLink to="/settings">Edit date</TextLink></Panel>}
  </>
 }

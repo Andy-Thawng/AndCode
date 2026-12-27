@@ -1,3 +1,4 @@
+import {displayRationale} from '../content/feedback'
 import {useState} from 'react'
 import {Link,useNavigate,useParams,useSearchParams,useLocation} from 'react-router-dom'
 import {Panel,PageHeading,Notice,EmptyState} from '../components/UI'
@@ -26,7 +27,7 @@ export function Practice(){
  <label>Module<select aria-label="Module" value={filters.module} onChange={e=>setFilters({...filters,module:e.target.value,lesson:'all'})}><option value="all">All modules</option>{modules.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
  <label>Lesson<select aria-label="Lesson" value={filters.lesson} onChange={e=>setFilters({...filters,lesson:e.target.value})}><option value="all">All lessons</option>{lessons.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</select></label>
  <label>Difficulty<select aria-label="Difficulty" value={filters.difficulty} onChange={e=>setFilters({...filters,difficulty:e.target.value as Filters['difficulty']})}><option value="all">All levels</option><option value="F">Foundation</option><option value="I">Intermediate</option><option value="I/stretch">Intermediate / stretch</option><option value="A">Advanced</option></select></label>
- <label>Number of questions<input aria-label="Number of questions" type="number" min={1} max={15} value={count} onChange={e=>setCount(e.target.value)}/></label></div>
+ <label>Number of questions<input aria-label="Number of questions" type="number" min={1} max={Math.max(1,Math.min(100,available))} value={count} onChange={e=>setCount(e.target.value)}/></label></div>
  <p role="status">{available} unique questions available.</p>
  {Number(count)>available&&<Notice>Not enough matching questions. Lower the requested number or change your filters.</Notice>}
  {active&&<Notice>Finish or resume your unfinished practice, review or timed session before starting another.</Notice>}{(error||problem)&&<div role="alert" className="error-banner">{error||problem}</div>}
@@ -36,7 +37,7 @@ export function Practice(){
 }
 function Feedback({slot}:{slot:PracticeSession['slots'][number]}){
  const q=slot.question
- return <div className="lesson-feedback"><strong>{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{q.rationale}</p><ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link></div>
+ return <div className="lesson-feedback"><strong>{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p><ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}. {o.text}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link></div>
 }
 function Results({s}:{s:PracticeSession}){
  const r=results(s),review=s.mode==='review'

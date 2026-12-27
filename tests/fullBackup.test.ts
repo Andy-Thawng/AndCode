@@ -158,3 +158,15 @@ it('old settings-only files restore settings without modifying the study collect
  expect((await openProfile(target)).preferences.palette).toBe('cherry')
  expect(backupCounts(await createFullBackup(target))).toEqual(backupCounts(b))
 })
+it('restores Phase 3.7 format with original lesson/question snapshots under the expanded catalog',async()=>{
+ const lesson=await startLearning('A01.01',source)
+ const p=await startPractice({...defaultFilters,lesson:'B02.01'},1,source)
+ const b=await createFullBackup(source)
+ b.appVersion='1.6.0';b.contentRelease='andcode-1.1.0-pilot'
+ const preview=await previewFullRestore(await signed(b),target)
+ expect(missingVersions(preview.backup)).toEqual([])
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await listSessions(target)
+ expect(restored.find(s=>s.id===lesson.id)).toMatchObject({kind:'learn',pilot:lesson.pilot})
+ expect(restored.find(s=>s.id===p.id)).toMatchObject({kind:'practice',slots:p.slots})
+})

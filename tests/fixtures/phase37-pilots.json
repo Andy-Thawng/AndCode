@@ -1,0 +1,1170 @@
+[
+  {
+    "id": "A01.01",
+    "title": "Number systems",
+    "version": "0.2.0",
+    "status": "author-checked",
+    "origin": "original",
+    "authorReview": "Phase 0.2 author checked; independent review pending",
+    "sourceIds": [
+      "R03"
+    ],
+    "scope": "R03 printed p2; discrete mathematics/radix.",
+    "minutes": [
+      20,
+      30
+    ],
+    "prerequisites": "Basic addition, multiplication, division and simple fractions",
+    "objectives": [
+      {
+        "id": "M1",
+        "text": "Convert whole numbers among bases 2, 8, 10 and 16."
+      },
+      {
+        "id": "M2",
+        "text": "Evaluate binary fractions."
+      },
+      {
+        "id": "M3",
+        "text": "Use grouping with appropriate padding for binary, octal and hexadecimal."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Core concept",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "A base (radix) determines the available digits and positional weights. The base 10 we use in daily life uses 0–9; base 2 uses 0–1; base 8 uses 0–7; base 16 uses 0–9 and A–F (values 10–15). A digit in position k has weight base^k. Positions to the right of a radix point have negative exponents. Subscripts indicate base; they are not digits. A bit is one binary digit. In common 8-bit byte notation, a byte can be represented by two hexadecimal digits. Signed values and finite precision are later lessons."
+          }
+        ]
+      },
+      {
+        "title": "Worked example 1 — Binary to decimal",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Convert (101101)₂. Each column is one bit:"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Weight",
+              "32",
+              "16",
+              "8",
+              "4",
+              "2",
+              "1"
+            ],
+            "rows": [
+              [
+                "Bit",
+                "1",
+                "0",
+                "1",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "Contribution",
+                "32",
+                "0",
+                "8",
+                "4",
+                "0",
+                "1"
+              ]
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Sum = 32 + 8 + 4 + 1 = 45. Therefore (101101)₂ = (45)₁₀."
+          }
+        ]
+      },
+      {
+        "title": "Worked example 2 — Decimal to binary and other bases",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Convert (26)₁₀ using repeated division by 2:"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Dividend",
+              "Quotient",
+              "Remainder"
+            ],
+            "rows": [
+              [
+                "26",
+                "13",
+                "0"
+              ],
+              [
+                "13",
+                "6",
+                "1"
+              ],
+              [
+                "6",
+                "3",
+                "0"
+              ],
+              [
+                "3",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "1"
+              ]
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Read remainders bottom to top: 11010₂. For octal, group from the right in threes (011 010) → 32₈. For hex, group from the right in fours (0001 1010) → 1A₁₆. Verify: 3×8+2 = 1×16+10 = 26. For integer conversions from decimal directly to base 8 or 16, divide repeatedly by the target base; interpret remainders as digits."
+          }
+        ]
+      },
+      {
+        "title": "Worked example 3 — Binary fractions",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "(10.101)₂ = 1×2¹ + 0×2⁰ + 1×2⁻¹ + 0×2⁻² + 1×2⁻³ = 2 + 0.5 + 0.125 = 2.625₁₀. To convert a finite decimal fraction such as 0.375 to binary, repeatedly double the fractional remainder, taking the integer parts: 0.75 → 0; 1.5 → 1 (remainder 0.5); 1.0 → 1 (remainder 0). Result .011₂. Some decimal fractions are not finite in binary; representation/rounding will be covered separately."
+          },
+          {
+            "type": "text",
+            "text": "Common errors: reading integer division remainders top-to-bottom; grouping a whole number from the left instead of the right; treating A as 1 or as a decimal digit; interpreting .101₂ as 0.101₁₀. For fractions, grouping begins at the radix point and pads to the right, if needed."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "id": "M-G1",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "Convert 110111₂ to hexadecimal."
+        }
+      ],
+      "hints": [
+        "group in four bits from the right.",
+        "left-pad with two zeros."
+      ],
+      "solution": "0011 0111 → 37₁₆, or 3×16+7 = 55 = 32+16+4+2+1."
+    },
+    "summary": "read positional weights; divide by target base for integers, multiply by base for fractions; group bits from point using 3 for octal or 4 for hexadecimal. Next: A01.02 signed and fixed-point numbers.",
+    "questions": [
+      {
+        "id": "A01.01-Q01",
+        "lessonId": "A01.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "F",
+        "objectiveIds": [
+          "M1"
+        ],
+        "duration": "45–60 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "Convert 10110₂ to decimal."
+          }
+        ],
+        "options": [
+          {
+            "id": "A01.01-Q01-A",
+            "text": "18",
+            "explanation": "Omits the 4 contribution."
+          },
+          {
+            "id": "A01.01-Q01-B",
+            "text": "22",
+            "explanation": "16 + 4 + 2 = 22."
+          },
+          {
+            "id": "A01.01-Q01-C",
+            "text": "26",
+            "explanation": "Adds an absent 8 while omitting 4."
+          },
+          {
+            "id": "A01.01-Q01-D",
+            "text": "11",
+            "explanation": "Drops the trailing zero, a right shift."
+          }
+        ],
+        "correctOptionId": "A01.01-Q01-B",
+        "rationale": "16+4+2=22. A omits the 4; C adds an absent 8 while missing the 4; D is the result of dropping the trailing zero (right shift). Recheck positional weights.",
+        "sourceIds": [
+          "R03"
+        ]
+      },
+      {
+        "id": "A01.01-Q02",
+        "lessonId": "A01.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "F",
+        "objectiveIds": [
+          "M1"
+        ],
+        "duration": "60–90 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "Which binary representation equals 19₁₀?"
+          }
+        ],
+        "options": [
+          {
+            "id": "A01.01-Q02-A",
+            "text": "10011",
+            "explanation": "16 + 2 + 1 = 19."
+          },
+          {
+            "id": "A01.01-Q02-B",
+            "text": "11001",
+            "explanation": "Equals 25, the reversed digits of 10011."
+          },
+          {
+            "id": "A01.01-Q02-C",
+            "text": "10101",
+            "explanation": "Equals 21; uses the 4 instead of 2."
+          },
+          {
+            "id": "A01.01-Q02-D",
+            "text": "10001",
+            "explanation": "Equals 17; omits 2."
+          }
+        ],
+        "correctOptionId": "A01.01-Q02-A",
+        "rationale": "16+2+1=19. B=25 (reversed digits of the answer); C=21 (uses the 4 instead of 2); D=17 (omits 2).",
+        "sourceIds": [
+          "R03"
+        ]
+      },
+      {
+        "id": "A01.01-Q03",
+        "lessonId": "A01.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I",
+        "objectiveIds": [
+          "M3"
+        ],
+        "duration": "60–90 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "Convert 1110101₂ to hexadecimal."
+          }
+        ],
+        "options": [
+          {
+            "id": "A01.01-Q03-A",
+            "text": "57",
+            "explanation": "Reverses the hexadecimal digits."
+          },
+          {
+            "id": "A01.01-Q03-B",
+            "text": "7A",
+            "explanation": "The second group is 5, not 10."
+          },
+          {
+            "id": "A01.01-Q03-C",
+            "text": "75",
+            "explanation": "Pad to 0111 0101, yielding 7 and 5."
+          },
+          {
+            "id": "A01.01-Q03-D",
+            "text": "E5",
+            "explanation": "The first group is 7, not 14."
+          }
+        ],
+        "correctOptionId": "A01.01-Q03-C",
+        "rationale": "Pad to 0111 0101, then 7 and 5. A reverses the digit order; B gives the second group as 10 rather than 5; D treats the first digit as 14 instead of 7.",
+        "sourceIds": [
+          "R03"
+        ]
+      },
+      {
+        "id": "A01.01-Q04",
+        "lessonId": "A01.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I",
+        "objectiveIds": [
+          "M2"
+        ],
+        "duration": "60–90 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "What is 101.011₂ in decimal?"
+          }
+        ],
+        "options": [
+          {
+            "id": "A01.01-Q04-A",
+            "text": "5.125",
+            "explanation": "Ignores the quarter."
+          },
+          {
+            "id": "A01.01-Q04-B",
+            "text": "5.011",
+            "explanation": "Interprets binary fractional digits as decimal."
+          },
+          {
+            "id": "A01.01-Q04-C",
+            "text": "5.75",
+            "explanation": "Incorrectly uses half and quarter weights."
+          },
+          {
+            "id": "A01.01-Q04-D",
+            "text": "5.375",
+            "explanation": "5 + 1/4 + 1/8 = 5.375."
+          }
+        ],
+        "correctOptionId": "A01.01-Q04-D",
+        "rationale": "Integer part 5, fraction 0×1/2 + 1×1/4 + 1×1/8 = 0.375. A ignores the quarter; B reads the fractional digits as if they were decimal; C incorrectly uses half and quarter weights.",
+        "sourceIds": [
+          "R03"
+        ]
+      },
+      {
+        "id": "A01.01-Q05",
+        "lessonId": "A01.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I/stretch",
+        "objectiveIds": [
+          "M1",
+          "M3"
+        ],
+        "duration": "90–120 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "Which octal representation equals 3B₁₆?"
+          }
+        ],
+        "options": [
+          {
+            "id": "A01.01-Q05-A",
+            "text": "73",
+            "explanation": "3B₁₆ = 59 = 7×8+3."
+          },
+          {
+            "id": "A01.01-Q05-B",
+            "text": "71",
+            "explanation": "71₈ = 57, missing 2."
+          },
+          {
+            "id": "A01.01-Q05-C",
+            "text": "67",
+            "explanation": "67₈ = 55, missing 4."
+          },
+          {
+            "id": "A01.01-Q05-D",
+            "text": "63",
+            "explanation": "63₈ = 51, missing 8."
+          }
+        ],
+        "correctOptionId": "A01.01-Q05-A",
+        "rationale": "3B₁₆ = 0011 1011₂; regroup as 000 111 011 → 73₈. B=57 (drops a value of 2); C=55 (drops 4); D=51 (drops 8). Decimal check: 3×16+11=59=7×8+3.",
+        "sourceIds": [
+          "R03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B02.01",
+    "title": "Notation and assignment",
+    "version": "0.2.0",
+    "status": "author-checked",
+    "origin": "original",
+    "authorReview": "Phase 0.2 author checked; independent review pending",
+    "sourceIds": [
+      "R02",
+      "R05"
+    ],
+    "scope": "R02 group 2; R05 pp2–3.",
+    "minutes": [
+      15,
+      25
+    ],
+    "prerequisites": "Basic arithmetic; no programming language required",
+    "objectives": [
+      {
+        "id": "P1",
+        "text": "Read declarations and assignment arrows."
+      },
+      {
+        "id": "P2",
+        "text": "Track each variable’s current value sequentially."
+      },
+      {
+        "id": "P3",
+        "text": "Use temporary storage and distinguish actual output from intended behavior."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Core concept",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "A variable is a named location holding a value. A type indicates the kind of value, e.g. integer for whole numbers. In the official pseudocode notation an assignment arrow points toward the variable receiving the evaluated expression. It is an action, not an assertion of mathematical equality. Instructions here run top-to-bottom. Updating one variable does not update another integer variable that was previously assigned its value. For the simple integer programs shown, all variables are initialized before being read. The output instruction displays the stated value(s). We use comma-separated outputs when more than one value is requested. Later lessons cover precedence, branches, loops, arrays, and reference-type objects."
+          }
+        ]
+      },
+      {
+        "title": "Worked example 1 — Overwriting a value",
+        "blocks": [
+          {
+            "type": "code",
+            "text": "integer: score ← 8\ninteger: bonus ← 3\nscore ← score + bonus\nbonus ← score + 2\noutput score, bonus"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "After statement",
+              "score",
+              "bonus"
+            ],
+            "rows": [
+              [
+                "Initialize score",
+                "8",
+                "not declared"
+              ],
+              [
+                "Initialize bonus",
+                "8",
+                "3"
+              ],
+              [
+                "Update score",
+                "11",
+                "3"
+              ],
+              [
+                "Update bonus",
+                "11",
+                "13"
+              ]
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Output: 11, 13. The old bonus was used to update score; the later bonus change is not retroactive."
+          }
+        ]
+      },
+      {
+        "title": "Worked example 2 — Swap using temporary storage",
+        "blocks": [
+          {
+            "type": "code",
+            "text": "integer: left ← 9\ninteger: right ← 2\ninteger: saved ← left\nleft ← right\nright ← saved\noutput left, right"
+          },
+          {
+            "type": "text",
+            "text": "saved holds 9, left becomes 2, right receives 9. Output: 2, 9. Without saved, copying right into left would lose the original left value."
+          },
+          {
+            "type": "text",
+            "text": "Common mistakes: evaluating each statement with initial values only; interpreting an arrow as an equation; assuming a prior copy of an integer is a live alias; confusing the variable name and its value."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "id": "P-G1",
+      "prompt": [
+        {
+          "type": "code",
+          "text": "integer: a ← 4\ninteger: b ← a\na ← a + 3\nb ← b + 2\noutput a, b"
+        }
+      ],
+      "hints": [
+        "write a separate column for each variable.",
+        "b copies 4 before a changes."
+      ],
+      "solution": "a=7, b=6. Output 7, 6."
+    },
+    "summary": "trace assignments in order, evaluate the right-hand side using current values, keep independent columns for integer variables, and preserve overwritten values explicitly. Next: B02.02 arithmetic and precedence.",
+    "questions": [
+      {
+        "id": "B02.01-Q01",
+        "lessonId": "B02.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "F",
+        "objectiveIds": [
+          "P1",
+          "P2"
+        ],
+        "duration": "60–90 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "What is the output of the following pseudocode?"
+          },
+          {
+            "type": "code",
+            "text": "integer: n ← 6\nn ← n + 4\noutput n"
+          }
+        ],
+        "options": [
+          {
+            "id": "B02.01-Q01-A",
+            "text": "4",
+            "explanation": "Outputs only the increment."
+          },
+          {
+            "id": "B02.01-Q01-B",
+            "text": "6",
+            "explanation": "Ignores the assignment."
+          },
+          {
+            "id": "B02.01-Q01-C",
+            "text": "10",
+            "explanation": "n becomes 6 + 4 = 10."
+          },
+          {
+            "id": "B02.01-Q01-D",
+            "text": "24",
+            "explanation": "Multiplies instead of adding."
+          }
+        ],
+        "correctOptionId": "B02.01-Q01-C",
+        "rationale": "Read n=6 then update to 10. A uses only the increment; B ignores the assignment; D multiplies instead of adding.",
+        "sourceIds": [
+          "R02",
+          "R05"
+        ]
+      },
+      {
+        "id": "B02.01-Q02",
+        "lessonId": "B02.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "F",
+        "objectiveIds": [
+          "P2"
+        ],
+        "duration": "60–90 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "What is the output of the following pseudocode?"
+          },
+          {
+            "type": "code",
+            "text": "integer: p ← 12\ninteger: q ← p\np ← p - 5\noutput q"
+          }
+        ],
+        "options": [
+          {
+            "id": "B02.01-Q02-A",
+            "text": "7",
+            "explanation": "Confuses p (7) with q (12)."
+          },
+          {
+            "id": "B02.01-Q02-B",
+            "text": "12",
+            "explanation": "q copied 12 before p changed."
+          },
+          {
+            "id": "B02.01-Q02-C",
+            "text": "5",
+            "explanation": "Outputs only the subtraction amount."
+          },
+          {
+            "id": "B02.01-Q02-D",
+            "text": "17",
+            "explanation": "Adds 5 to the original value."
+          }
+        ],
+        "correctOptionId": "B02.01-Q02-B",
+        "rationale": "q copied 12; changing p to 7 does not alter q. A confuses p and q; C outputs only the subtraction amount; D incorrectly adds 5 to the starting value.",
+        "sourceIds": [
+          "R02",
+          "R05"
+        ]
+      },
+      {
+        "id": "B02.01-Q03",
+        "lessonId": "B02.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I",
+        "objectiveIds": [
+          "P2"
+        ],
+        "duration": "90–120 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "What is the output of the following pseudocode?"
+          },
+          {
+            "type": "code",
+            "text": "integer: u ← 5\ninteger: v ← 2\nu ← u + v\nv ← u + v\noutput u, v"
+          }
+        ],
+        "options": [
+          {
+            "id": "B02.01-Q03-A",
+            "text": "7, 7",
+            "explanation": "Uses old u when updating v."
+          },
+          {
+            "id": "B02.01-Q03-B",
+            "text": "9, 7",
+            "explanation": "Reverses the output order."
+          },
+          {
+            "id": "B02.01-Q03-C",
+            "text": "5, 2",
+            "explanation": "Ignores both updates."
+          },
+          {
+            "id": "B02.01-Q03-D",
+            "text": "7, 9",
+            "explanation": "u becomes 7; v becomes 7+2=9."
+          }
+        ],
+        "correctOptionId": "B02.01-Q03-D",
+        "rationale": "u becomes 7, then v becomes 7+2=9. A uses the old u when updating v; B reverses output order; C ignores both updates.",
+        "sourceIds": [
+          "R02",
+          "R05"
+        ]
+      },
+      {
+        "id": "B02.01-Q04",
+        "lessonId": "B02.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I",
+        "objectiveIds": [
+          "P3"
+        ],
+        "duration": "90–120 s",
+        "stem": [
+          {
+            "type": "code",
+            "text": "integer: red ← 14\ninteger: blue ← 3\ninteger: temp ← red\nred ← blue\nblue ← ______\noutput red, blue"
+          },
+          {
+            "type": "text",
+            "text": "Which expression fills the blank to swap the initial values?"
+          }
+        ],
+        "options": [
+          {
+            "id": "B02.01-Q04-A",
+            "text": "temp",
+            "explanation": "temp retains 14, so the result is 3, 14."
+          },
+          {
+            "id": "B02.01-Q04-B",
+            "text": "blue",
+            "explanation": "blue currently equals 3."
+          },
+          {
+            "id": "B02.01-Q04-C",
+            "text": "red",
+            "explanation": "red currently equals 3."
+          },
+          {
+            "id": "B02.01-Q04-D",
+            "text": "red + blue",
+            "explanation": "red + blue currently equals 6."
+          }
+        ],
+        "correctOptionId": "B02.01-Q04-A",
+        "rationale": "temp=14; red and blue are both 3 before the last assignment. A produces 3,14. B leaves blue as 3; C copies red=3; D assigns 6. None of B–D restores 14.",
+        "sourceIds": [
+          "R02",
+          "R05"
+        ]
+      },
+      {
+        "id": "B02.01-Q05",
+        "lessonId": "B02.01",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I/stretch",
+        "objectiveIds": [
+          "P2",
+          "P3"
+        ],
+        "duration": "120–150 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "What is the output of the following pseudocode?"
+          },
+          {
+            "type": "code",
+            "text": "integer: x ← 6\ninteger: y ← 4\ninteger: old ← x\nx ← x + y\ny ← old - y\nold ← x + y\noutput old"
+          }
+        ],
+        "options": [
+          {
+            "id": "B02.01-Q05-A",
+            "text": "6",
+            "explanation": "Keeps old unchanged."
+          },
+          {
+            "id": "B02.01-Q05-B",
+            "text": "10",
+            "explanation": "Outputs x only."
+          },
+          {
+            "id": "B02.01-Q05-C",
+            "text": "8",
+            "explanation": "Uses original x plus final y."
+          },
+          {
+            "id": "B02.01-Q05-D",
+            "text": "12",
+            "explanation": "x=10; y=2; old=12."
+          },
+          {
+            "id": "B02.01-Q05-E",
+            "text": "16",
+            "explanation": "Adds original old to final x."
+          }
+        ],
+        "correctOptionId": "B02.01-Q05-D",
+        "rationale": "old=6 initially; x=10; y=6−4=2; old=10+2=12. A keeps old unchanged; B outputs x only; C uses original x plus final y; E adds original old to final x. A fifth option demonstrates variable answer-group size without requiring advanced syntax.",
+        "sourceIds": [
+          "R02",
+          "R05"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B05.04",
+    "title": "User roles and access management",
+    "version": "0.2.0",
+    "status": "author-checked",
+    "origin": "original",
+    "authorReview": "Phase 0.2 author checked; independent review pending",
+    "sourceIds": [
+      "R02",
+      "R05",
+      "S06"
+    ],
+    "scope": "R02 group 5; NIST glossary; R05 scenario style.",
+    "minutes": [
+      25,
+      35
+    ],
+    "prerequisites": "A11.04 authentication and authorization; B05.01–03 recommended",
+    "objectives": [
+      {
+        "id": "S1",
+        "text": "Distinguish authentication, authorization and least privilege."
+      },
+      {
+        "id": "S2",
+        "text": "Derive a role-to-permission matrix from tasks."
+      },
+      {
+        "id": "S3",
+        "text": "Select controls for conflicting responsibilities and changed duties."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Core concepts",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Authentication establishes the claimed identity; authorization determines what that identity is permitted to do. Least privilege limits access to the resources/actions needed for assigned duties. Role-based access control (RBAC) maps permissions to jobs and assigns people suitable roles. Separation of duties ensures conflicting operations need independent participants; simply logging an unauthorized activity does not prevent it. Deny by default means permissions not explicitly granted are unavailable. A change in job duties should trigger removal of permissions that are no longer needed. Audit logs provide evidence and support detection; they do not alone enforce authorization. NIST uses least privilege and separation of duty in these senses; ITPEC B scope includes user access management."
+          }
+        ]
+      },
+      {
+        "title": "Worked example — Procurement workflow (fictional)",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "Requirements:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "Requester may create and view their own draft purchase requests, but may not approve them.",
+              "Approver may view submitted requests and approve them; must not create requests or approve their own.",
+              "Payment clerk may view approved requests and record payment; may not change request details or approve.",
+              "Auditor may read all request/payment records and audit logs, but may not create, approve or pay.",
+              "Deny all unlisted actions; all roles are held by separate named users in this example."
+            ]
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Permission",
+              "Requester",
+              "Approver",
+              "Payment clerk",
+              "Auditor"
+            ],
+            "rows": [
+              [
+                "Create own draft",
+                "Allow",
+                "Deny",
+                "Deny",
+                "Deny"
+              ],
+              [
+                "View draft records",
+                "Allow (own only)",
+                "Deny",
+                "Deny",
+                "Allow (all)"
+              ],
+              [
+                "View submitted request for approval",
+                "Deny",
+                "Allow",
+                "Deny",
+                "Allow"
+              ],
+              [
+                "Approve submitted request",
+                "Deny",
+                "Allow (not own)",
+                "Deny",
+                "Deny"
+              ],
+              [
+                "View approved request",
+                "Deny",
+                "Deny",
+                "Allow",
+                "Allow"
+              ],
+              [
+                "Record payment against approved request",
+                "Deny",
+                "Deny",
+                "Allow",
+                "Deny"
+              ],
+              [
+                "View all request/payment records and logs",
+                "Deny",
+                "Deny",
+                "Deny",
+                "Allow"
+              ]
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Why this works: each role gets the actions and only the record scopes needed. Approver cannot create and requester cannot approve. Auditor is read-only. The organization must enforce these checks on the trusted system when actions are attempted, rather than merely hiding a UI control. Admin access is out of scope; not inferred from this table. Auditor's comprehensive read grant includes all request records (including drafts); the narrower view rows describe workflow-specific access."
+          }
+        ]
+      },
+      {
+        "title": "Worked example — Changed assignment",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "A payment clerk becomes an auditor and no longer needs to record payment. The access process removes the payment role, assigns the auditor role, and verifies that payment recording is denied. Adding audit access while retaining payment rights would violate least privilege. Account authentication can stay intact, but authorization changes; review retained sessions/permissions according to policy."
+          },
+          {
+            "type": "text",
+            "text": "Common errors: treating MFA as an authorization rule; granting all roles to simplify work; assuming read-only audit means no need for record access; trusting client-only UI controls; keeping previous role grants after a transfer."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "id": "S-G1",
+      "prompt": [
+        {
+          "type": "text",
+          "text": "An employee enters inventory counts and another verifies them. The verifier should not edit counts, and the counter cannot verify."
+        }
+      ],
+      "hints": [
+        "two distinct actions;",
+        "give each role only its duties and keep review evidence."
+      ],
+      "solution": "Counter: enter/view assigned counts; verifier: read submitted counts and mark verification, no editing; neither has both actions, and the counter cannot mark verification. Log verification and unique identity; deny other grants."
+    },
+    "summary": "establish roles from tasks, scope access to needed records/actions, deny the remainder, separate incompatible responsibilities, update assignments when duties change. Next: B05.05 logging, supervision and separation of duties.",
+    "questions": [
+      {
+        "id": "B05.04-Q01",
+        "lessonId": "B05.04",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "F",
+        "objectiveIds": [
+          "S1"
+        ],
+        "duration": "90 s",
+        "stem": [
+          {
+            "type": "text",
+            "text": "Staff member has signed in. The application must decide whether that member can approve a purchase request. What directly answers this decision?"
+          }
+        ],
+        "options": [
+          {
+            "id": "B05.04-Q01-A",
+            "text": "Encryption of storage",
+            "explanation": "Protects confidentiality, not permission."
+          },
+          {
+            "id": "B05.04-Q01-B",
+            "text": "Authorization check",
+            "explanation": "Authorization checks requested actions against grants."
+          },
+          {
+            "id": "B05.04-Q01-C",
+            "text": "Backup retention",
+            "explanation": "Supports recovery, not action permission."
+          },
+          {
+            "id": "B05.04-Q01-D",
+            "text": "Authentication alone",
+            "explanation": "Authentication alone establishes identity, not approval permission."
+          }
+        ],
+        "correctOptionId": "B05.04-Q01-B",
+        "rationale": "Authorization checks the requested action against granted access. A protects storage confidentiality, not permission; C supports recovery; D proves identity but does not establish approval permission.",
+        "sourceIds": [
+          "R02",
+          "R05",
+          "S06"
+        ]
+      },
+      {
+        "id": "B05.04-Q02",
+        "lessonId": "B05.04",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I",
+        "objectiveIds": [
+          "S2"
+        ],
+        "duration": "2–3 min",
+        "stem": [
+          {
+            "type": "text",
+            "text": "The procurement policy allows payment clerks to view approved requests and record payment, but prohibits editing or approving requests. A payment clerk asks for the ability to edit approved request quantities to match supplier invoices. Existing requirements must remain unchanged. Which response satisfies them?"
+          }
+        ],
+        "options": [
+          {
+            "id": "B05.04-Q02-A",
+            "text": "Grant edit and approve permissions",
+            "explanation": "Grants two prohibited actions."
+          },
+          {
+            "id": "B05.04-Q02-B",
+            "text": "Grant edit access only",
+            "explanation": "Still grants prohibited edit access."
+          },
+          {
+            "id": "B05.04-Q02-C",
+            "text": "Grant auditor and payment roles together",
+            "explanation": "Adds unnecessary broad read rights and does not address authorized corrections."
+          },
+          {
+            "id": "B05.04-Q02-D",
+            "text": "Deny edit; use the request correction workflow or escalate to authorized staff",
+            "explanation": "Payment clerk can view approved requests and record payment, not edit."
+          }
+        ],
+        "correctOptionId": "B05.04-Q02-D",
+        "rationale": "Payment clerk may view approved requests and record payment without modifying the request. A grants two prohibited actions; B still grants prohibited edits; C gives unnecessary broad reading rights and does not address correction under policy.",
+        "sourceIds": [
+          "R02",
+          "R05",
+          "S06"
+        ]
+      },
+      {
+        "id": "B05.04-Q03",
+        "lessonId": "B05.04",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I",
+        "objectiveIds": [
+          "S2",
+          "S3"
+        ],
+        "duration": "2–3 min",
+        "stem": [
+          {
+            "type": "text",
+            "text": "Two different named employees must perform request submission and approval; no user may hold both roles, and an approval must refer to a submitted request. Which policy satisfies both rules?"
+          }
+        ],
+        "options": [
+          {
+            "id": "B05.04-Q03-A",
+            "text": "Separate roles; reject conflicting assignments; verify submitted state at approval time",
+            "explanation": "Separate roles and enforce submitted state."
+          },
+          {
+            "id": "B05.04-Q03-B",
+            "text": "Give both roles to each employee but keep a log",
+            "explanation": "Logging does not prevent conflicting assignments."
+          },
+          {
+            "id": "B05.04-Q03-C",
+            "text": "Assign roles separately but allow approval of unsubmitted drafts",
+            "explanation": "Violates the submitted-state requirement."
+          },
+          {
+            "id": "B05.04-Q03-D",
+            "text": "Give approval to submitters with MFA",
+            "explanation": "MFA does not resolve conflicting duties."
+          }
+        ],
+        "correctOptionId": "B05.04-Q03-A",
+        "rationale": "It enforces separation as well as required workflow state. B violates the role conflict regardless of logging; C violates submitted-state requirement; D grants both duties; MFA does not solve the conflict.",
+        "sourceIds": [
+          "R02",
+          "R05",
+          "S06"
+        ]
+      },
+      {
+        "id": "B05.04-Q04",
+        "lessonId": "B05.04",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "I",
+        "objectiveIds": [
+          "S3"
+        ],
+        "duration": "2–3 min",
+        "stem": [
+          {
+            "type": "text",
+            "text": "A developer moves from application operations to help desk. Under policy, help desk can view tickets and reset a user's password through an approved process, but cannot deploy applications or edit production configuration. The employee has no remaining operations duties. Which access change is best?"
+          }
+        ],
+        "options": [
+          {
+            "id": "B05.04-Q04-A",
+            "text": "Keep operations permissions and add help desk access",
+            "explanation": "Accumulates unrelated access."
+          },
+          {
+            "id": "B05.04-Q04-B",
+            "text": "Remove all access permanently",
+            "explanation": "Blocks necessary help desk duties."
+          },
+          {
+            "id": "B05.04-Q04-C",
+            "text": "Revoke operations role and grant the specified help desk role; verify effective permissions",
+            "explanation": "Remove old privileges, grant new role, verify permissions."
+          },
+          {
+            "id": "B05.04-Q04-D",
+            "text": "Change password but keep roles unchanged",
+            "explanation": "Password change does not change authorization."
+          }
+        ],
+        "correctOptionId": "B05.04-Q04-C",
+        "rationale": "Role transfer requires removing old privileges and adding only new job permissions. A accumulates unrelated access; B blocks necessary duties; D changes authentication but not authorization.",
+        "sourceIds": [
+          "R02",
+          "R05",
+          "S06"
+        ]
+      },
+      {
+        "id": "B05.04-Q05",
+        "lessonId": "B05.04",
+        "version": "0.2.0",
+        "status": "author-checked",
+        "origin": "original",
+        "difficulty": "A",
+        "objectiveIds": [
+          "S2",
+          "S3"
+        ],
+        "duration": "4–5 min",
+        "stem": [
+          {
+            "type": "text",
+            "text": "A training-center refund workflow has Clerk (create own request and view it), Reviewer (view submitted requests and approve), Cashier (view approved requests and execute refund), and Auditor (view all requests/refunds/logs only). No user may hold conflicting Clerk, Reviewer or Cashier roles together; the system must reject unapproved refunds. Which configuration satisfies every requirement?"
+          }
+        ],
+        "options": [
+          {
+            "id": "B05.04-Q05-A",
+            "text": "Clerk and Reviewer combined; Cashier separate and limited to approved requests; Auditor read-only.",
+            "explanation": "Combines conflicting duties."
+          },
+          {
+            "id": "B05.04-Q05-B",
+            "text": "Clerk, Reviewer and Cashier assigned separately; approval and refund actions verify request state; Auditor read-only.",
+            "explanation": "Separate roles, state-checked approval/refund and read-only audit satisfy the policy."
+          },
+          {
+            "id": "B05.04-Q05-C",
+            "text": "All roles separate; Cashier can execute a refund on any request; Auditor read-only.",
+            "explanation": "Allows unapproved refunds."
+          },
+          {
+            "id": "B05.04-Q05-D",
+            "text": "Roles separate and state enforced, but Auditor can execute refunds to investigate issues.",
+            "explanation": "Grants unauthorized auditor action."
+          },
+          {
+            "id": "B05.04-Q05-E",
+            "text": "All employees granted every role, with alerts on refund operations.",
+            "explanation": "Violates least privilege and separation; alerts alone do not enforce."
+          }
+        ],
+        "correctOptionId": "B05.04-Q05-B",
+        "rationale": "Separate assignments enforce conflicts, submitted state gates approval, approved state gates payment, and independent read-only audit remains intact. A combines conflicting duties; C allows unapproved refunds; D grants an unauthorized auditor action; E violates least privilege and separation, and alerts alone do not prevent violations.",
+        "sourceIds": [
+          "R02",
+          "R05",
+          "S06"
+        ]
+      }
+    ]
+  }
+]

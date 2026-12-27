@@ -1,4 +1,5 @@
 import {describe,it,expect} from 'vitest'
+import priorPilots from './fixtures/phase37-pilots.json'
 import raw from '../src/content/catalog.json'
 import {catalogSchema} from '../src/content/schema'
 import {catalog,validation,previewCounts,releasedCounts,plannedLessonById,pilotById} from '../src/content/repository'
@@ -8,13 +9,16 @@ describe('Content pack',()=>{
   expect(catalog?.modules).toHaveLength(28)
   expect(catalog?.modules.flatMap(m=>m.lessons)).toHaveLength(181)
   expect(['technology','management','strategy','applied'].map(t=>catalog?.modules.filter(m=>m.track===t).reduce((n,m)=>n+m.lessons.length,0))).toEqual([91,15,32,43])
-  expect(previewCounts).toEqual({lessons:3,questions:15})
+  expect(previewCounts).toEqual({lessons:12,questions:60})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
   for(const id of ['A01.01','B02.01','B05.04']){expect(plannedLessonById(id)).toBeDefined();expect(pilotById(id)?.status).toBe('author-checked')}
   expect(pilotById('A01.02')).toBeUndefined()
   expect(plannedLessonById('Z99.99')).toBeUndefined()
  })
  const invalid=(mutate:(v:typeof raw)=>void)=>{const data=structuredClone(raw);mutate(data);expect(catalogSchema.safeParse(data).success).toBe(false)}
+ it('keeps original three frozen lesson/question versions byte-equivalent as structured data',()=>{
+  for(const p of priorPilots)expect(raw.pilots.find(x=>x.id===p.id)).toEqual(p)
+ })
  it('rejects duplicate and orphan identifiers',()=>{
   invalid(d=>{d.modules[1].id=d.modules[0].id})
   invalid(d=>{d.modules[0].lessons[0].id='B99.99'})

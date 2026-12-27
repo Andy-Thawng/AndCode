@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "releaseId": "andcode-1.1.0-pilot",
+  "releaseId": "andcode-1.7.0-curriculum-preview",
   "sources": [
     {
       "id": "R02",
@@ -85,6 +85,24 @@
       "title": "OpenStax managerial accounting",
       "url": "https://openstax.org/books/principles-managerial-accounting/pages/preface",
       "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S11",
+      "title": "PostgreSQL documentation: constraints",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "rights": "Reference only; original explanations and exercises, no copied source questions or textbook passages."
+    },
+    {
+      "id": "S12",
+      "title": "OpenStax Introduction to Business: production and operations control",
+      "url": "https://openstax.org/books/introduction-business/pages/10-5-production-and-operations-control",
+      "rights": "Reference only; original explanations and exercises, no copied source questions or textbook passages."
+    },
+    {
+      "id": "S13",
+      "title": "NIST CSRC glossary: security",
+      "url": "https://csrc.nist.gov/glossary/term/security",
+      "rights": "Reference only; original explanations and exercises, no copied source questions or textbook passages."
     }
   ],
   "modules": [
@@ -1985,6 +2003,2581 @@
       ]
     },
     {
+      "id": "A01.05",
+      "title": "Sets and Boolean algebra",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S07"
+      ],
+      "scope": "Historical IPA English taxonomy, printed pp. 2–7; Evaluate set operations, truth tables and De Morgan transformations.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "A01.01 number systems; no formal logic needed.",
+      "objectives": [
+        {
+          "id": "A01.05-O1",
+          "text": "Calculate unions, intersections and complements relative to a stated universe."
+        },
+        {
+          "id": "A01.05-O2",
+          "text": "Evaluate Boolean expressions using truth tables."
+        },
+        {
+          "id": "A01.05-O3",
+          "text": "Apply De Morgan’s laws and distinguish inclusive OR from XOR."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Sets: membership and operations",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A set is a collection of distinct elements. A universe U is the full domain under discussion. A ∪ B (union) contains elements in at least one set; A ∩ B (intersection) contains those in both. A − B contains elements of A but not B. Aᶜ means all elements of U that are not in A. The empty set ∅ has no members. A set has no duplicates: |A| counts its distinct members."
+            },
+            {
+              "type": "text",
+              "text": "If you are finding how many people belong to either of two groups, add the two group sizes and subtract the overlap once: |A ∪ B| = |A| + |B| − |A ∩ B|. For disjoint sets the overlap is zero."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Set operations",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Let U = {1, 2, 3, 4, 5, 6}, A = {1, 3, 4}, B = {2, 3, 5}. Write out the members rather than treating union as addition."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Expression",
+                "Result",
+                "Why"
+              ],
+              "rows": [
+                [
+                  "A ∪ B",
+                  "{1, 2, 3, 4, 5}",
+                  "At least one"
+                ],
+                [
+                  "A ∩ B",
+                  "{3}",
+                  "In both"
+                ],
+                [
+                  "A − B",
+                  "{1, 4}",
+                  "In A only"
+                ],
+                [
+                  "Aᶜ",
+                  "{2, 5, 6}",
+                  "In U, not A"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "The union has 3 + 3 − 1 = 5 members. Element 6 belongs to neither set."
+            }
+          ]
+        },
+        {
+          "title": "Boolean expressions",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A Boolean value is true (1) or false (0). NOT reverses a value. AND is true only when both operands are true. OR is inclusive: it is true when at least one operand is true. XOR is true when exactly one is true. Parentheses specify evaluation order; in this lesson evaluate NOT before AND before OR when no parentheses are shown."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "X",
+                "Y",
+                "X AND Y",
+                "X OR Y",
+                "X XOR Y"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "0"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Worked example — De Morgan’s laws",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "NOT(X AND Y) = (NOT X) OR (NOT Y). NOT(X OR Y) = (NOT X) AND (NOT Y). Negate both operands and switch AND/OR. For X=1 and Y=0, NOT(X AND Y) = NOT 0 = 1; (NOT X) OR (NOT Y) = 0 OR 1 = 1. Both produce the same truth value."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "X",
+                "Y",
+                "NOT(X OR Y)",
+                "NOT X AND NOT Y"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ]
+            },
+            {
+              "type": "list",
+              "items": [
+                "Do not count shared set members twice; write the intersection first.",
+                "Do not treat OR as XOR; OR includes the case where both are true.",
+                "When distributing NOT, flip the operation as well as each operand."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A01.05-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Of 18 users, 11 use feature A, 7 use feature B, and 4 use both. How many use at least one feature? How many use neither?"
+          }
+        ],
+        "hints": [
+          "The group sizes include the same four users.",
+          "Subtract the intersection once, then subtract the union from 18."
+        ],
+        "solution": "At least one = 11 + 7 − 4 = 14. Neither = 18 − 14 = 4."
+      },
+      "summary": "Union includes overlap just once; intersection contains shared members. Build a truth table for ambiguous-looking expressions and use De Morgan’s laws when negating compound conditions. Next: A01.06 combinatorics and probability (planned).",
+      "questions": [
+        {
+          "id": "A01.05-Q01",
+          "lessonId": "A01.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A01.05-O1"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "If A={2,4,6} and B={1,2,5,6}, what is A ∩ B?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.05-Q01-A",
+              "text": "{1,2,4,5,6}",
+              "explanation": "This is the union, not the intersection."
+            },
+            {
+              "id": "A01.05-Q01-B",
+              "text": "{4}",
+              "explanation": "This is A − B."
+            },
+            {
+              "id": "A01.05-Q01-C",
+              "text": "{1,5}",
+              "explanation": "These are the elements of B outside A."
+            },
+            {
+              "id": "A01.05-Q01-D",
+              "text": "{2,6}",
+              "explanation": "Both 2 and 6 appear in each set."
+            }
+          ],
+          "correctOptionId": "A01.05-Q01-D",
+          "rationale": "Compare each member of A against B. Only 2 and 6 are in both sets.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        },
+        {
+          "id": "A01.05-Q02",
+          "lessonId": "A01.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A01.05-O2"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "For input pairs (0,0), (0,1), (1,0), (1,1), in that order, what are the outputs of X XOR Y?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.05-Q02-A",
+              "text": "0, 1, 1, 0",
+              "explanation": "XOR is true exactly for unequal inputs."
+            },
+            {
+              "id": "A01.05-Q02-B",
+              "text": "0, 1, 1, 1",
+              "explanation": "This is inclusive OR, which is true when both inputs are true."
+            },
+            {
+              "id": "A01.05-Q02-C",
+              "text": "0, 0, 0, 1",
+              "explanation": "This is AND, true only when both inputs are true."
+            },
+            {
+              "id": "A01.05-Q02-D",
+              "text": "1, 0, 0, 0",
+              "explanation": "This is NOR, true only when both inputs are false."
+            }
+          ],
+          "correctOptionId": "A01.05-Q02-A",
+          "rationale": "Evaluate the four pairs. XOR is false for equal pairs 0,0 and 1,1, and true for unequal pairs 0,1 and 1,0.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        },
+        {
+          "id": "A01.05-Q03",
+          "lessonId": "A01.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A01.05-O1"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A club has 32 members. 18 attend coding, 15 attend networking, and 9 attend both. How many attend neither?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.05-Q03-A",
+              "text": "1",
+              "explanation": "Taking the magnitude of 32−18−15 ignores the nine people counted twice."
+            },
+            {
+              "id": "A01.05-Q03-B",
+              "text": "8",
+              "explanation": "The union is 18+15−9=24, leaving 32−24=8."
+            },
+            {
+              "id": "A01.05-Q03-C",
+              "text": "9",
+              "explanation": "This is the overlap, not the complement of the union."
+            },
+            {
+              "id": "A01.05-Q03-D",
+              "text": "24",
+              "explanation": "This is the number attending at least one."
+            }
+          ],
+          "correctOptionId": "A01.05-Q03-B",
+          "rationale": "Use inclusion–exclusion: 18 + 15 − 9 = 24; subtract from the universe of 32 to obtain 8.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        },
+        {
+          "id": "A01.05-Q04",
+          "lessonId": "A01.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A01.05-O3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which expression is equivalent to NOT(P AND Q) for every Boolean P and Q?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.05-Q04-A",
+              "text": "(NOT P) AND (NOT Q)",
+              "explanation": "This equals NOT(P OR Q)."
+            },
+            {
+              "id": "A01.05-Q04-B",
+              "text": "P OR Q",
+              "explanation": "For P=Q=0 it is false while the original is true."
+            },
+            {
+              "id": "A01.05-Q04-C",
+              "text": "(NOT P) OR (NOT Q)",
+              "explanation": "Negating AND produces OR of the negations."
+            },
+            {
+              "id": "A01.05-Q04-D",
+              "text": "P AND Q",
+              "explanation": "This is the unnegated expression."
+            }
+          ],
+          "correctOptionId": "A01.05-Q04-C",
+          "rationale": "By De Morgan’s law, denying that both conditions are true means at least one condition is false.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        },
+        {
+          "id": "A01.05-Q05",
+          "lessonId": "A01.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A01.05-O2",
+            "A01.05-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A gate opens only when access is valid (V=1) and neither the lockout (L) nor the maintenance flag (M) is set. Which expression describes opening?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.05-Q05-A",
+              "text": "V AND NOT(L AND M)",
+              "explanation": "Allows opening with exactly one blocking flag set."
+            },
+            {
+              "id": "A01.05-Q05-B",
+              "text": "V OR NOT(L OR M)",
+              "explanation": "Allows opening without valid access when both flags are zero."
+            },
+            {
+              "id": "A01.05-Q05-C",
+              "text": "NOT(V OR L OR M)",
+              "explanation": "Requires V=0, contradicting valid access."
+            },
+            {
+              "id": "A01.05-Q05-D",
+              "text": "V AND NOT(L OR M)",
+              "explanation": "When V=1, both blocking flags must be zero."
+            }
+          ],
+          "correctOptionId": "A01.05-Q05-D",
+          "rationale": "Neither blocking flag may be true, so use NOT(L OR M); opening also requires V, therefore combine with AND.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A02.02",
+      "title": "Data structures and abstract types",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S02"
+      ],
+      "scope": "Historical IPA English taxonomy, printed pp. 8–19; Select arrays, lists, stacks, queues, trees or graphs for a stated need.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "A02.01 algorithm representations (planned); understand variables and collections.",
+      "objectives": [
+        {
+          "id": "A02.02-O1",
+          "text": "Distinguish arrays, linked lists, stacks and queues."
+        },
+        {
+          "id": "A02.02-O2",
+          "text": "Trace basic stack and queue operations."
+        },
+        {
+          "id": "A02.02-O3",
+          "text": "Recognize when a tree or graph represents relationships."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Collections and abstract data types",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A data structure organizes values for storage and retrieval. An abstract data type (ADT) describes the allowed operations and behavior, regardless of implementation. An array uses indexed positions, usually providing direct access when the index is known; inserting into a packed array can require shifting elements. A linked list stores nodes connected by references; inserting after a known node changes links, but reaching a distant node may require traversal."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Structure",
+                "Access pattern",
+                "Typical use"
+              ],
+              "rows": [
+                [
+                  "Array",
+                  "Index",
+                  "Scores by student number"
+                ],
+                [
+                  "Linked list",
+                  "Follow links",
+                  "Sequence of editable items"
+                ],
+                [
+                  "Stack",
+                  "Last in, first out (LIFO)",
+                  "Undo history"
+                ],
+                [
+                  "Queue",
+                  "First in, first out (FIFO)",
+                  "Print jobs"
+                ],
+                [
+                  "Tree",
+                  "Parent/child hierarchy",
+                  "Folder hierarchy"
+                ],
+                [
+                  "Graph",
+                  "Vertices connected by edges",
+                  "Routes between towns"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Stack",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A stack supports push (put on top), pop (remove and return top) and peek (read the top without removing it). For this lesson the rightmost entry is the top. Start empty and execute the following operations."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Operation",
+                "Stack bottom → top",
+                "Returned"
+              ],
+              "rows": [
+                [
+                  "push(5)",
+                  "[5]",
+                  "—"
+                ],
+                [
+                  "push(8)",
+                  "[5,8]",
+                  "—"
+                ],
+                [
+                  "pop()",
+                  "[5]",
+                  "8"
+                ],
+                [
+                  "push(2)",
+                  "[5,2]",
+                  "—"
+                ],
+                [
+                  "peek()",
+                  "[5,2]",
+                  "2"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "The pop returned the newest entry 8, not the oldest. The peek leaves the stack unchanged."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Queue",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A queue supports enqueue (append at the rear) and dequeue (remove the front). Start empty. Enqueue P, then Q; dequeue returns P; enqueue R; dequeue returns Q; R remains. Queue order mirrors arrival order, unlike a stack."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Action",
+                "Front → rear"
+              ],
+              "rows": [
+                [
+                  "enqueue P, Q",
+                  "P, Q"
+                ],
+                [
+                  "dequeue",
+                  "Q"
+                ],
+                [
+                  "enqueue R",
+                  "Q, R"
+                ],
+                [
+                  "dequeue",
+                  "R"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Trees, graphs and choosing a structure",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A rooted tree has one root and each other node has one parent; paths do not form cycles. A graph can have arbitrary edges, cycles, and multiple paths. A graph may be directed (one-way) or undirected (two-way). A tree is a special connected acyclic undirected graph when considered without root directions."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Pop and dequeue remove different ends; write the order and mark its ends before tracing.",
+                "Do not assume an ADT must be implemented with one physical storage representation.",
+                "Direct indexing is not the same as searching an unsorted array by value."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A02.02-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Start with an empty FIFO queue. Enqueue 3, enqueue 9, dequeue, enqueue 4, dequeue. List the two returned values and the remaining queue."
+          }
+        ],
+        "hints": [
+          "FIFO removes the item that arrived first.",
+          "After the first dequeue, 9 is at the front; 4 joins at the rear."
+        ],
+        "solution": "The returned values are 3 then 9. The remaining queue holds 4."
+      },
+      "summary": "Choose by required behavior: index, links, LIFO, FIFO, hierarchy or connectivity. Sketch the structure state after each mutation. Next: B03.02 linear search; later B03 lessons cover stacks, queues and trees.",
+      "questions": [
+        {
+          "id": "A02.02-Q01",
+          "lessonId": "A02.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A02.02-O1"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which ADT best models undoing edits in reverse order of application?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A02.02-Q01-A",
+              "text": "Stack",
+              "explanation": "Latest edit must be removed first."
+            },
+            {
+              "id": "A02.02-Q01-B",
+              "text": "FIFO queue",
+              "explanation": "Removes the earliest edit first."
+            },
+            {
+              "id": "A02.02-Q01-C",
+              "text": "Unordered set",
+              "explanation": "Does not preserve edit order."
+            },
+            {
+              "id": "A02.02-Q01-D",
+              "text": "Graph of locations",
+              "explanation": "Connectivity does not specify reverse-time removal."
+            }
+          ],
+          "correctOptionId": "A02.02-Q01-A",
+          "rationale": "Reverse chronological removal is LIFO, which is the stack contract.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S02"
+          ]
+        },
+        {
+          "id": "A02.02-Q02",
+          "lessonId": "A02.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A02.02-O1"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which structure normally allows direct retrieval by a valid numeric position without following a series of node links?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A02.02-Q02-A",
+              "text": "Singly linked list",
+              "explanation": "Finding an arbitrary position normally traverses links."
+            },
+            {
+              "id": "A02.02-Q02-B",
+              "text": "Array",
+              "explanation": "Indexed elements allow direct addressing."
+            },
+            {
+              "id": "A02.02-Q02-C",
+              "text": "FIFO queue",
+              "explanation": "Exposes the front, not arbitrary index access."
+            },
+            {
+              "id": "A02.02-Q02-D",
+              "text": "LIFO stack",
+              "explanation": "Exposes the top, not arbitrary index access."
+            }
+          ],
+          "correctOptionId": "A02.02-Q02-B",
+          "rationale": "The requirement is positional lookup, so indexed array access fits.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S02"
+          ]
+        },
+        {
+          "id": "A02.02-Q03",
+          "lessonId": "A02.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A02.02-O2"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "An empty stack receives push(7), push(4), pop(), push(9), push(2), pop(). Which pair of values is returned by the two pops, in order?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A02.02-Q03-A",
+              "text": "7, 4",
+              "explanation": "Uses FIFO rather than LIFO."
+            },
+            {
+              "id": "A02.02-Q03-B",
+              "text": "4, 9",
+              "explanation": "The second pop removes 2, not 9."
+            },
+            {
+              "id": "A02.02-Q03-C",
+              "text": "4, 2",
+              "explanation": "The newest entries at the two removals are 4 and 2."
+            },
+            {
+              "id": "A02.02-Q03-D",
+              "text": "2, 4",
+              "explanation": "Reverses the order of returns."
+            }
+          ],
+          "correctOptionId": "A02.02-Q03-C",
+          "rationale": "The stack states are [7,4] → [7] → [7,9] → [7,9,2] → [7,9]. Returned values are 4 then 2.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S02"
+          ]
+        },
+        {
+          "id": "A02.02-Q04",
+          "lessonId": "A02.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A02.02-O3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A railway model must represent stations and bidirectional routes; there may be multiple routes between two regions and closed loops. Which structure naturally models the relationships?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A02.02-Q04-A",
+              "text": "Rooted tree",
+              "explanation": "A tree cannot represent a loop without ceasing to be a tree."
+            },
+            {
+              "id": "A02.02-Q04-B",
+              "text": "Stack",
+              "explanation": "Only captures last-in-first-out order."
+            },
+            {
+              "id": "A02.02-Q04-C",
+              "text": "FIFO queue",
+              "explanation": "Only captures arrival order."
+            },
+            {
+              "id": "A02.02-Q04-D",
+              "text": "Undirected graph",
+              "explanation": "Stations are vertices and bidirectional connections are edges; cycles are permitted."
+            }
+          ],
+          "correctOptionId": "A02.02-Q04-D",
+          "rationale": "Routes are arbitrary connections and can contain cycles, so use an undirected graph.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S02"
+          ]
+        },
+        {
+          "id": "A02.02-Q05",
+          "lessonId": "A02.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A02.02-O1",
+            "A02.02-O2"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Two empty structures receive the values K, L, M in that order, using push for a stack and enqueue for a queue. Remove one item from each, then add N to each. What will the next stack pop and queue dequeue return, respectively?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A02.02-Q05-A",
+              "text": "N, L",
+              "explanation": "After removing M/K, N is newest and L is oldest in the queue."
+            },
+            {
+              "id": "A02.02-Q05-B",
+              "text": "L, N",
+              "explanation": "Reverses the removal conventions."
+            },
+            {
+              "id": "A02.02-Q05-C",
+              "text": "M, K",
+              "explanation": "These were removed first and are no longer present."
+            },
+            {
+              "id": "A02.02-Q05-D",
+              "text": "N, M",
+              "explanation": "Queue still has L ahead of M."
+            }
+          ],
+          "correctOptionId": "A02.02-Q05-A",
+          "rationale": "Stack becomes [K,L,N] and queue becomes [L,M,N]. Pop removes N; dequeue removes L.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A09.02",
+      "title": "Tables, keys and relationships",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S05",
+        "S11"
+      ],
+      "scope": "Historical IPA English taxonomy, printed pp. 40–44; Identify primary/foreign keys and cardinality from a data model.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "A09.01 database models (planned); familiarity with rows and columns.",
+      "objectives": [
+        {
+          "id": "A09.02-O1",
+          "text": "Identify primary, candidate and foreign keys."
+        },
+        {
+          "id": "A09.02-O2",
+          "text": "Interpret one-to-one, one-to-many and many-to-many relationships."
+        },
+        {
+          "id": "A09.02-O3",
+          "text": "Apply referential integrity and junction-table design to a simple scenario."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Rows, columns and keys",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In a relational database, a table describes a type of fact; a row records one instance, and a column is an attribute. A candidate key is a minimal combination of columns that uniquely identifies a row. A primary key is the chosen candidate key and cannot contain NULL. A composite key uses more than one column. A foreign key links values in a referencing table to a primary or unique key in a referenced table. A foreign key can repeat unless another constraint forbids it; it may be NULL unless required by a NOT NULL constraint."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — One-to-many",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A store tracks customers and orders. Each order belongs to exactly one customer. Customer.CustomerID is the primary key; Orders.OrderID is the primary key and Orders.CustomerID is a required foreign key."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Customers.CustomerID",
+                "Name"
+              ],
+              "rows": [
+                [
+                  "C11",
+                  "Mya"
+                ],
+                [
+                  "C22",
+                  "Lin"
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Orders.OrderID",
+                "CustomerID"
+              ],
+              "rows": [
+                [
+                  "O1",
+                  "C11"
+                ],
+                [
+                  "O2",
+                  "C11"
+                ],
+                [
+                  "O3",
+                  "C22"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "One customer may have zero or many orders; each shown order has exactly one customer. Repeating C11 is valid in Orders. An order referencing C99 cannot be inserted while that required customer is absent."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Many-to-many",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Students can join many clubs; each club can have many students. Use Student(StudentID PK), Club(ClubID PK), and Membership(StudentID FK, ClubID FK). PK means primary key; FK means foreign key. The pair (StudentID, ClubID) is the composite primary key in Membership if each student may join a given club at most once."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "StudentID",
+                "ClubID"
+              ],
+              "rows": [
+                [
+                  "S1",
+                  "Art"
+                ],
+                [
+                  "S1",
+                  "Chess"
+                ],
+                [
+                  "S2",
+                  "Art"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "The same student and club may occur on different rows separately; the pair cannot repeat. Two one-to-many relationships implement the many-to-many association."
+            }
+          ]
+        },
+        {
+          "title": "Cardinality and integrity",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A one-to-one relationship can be enforced with a unique required foreign key where each child must have one parent. A one-to-many relationship permits repeating the parent key in the child. Referential integrity requires a non-null foreign-key value to resolve to an existing referenced key. Deleting a referenced row usually requires an explicit rule, for example reject deletion or cascade; do not guess the rule."
+            },
+            {
+              "type": "list",
+              "items": [
+                "A name is not automatically a key; duplicates or name changes may occur.",
+                "Do not make a repeating foreign key the only primary key if the parent can have many children.",
+                "Represent many-to-many relationships with a junction table, not repeated comma-separated IDs in a cell."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A09.02-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A course has many enrollments, and a learner can enroll in many courses. Each learner can enroll in each course at most once. Propose table keys for Learner, Course and Enrollment."
+          }
+        ],
+        "hints": [
+          "Each main table needs one stable identifier.",
+          "Enrollment represents a pair; both identifiers also reference their parent table."
+        ],
+        "solution": "Learner(LearnerID PK), Course(CourseID PK), Enrollment(LearnerID FK, CourseID FK, composite PK (LearnerID, CourseID))."
+      },
+      "summary": "Primary keys identify rows; foreign keys link them. Determine cardinality from the stated business rules and enforce unique combinations where appropriate. Next: A09.03 ER diagrams and constraints (planned).",
+      "questions": [
+        {
+          "id": "A09.02-Q01",
+          "lessonId": "A09.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A09.02-O1"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A Student table has StudentID, Name, ClassName and BirthMonth. StudentID is required and unique; values in each of the other three columns may repeat. Which column is the most suitable primary key?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.02-Q01-A",
+              "text": "Name",
+              "explanation": "Different students may share a name."
+            },
+            {
+              "id": "A09.02-Q01-B",
+              "text": "StudentID",
+              "explanation": "It is guaranteed to uniquely identify every row and is required."
+            },
+            {
+              "id": "A09.02-Q01-C",
+              "text": "ClassName",
+              "explanation": "Many students can attend one class."
+            },
+            {
+              "id": "A09.02-Q01-D",
+              "text": "BirthMonth",
+              "explanation": "Many students may share a month."
+            }
+          ],
+          "correctOptionId": "A09.02-Q01-B",
+          "rationale": "Choose a mandatory stable unique identifier. StudentID satisfies the given conditions.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S11"
+          ]
+        },
+        {
+          "id": "A09.02-Q02",
+          "lessonId": "A09.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A09.02-O2"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Each employee is assigned to exactly one department; each department may have any number of employees. What is the cardinality from Department to Employee?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.02-Q02-A",
+              "text": "Many-to-one",
+              "explanation": "This is the reverse direction, Employee to Department."
+            },
+            {
+              "id": "A09.02-Q02-B",
+              "text": "One-to-one",
+              "explanation": "Would allow at most one employee for each department."
+            },
+            {
+              "id": "A09.02-Q02-C",
+              "text": "One-to-many",
+              "explanation": "A department may be referenced by many employee rows."
+            },
+            {
+              "id": "A09.02-Q02-D",
+              "text": "Many-to-many",
+              "explanation": "Would allow one employee to belong to multiple departments."
+            }
+          ],
+          "correctOptionId": "A09.02-Q02-C",
+          "rationale": "Read the direction carefully: one department can have multiple matching employees.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S11"
+          ]
+        },
+        {
+          "id": "A09.02-Q03",
+          "lessonId": "A09.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A09.02-O3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Product has keys P1 and P2. SaleLine has a required ProductID foreign key referencing Product, with no other constraints on ProductID. Which value would violate referential integrity?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.02-Q03-A",
+              "text": "P1",
+              "explanation": "P1 exists in the referenced table."
+            },
+            {
+              "id": "A09.02-Q03-B",
+              "text": "P2",
+              "explanation": "P2 exists in the referenced table."
+            },
+            {
+              "id": "A09.02-Q03-C",
+              "text": "P1 already used in another SaleLine",
+              "explanation": "A foreign key can repeat in different referencing rows."
+            },
+            {
+              "id": "A09.02-Q03-D",
+              "text": "P3",
+              "explanation": "No referenced Product row has key P3."
+            }
+          ],
+          "correctOptionId": "A09.02-Q03-D",
+          "rationale": "A required foreign key must match an existing key. P3 is absent; repetition is permitted.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S11"
+          ]
+        },
+        {
+          "id": "A09.02-Q04",
+          "lessonId": "A09.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A09.02-O1",
+            "A09.02-O3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A MeetingAttendance table stores (MeetingID, EmployeeID) and one row per attendee per meeting. An employee may attend many meetings, and each meeting may have many employees. Which primary key enforces this rule?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.02-Q04-A",
+              "text": "(MeetingID, EmployeeID)",
+              "explanation": "The pair uniquely identifies participation."
+            },
+            {
+              "id": "A09.02-Q04-B",
+              "text": "MeetingID",
+              "explanation": "Would allow only one attendee per meeting."
+            },
+            {
+              "id": "A09.02-Q04-C",
+              "text": "EmployeeID",
+              "explanation": "Would allow only one meeting per employee."
+            },
+            {
+              "id": "A09.02-Q04-D",
+              "text": "MeetingDate",
+              "explanation": "Multiple meetings and attendees may share a date."
+            }
+          ],
+          "correctOptionId": "A09.02-Q04-A",
+          "rationale": "Neither identifier alone is unique. Their pair allows each employee at each meeting exactly once.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S11"
+          ]
+        },
+        {
+          "id": "A09.02-Q05",
+          "lessonId": "A09.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A09.02-O2",
+            "A09.02-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A clinic stores Doctor(DoctorID PK), Patient(PatientID PK), and Visit(VisitID PK, DoctorID FK, PatientID FK). One doctor may see the same patient on different visits. Which change would incorrectly prevent those repeat visits?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.02-Q05-A",
+              "text": "Require VisitID to be unique",
+              "explanation": "This distinguishes visits, including repeat visits."
+            },
+            {
+              "id": "A09.02-Q05-B",
+              "text": "Require the pair (DoctorID, PatientID) to be unique in Visit",
+              "explanation": "A second visit for the same pair would then violate uniqueness."
+            },
+            {
+              "id": "A09.02-Q05-C",
+              "text": "Require DoctorID to match an existing Doctor",
+              "explanation": "This ensures a valid reference without limiting repeat visits."
+            },
+            {
+              "id": "A09.02-Q05-D",
+              "text": "Require PatientID to be non-null",
+              "explanation": "This makes a patient mandatory without restricting repeated pairs."
+            }
+          ],
+          "correctOptionId": "A09.02-Q05-B",
+          "rationale": "VisitID identifies an encounter; a pair can occur many times. A unique pair imposes a rule contrary to repeat visits.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A10.02",
+      "title": "OSI and TCP/IP",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S03"
+      ],
+      "scope": "Historical IPA English taxonomy, printed pp. 45–50; Assign networking functions and protocols to appropriate layers.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "A10.01 network types (planned); basic idea of a sender and receiver.",
+      "objectives": [
+        {
+          "id": "A10.02-O1",
+          "text": "Identify the role of the seven OSI layers."
+        },
+        {
+          "id": "A10.02-O2",
+          "text": "Relate TCP/IP layers and common protocols to their functions."
+        },
+        {
+          "id": "A10.02-O3",
+          "text": "Trace encapsulation and choose the layer responsible for a stated task."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Why network layers exist",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Break communication into responsibilities: get bits onto a medium, send frames over a link, route packets between networks, communicate between applications, and represent data. A protocol is a set of rules understood by communicating entities. A layered model separates these functions so a change in the physical medium need not redesign every application. OSI is a seven-layer reference model; the commonly taught four-layer TCP/IP model groups related functions differently."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "OSI layer (top to bottom)",
+                "Main role"
+              ],
+              "rows": [
+                [
+                  "7 Application",
+                  "Network service used by applications"
+                ],
+                [
+                  "6 Presentation",
+                  "Representation, encoding and transformation"
+                ],
+                [
+                  "5 Session",
+                  "Manage logical dialog/session"
+                ],
+                [
+                  "4 Transport",
+                  "End-to-end process communication"
+                ],
+                [
+                  "3 Network",
+                  "Logical addressing and routing"
+                ],
+                [
+                  "2 Data link",
+                  "Frame transfer over a local link"
+                ],
+                [
+                  "1 Physical",
+                  "Transmit raw bits as signals"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "TCP/IP model and protocol examples",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Four-layer TCP/IP model",
+                "Related OSI layers",
+                "Examples"
+              ],
+              "rows": [
+                [
+                  "Application",
+                  "5–7",
+                  "HTTP, DNS, SMTP"
+                ],
+                [
+                  "Transport",
+                  "4",
+                  "TCP, UDP"
+                ],
+                [
+                  "Internet",
+                  "3",
+                  "IP, ICMP"
+                ],
+                [
+                  "Link / network access",
+                  "1–2",
+                  "Ethernet, Wi-Fi"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "TCP provides an ordered reliable byte stream between endpoints when successful; UDP sends datagrams without TCP-style delivery and ordering guarantees. IP provides addressing and routing across networks, not reliable application delivery. Ethernet frames and MAC addresses handle link-level delivery. HTTP exchanges application messages; DNS resolves names to records such as IP addresses."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Request through a router",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A laptop sends an HTTP request over TCP/IP across an Ethernet link. Application creates the HTTP message; TCP forms a transport segment, IP carries it in a packet with IP addresses, and Ethernet adds link framing. The receiving link device examines a frame header. A router normally forwards at the IP layer and constructs suitable link framing on the next link. At the destination, layers remove or interpret their own headers (decapsulation)."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Need",
+                "Which function?"
+              ],
+              "rows": [
+                [
+                  "Choose next IP network",
+                  "Network / Internet"
+                ],
+                [
+                  "Identify server-side application endpoint",
+                  "Transport port"
+                ],
+                [
+                  "Send to a device on the local Ethernet link",
+                  "Data link"
+                ],
+                [
+                  "Interpret requested web resource",
+                  "Application"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Worked example — UDP vs TCP",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A file transfer must receive bytes in order and detect lost data. TCP is appropriate for its reliable ordered stream; the application must nevertheless check whether the transfer completed successfully. A telemetry program sends frequent measurements and is designed to tolerate lost samples; UDP can be appropriate when low overhead matters and the application handles its own requirements. Neither protocol by itself encrypts application data."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Do not confuse MAC addresses (local link) with IP addresses (logical network) or port numbers (transport endpoints).",
+                "Do not treat TCP as a routing protocol or IP as a delivery guarantee.",
+                "TCP/IP application covers several OSI functions; do not force exact equivalence beyond the conventional mapping."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A10.02-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A browser must resolve a hostname, send an ordered request stream, route traffic across two networks, and transfer frames on the local link. Name one protocol or function for each step."
+          }
+        ],
+        "hints": [
+          "Start from application-level name resolution.",
+          "Separate end-to-end transport, routing and frame delivery."
+        ],
+        "solution": "DNS resolves the name; TCP provides an ordered byte stream; IP supports routing; Ethernet or Wi-Fi transfers frames over the local link."
+      },
+      "summary": "Remember application = message, transport = process communication, network = IP routing, link = local frames, physical = signals. Layer functions matter more than memorizing names. Next: A10.03 media, data link and Ethernet (planned).",
+      "questions": [
+        {
+          "id": "A10.02-Q01",
+          "lessonId": "A10.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A10.02-O1"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which OSI layer is primarily responsible for routing packets between different IP networks?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.02-Q01-A",
+              "text": "Physical",
+              "explanation": "Transmits bits as signals."
+            },
+            {
+              "id": "A10.02-Q01-B",
+              "text": "Presentation",
+              "explanation": "Concerns data representation."
+            },
+            {
+              "id": "A10.02-Q01-C",
+              "text": "Network",
+              "explanation": "Layer 3 chooses routes using logical addresses."
+            },
+            {
+              "id": "A10.02-Q01-D",
+              "text": "Application",
+              "explanation": "Provides network services to applications."
+            }
+          ],
+          "correctOptionId": "A10.02-Q01-C",
+          "rationale": "Routing across networks is the network-layer function.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03"
+          ]
+        },
+        {
+          "id": "A10.02-Q02",
+          "lessonId": "A10.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A10.02-O2"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which protocol is used to resolve a domain name into records such as an IP address?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.02-Q02-A",
+              "text": "TCP",
+              "explanation": "Transport protocol; may carry DNS but does not resolve names."
+            },
+            {
+              "id": "A10.02-Q02-B",
+              "text": "Ethernet",
+              "explanation": "Local frame transfer, not name resolution."
+            },
+            {
+              "id": "A10.02-Q02-C",
+              "text": "IP",
+              "explanation": "Logical addressing and packet forwarding, not name lookup."
+            },
+            {
+              "id": "A10.02-Q02-D",
+              "text": "DNS",
+              "explanation": "Domain Name System queries resource records."
+            }
+          ],
+          "correctOptionId": "A10.02-Q02-D",
+          "rationale": "DNS is the application-level naming service.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03"
+          ]
+        },
+        {
+          "id": "A10.02-Q03",
+          "lessonId": "A10.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A10.02-O2"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A service sends frequently updated sensor readings. Its application is designed to tolerate missing or out-of-order messages, and the transport should avoid TCP connection setup. Which transport protocol best fits these requirements?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.02-Q03-A",
+              "text": "UDP",
+              "explanation": "Datagrams do not require a TCP connection and do not promise ordering."
+            },
+            {
+              "id": "A10.02-Q03-B",
+              "text": "TCP",
+              "explanation": "Provides an ordered byte stream and connection establishment."
+            },
+            {
+              "id": "A10.02-Q03-C",
+              "text": "HTTP",
+              "explanation": "An application protocol, not a transport protocol."
+            },
+            {
+              "id": "A10.02-Q03-D",
+              "text": "ICMP",
+              "explanation": "Internet-layer control messages, not general application transport."
+            }
+          ],
+          "correctOptionId": "A10.02-Q03-A",
+          "rationale": "Because loss/order handling is an application decision and TCP connection setup is not wanted, UDP fits the stated constraints.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03"
+          ]
+        },
+        {
+          "id": "A10.02-Q04",
+          "lessonId": "A10.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A10.02-O3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which order lists the conventional encapsulation from application data down to transmission on Ethernet when using TCP over IP?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.02-Q04-A",
+              "text": "Application message → IP packet → TCP segment → Ethernet frame",
+              "explanation": "In TCP over IP, the IP packet carries TCP, not the reverse."
+            },
+            {
+              "id": "A10.02-Q04-B",
+              "text": "Application message → TCP segment → IP packet → Ethernet frame",
+              "explanation": "Each lower layer carries data from the layer above it."
+            },
+            {
+              "id": "A10.02-Q04-C",
+              "text": "Ethernet frame → IP packet → TCP segment → application message",
+              "explanation": "This order describes receiving/decapsulation."
+            },
+            {
+              "id": "A10.02-Q04-D",
+              "text": "Application message → Ethernet frame → TCP segment → IP packet",
+              "explanation": "Ethernet provides the lower link framing, not an intermediate TCP layer."
+            }
+          ],
+          "correctOptionId": "A10.02-Q04-B",
+          "rationale": "Transport adds TCP information, IP carries the transport unit, then the link frames the packet for transmission.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03"
+          ]
+        },
+        {
+          "id": "A10.02-Q05",
+          "lessonId": "A10.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A10.02-O1",
+            "A10.02-O2",
+            "A10.02-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A receiving host has a web service on TCP port 443 and a second service on TCP port 8443. Both share the same local IP and link interface. Which field allows inbound TCP data to be directed toward the intended listening service at that host?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.02-Q05-A",
+              "text": "Destination IP address",
+              "explanation": "Both services share the same host address."
+            },
+            {
+              "id": "A10.02-Q05-B",
+              "text": "Ethernet destination MAC address",
+              "explanation": "Both share the same interface."
+            },
+            {
+              "id": "A10.02-Q05-C",
+              "text": "Destination TCP port",
+              "explanation": "The port distinguishes listening transport endpoints on the same host."
+            },
+            {
+              "id": "A10.02-Q05-D",
+              "text": "IP time-to-live",
+              "explanation": "Limits forwarding lifetime; it does not identify the service."
+            }
+          ],
+          "correctOptionId": "A10.02-Q05-C",
+          "rationale": "IP and MAC address the host/interface in their respective scopes; the destination transport port helps select the process endpoint.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A11.01",
+      "title": "Security objectives and assets",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S06",
+        "S13"
+      ],
+      "scope": "Historical IPA English taxonomy, printed pp. 51–58; Classify confidentiality, integrity and availability effects.",
+      "minutes": [
+        15,
+        25
+      ],
+      "prerequisites": "No security experience required; basic understanding of data and systems.",
+      "objectives": [
+        {
+          "id": "A11.01-O1",
+          "text": "Define confidentiality, integrity and availability using practical examples."
+        },
+        {
+          "id": "A11.01-O2",
+          "text": "Distinguish assets and security impacts from threats and safeguards."
+        },
+        {
+          "id": "A11.01-O3",
+          "text": "Match a safeguard to the main security objective stated in a scenario."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Information assets and the CIA triad",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An asset is something valuable to an organization, such as records, a service, hardware or credentials. Information security protects assets against harmful events. Confidentiality limits access and disclosure to authorized parties. Integrity protects accuracy and completeness against improper alteration. Availability means authorized users can access a usable service or information when needed. A single event can harm more than one property; questions may ask which property is directly affected by a particular described outcome."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Property",
+                "Question to ask",
+                "Example of loss"
+              ],
+              "rows": [
+                [
+                  "Confidentiality",
+                  "Who may read it?",
+                  "Private marks are exposed"
+                ],
+                [
+                  "Integrity",
+                  "Is it correct and complete?",
+                  "Marks are silently changed"
+                ],
+                [
+                  "Availability",
+                  "Can authorized users use it when needed?",
+                  "The results service is inaccessible"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Worked example — School records",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A teacher must read and edit only assigned classes. A student must read their own marks, and the service must remain accessible during enrollment. Access-control checks help protect confidentiality and integrity. A controlled change history helps detect incorrect edits. Redundant service components and tested recovery procedures can support availability. These controls serve different but overlapping objectives."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Match evidence to safeguards",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A technician wants to detect accidental corruption of a downloaded file. Compare a newly computed cryptographic digest with a trusted expected digest. If they differ, the byte sequence differs (barring unusual situations such as inconsistent inputs). A digest alone does not hide the file or ensure it can be downloaded. If the expected digest came from an attacker-controlled source, the check is not trustworthy."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Need",
+                "Appropriate safeguard example"
+              ],
+              "rows": [
+                [
+                  "Limit unauthorized reading",
+                  "Access controls; encryption with protected keys"
+                ],
+                [
+                  "Detect unintended changes",
+                  "Trusted digest or authenticated integrity mechanism"
+                ],
+                [
+                  "Restore lost access to a service",
+                  "Tested backups and recovery; redundancy where needed"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Common traps",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "A password does not automatically ensure correct data or uninterrupted service. Identify the exact risk.",
+                "Encryption without integrity protection does not necessarily detect tampering; a digest without a trusted reference does not authenticate the source.",
+                "A backup improves recoverability only if restoration is feasible and tested; it cannot make an outage impossible."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A11.01-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For each event, identify the most directly harmed property: (1) an unapproved person reads payroll figures; (2) an authorized recipient receives a modified invoice total; (3) staff cannot retrieve required records due to a failed service."
+          }
+        ],
+        "hints": [
+          "Ask read, correct, or reachable.",
+          "Focus on the described impact, not the software that caused it."
+        ],
+        "solution": "(1) Confidentiality, (2) integrity, and (3) availability. Real incidents can affect multiple objectives, but each event describes one primary impact."
+      },
+      "summary": "CIA describes protection goals, not specific products. Identify the asset and observed harm first, then choose a control that addresses it. Next: A11.02 threats and vulnerabilities (planned), and B05.04 applied user roles and access management.",
+      "questions": [
+        {
+          "id": "A11.01-Q01",
+          "lessonId": "A11.01",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A11.01-O1"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "An unapproved visitor obtains a copy of a confidential report. No data is altered and the service stays online. Which objective is directly violated?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.01-Q01-A",
+              "text": "Integrity",
+              "explanation": "The scenario explicitly excludes alteration."
+            },
+            {
+              "id": "A11.01-Q01-B",
+              "text": "Availability",
+              "explanation": "Authorized users can still use the service."
+            },
+            {
+              "id": "A11.01-Q01-C",
+              "text": "Usability",
+              "explanation": "The problem concerns access permission, not ease of use."
+            },
+            {
+              "id": "A11.01-Q01-D",
+              "text": "Confidentiality",
+              "explanation": "Information was disclosed to an unauthorized person."
+            }
+          ],
+          "correctOptionId": "A11.01-Q01-D",
+          "rationale": "The described harm is unauthorized disclosure, which directly violates confidentiality.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S06",
+            "S13"
+          ]
+        },
+        {
+          "id": "A11.01-Q02",
+          "lessonId": "A11.01",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A11.01-O1",
+            "A11.01-O2"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Authorized staff cannot reach an inventory service during required operating hours. The stored records remain unchanged and private. Which property is directly affected?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.01-Q02-A",
+              "text": "Availability",
+              "explanation": "Authorized users cannot obtain the service when needed."
+            },
+            {
+              "id": "A11.01-Q02-B",
+              "text": "Confidentiality",
+              "explanation": "No unauthorized disclosure is stated."
+            },
+            {
+              "id": "A11.01-Q02-C",
+              "text": "Integrity",
+              "explanation": "Records are stated to be unchanged."
+            },
+            {
+              "id": "A11.01-Q02-D",
+              "text": "Data classification",
+              "explanation": "Classifying data does not describe the outage."
+            }
+          ],
+          "correctOptionId": "A11.01-Q02-A",
+          "rationale": "Inability to use a required service is an availability problem.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S06",
+            "S13"
+          ]
+        },
+        {
+          "id": "A11.01-Q03",
+          "lessonId": "A11.01",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A11.01-O1",
+            "A11.01-O3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A software distributor publishes a trusted expected digest for a file. Which action best detects whether a downloaded copy differs from the published file?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.01-Q03-A",
+              "text": "Encrypt the downloaded file using a local key",
+              "explanation": "Encryption hides content, but does not compare it with the original."
+            },
+            {
+              "id": "A11.01-Q03-B",
+              "text": "Compute its digest and compare it with the trusted expected digest",
+              "explanation": "A mismatch detects differing file contents."
+            },
+            {
+              "id": "A11.01-Q03-C",
+              "text": "Rename the downloaded file",
+              "explanation": "Changing its name does not establish content integrity."
+            },
+            {
+              "id": "A11.01-Q03-D",
+              "text": "Store a second copy of the downloaded file",
+              "explanation": "Both copies could contain the same incorrect bytes."
+            }
+          ],
+          "correctOptionId": "A11.01-Q03-B",
+          "rationale": "Check integrity using a newly computed digest against a trusted expected value, rather than comparing filenames or copies.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S06",
+            "S13"
+          ]
+        },
+        {
+          "id": "A11.01-Q04",
+          "lessonId": "A11.01",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A11.01-O2",
+            "A11.01-O3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A branch server may fail. The requirement is to restore records from yesterday within an agreed recovery window, and the organization can tolerate one day of lost changes. Which measure most directly supports that requirement?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.01-Q04-A",
+              "text": "Require stronger passwords only",
+              "explanation": "Authentication does not restore lost records."
+            },
+            {
+              "id": "A11.01-Q04-B",
+              "text": "Restrict read access to supervisors only",
+              "explanation": "Permissions do not recreate unavailable records."
+            },
+            {
+              "id": "A11.01-Q04-C",
+              "text": "Create regular backups and test timed restoration",
+              "explanation": "Verified recoverability addresses the stated restoration window and data age."
+            },
+            {
+              "id": "A11.01-Q04-D",
+              "text": "Encrypt every record but keep no backup",
+              "explanation": "Encrypted records can still become unavailable or lost."
+            }
+          ],
+          "correctOptionId": "A11.01-Q04-C",
+          "rationale": "The goal is recoverability. Backups at an appropriate frequency plus tested restoration provide direct evidence of meeting it.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S06",
+            "S13"
+          ]
+        },
+        {
+          "id": "A11.01-Q05",
+          "lessonId": "A11.01",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A11.01-O1",
+            "A11.01-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A finance system must let only authorized approvers change payment status, and later detect who made a particular change. Which combination best addresses these specific integrity and accountability needs?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.01-Q05-A",
+              "text": "File compression and redundant network links",
+              "explanation": "Compression and link redundancy do not enforce approval or trace changes."
+            },
+            {
+              "id": "A11.01-Q05-B",
+              "text": "Public read/write access with daily backups",
+              "explanation": "Public editing violates authorization; backups alone do not attribute changes."
+            },
+            {
+              "id": "A11.01-Q05-C",
+              "text": "Encryption at rest without access checks or logging",
+              "explanation": "Protects stored confidentiality under suitable conditions, but does not enforce approval or attribution."
+            },
+            {
+              "id": "A11.01-Q05-D",
+              "text": "Role-based update permissions and protected audit records",
+              "explanation": "Limits authorized changes and records attributable activity."
+            }
+          ],
+          "correctOptionId": "A11.01-Q05-D",
+          "rationale": "Restrict the ability to modify state, and keep protected attributable audit evidence. Both safeguards are necessary for the stated objectives.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S06",
+            "S13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A14.03",
+      "title": "Schedule and critical path",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S09",
+        "S12"
+      ],
+      "scope": "Historical IPA English taxonomy, printed pp. 80–87; Compute network dependencies, duration, float and critical path.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "A14.01 project organization and A14.02 scope/WBS (planned); addition and subtraction.",
+      "objectives": [
+        {
+          "id": "A14.03-O1",
+          "text": "Read task durations and finish-to-start dependency networks."
+        },
+        {
+          "id": "A14.03-O2",
+          "text": "Calculate earliest starts, finishes and overall project duration."
+        },
+        {
+          "id": "A14.03-O3",
+          "text": "Find critical paths and total float using forward and backward passes."
+        }
+      ],
+      "sections": [
+        {
+          "title": "From activities to a schedule",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A project is temporary work with an intended result. Break it into activities, assign duration estimates and identify dependencies. With finish-to-start, a successor may start only when every predecessor is complete. This lesson uses day 0 as time origin, fixed durations, no resource limits or external date constraints, and no lag. Parallel activities can run at the same time. A critical path is a longest-duration dependency path; delaying it without compensation delays completion."
+            },
+            {
+              "type": "text",
+              "text": "Forward pass: earliest start ES = maximum earliest finish of all predecessors (0 for a starting task); earliest finish EF = ES + duration. Overall duration = maximum EF of terminal tasks. If a join follows two paths, the earlier-finishing path waits for the later one."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Forward pass",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Start A and B together. C follows A; D follows B. E requires C and D to finish. Durations are days."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Task",
+                "Predecessors",
+                "d",
+                "ES",
+                "EF"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "—",
+                  "3",
+                  "0",
+                  "3"
+                ],
+                [
+                  "B",
+                  "—",
+                  "2",
+                  "0",
+                  "2"
+                ],
+                [
+                  "C",
+                  "A",
+                  "4",
+                  "3",
+                  "7"
+                ],
+                [
+                  "D",
+                  "B",
+                  "3",
+                  "2",
+                  "5"
+                ],
+                [
+                  "E",
+                  "C, D",
+                  "2",
+                  "7",
+                  "9"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Path A–C–E takes 3+4+2=9 days. B–D–E takes 2+3+2=7. E cannot start before day 7; the project finishes at day 9."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Backward pass and float",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Start from the required completion time (here the earliest possible day 9). Latest finish LF = minimum latest start of successors (9 for a terminal activity); latest start LS = LF − duration. Total float = LS − ES = LF − EF. Zero float identifies critical activities under these assumptions."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Task",
+                "ES",
+                "EF",
+                "LS",
+                "LF",
+                "Float"
+              ],
+              "rows": [
+                [
+                  "E",
+                  "7",
+                  "9",
+                  "7",
+                  "9",
+                  "0"
+                ],
+                [
+                  "C",
+                  "3",
+                  "7",
+                  "3",
+                  "7",
+                  "0"
+                ],
+                [
+                  "D",
+                  "2",
+                  "5",
+                  "4",
+                  "7",
+                  "2"
+                ],
+                [
+                  "A",
+                  "0",
+                  "3",
+                  "0",
+                  "3",
+                  "0"
+                ],
+                [
+                  "B",
+                  "0",
+                  "2",
+                  "2",
+                  "4",
+                  "2"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "A–C–E is critical. The B–D branch can slip by a total of 2 days without extending the project; that shared path float is not 2 days independently for each activity."
+            }
+          ]
+        },
+        {
+          "title": "Multiple critical paths and mistakes",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "If two paths both determine the finishing time, both are critical. Shortening only one tied critical path need not shorten the project because the other remains. Critical paths may change when durations change."
+            },
+            {
+              "type": "list",
+              "items": [
+                "At a dependency join take the maximum finish, not the sum or minimum.",
+                "A long task alone may not be on the critical path; compare full dependency paths.",
+                "Do not confuse float with arbitrary spare resources or count the same branch float twice."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A14.03-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A (4 days) and B (6 days) start on day 0. C (3 days) follows A; D (2 days) follows B. E (1 day) follows both C and D. What is project duration, critical path and total float of C?"
+          }
+        ],
+        "hints": [
+          "Compute C and D finish times separately.",
+          "E starts at max(C finish,D finish). Work backward from E to C."
+        ],
+        "solution": "C finishes at 7, D at 8, E starts 8 and finishes 9. Critical path B–D–E (9 days). C can finish as late as day 8, so float = 8−7 = 1 day."
+      },
+      "summary": "Compute ES/EF forward using maximum predecessor finish; LS/LF backward using minimum successor start. Total float = LS−ES. Recheck the critical path after changes. Next: A14.04 resources and estimates (planned).",
+      "questions": [
+        {
+          "id": "A14.03-Q01",
+          "lessonId": "A14.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A14.03-O1"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A 5-day activity must complete before a 3-day activity can start. Starting at day 0 with no lag, when do both activities finish?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A14.03-Q01-A",
+              "text": "Day 8",
+              "explanation": "Finish-to-start sequence requires 5+3 days."
+            },
+            {
+              "id": "A14.03-Q01-B",
+              "text": "Day 5",
+              "explanation": "Ignores the successor duration."
+            },
+            {
+              "id": "A14.03-Q01-C",
+              "text": "Day 3",
+              "explanation": "Ignores the predecessor duration."
+            },
+            {
+              "id": "A14.03-Q01-D",
+              "text": "Day 2",
+              "explanation": "Subtracts durations instead of scheduling them."
+            }
+          ],
+          "correctOptionId": "A14.03-Q01-A",
+          "rationale": "The successor starts at day 5 and takes three days; it completes at day 8.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S09",
+            "S12"
+          ]
+        },
+        {
+          "id": "A14.03-Q02",
+          "lessonId": "A14.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A14.03-O2"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Task Z depends on two predecessor tasks with earliest finishes at days 6 and 9. With zero lag, what is Z’s earliest start?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A14.03-Q02-A",
+              "text": "Day 6",
+              "explanation": "The other predecessor would still be running."
+            },
+            {
+              "id": "A14.03-Q02-B",
+              "text": "Day 9",
+              "explanation": "Both tasks must finish; the later finish controls the join."
+            },
+            {
+              "id": "A14.03-Q02-C",
+              "text": "Day 15",
+              "explanation": "Adds finish times rather than selecting the maximum."
+            },
+            {
+              "id": "A14.03-Q02-D",
+              "text": "Day 3",
+              "explanation": "The difference does not determine the join time."
+            }
+          ],
+          "correctOptionId": "A14.03-Q02-B",
+          "rationale": "For a task with multiple predecessors, ES = max(6,9)=9.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S09",
+            "S12"
+          ]
+        },
+        {
+          "id": "A14.03-Q03",
+          "lessonId": "A14.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A14.03-O2"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Find the earliest completion time for this project. All durations are in days, start at 0, and dependencies are finish-to-start; activities may run in parallel."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Task",
+                "Duration",
+                "Predecessors"
+              ],
+              "rows": [
+                [
+                  "P",
+                  "3",
+                  "—"
+                ],
+                [
+                  "Q",
+                  "7",
+                  "—"
+                ],
+                [
+                  "R",
+                  "5",
+                  "P"
+                ],
+                [
+                  "S",
+                  "2",
+                  "Q, R"
+                ]
+              ]
+            }
+          ],
+          "options": [
+            {
+              "id": "A14.03-Q03-A",
+              "text": "9 days",
+              "explanation": "Uses Q finish 7 as the join time and ignores R."
+            },
+            {
+              "id": "A14.03-Q03-B",
+              "text": "17 days",
+              "explanation": "Adds every activity duration even though independent paths overlap."
+            },
+            {
+              "id": "A14.03-Q03-C",
+              "text": "10 days",
+              "explanation": "P→R finishes at 8, Q at 7; S finishes 8+2=10."
+            },
+            {
+              "id": "A14.03-Q03-D",
+              "text": "8 days",
+              "explanation": "Stops when R finishes, excluding S."
+            }
+          ],
+          "correctOptionId": "A14.03-Q03-C",
+          "rationale": "P finishes 3 and R finishes 8. Q finishes 7. S starts at max(8,7)=8 and finishes at 10.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S09",
+            "S12"
+          ]
+        },
+        {
+          "id": "A14.03-Q04",
+          "lessonId": "A14.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A14.03-O3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A task has ES=4 days, EF=9 days and LF=12 days in a fixed project network. What is its total float?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A14.03-Q04-A",
+              "text": "5 days",
+              "explanation": "EF−ES=5 is duration."
+            },
+            {
+              "id": "A14.03-Q04-B",
+              "text": "8 days",
+              "explanation": "LF−ES mixes latest finish and earliest start."
+            },
+            {
+              "id": "A14.03-Q04-C",
+              "text": "12 days",
+              "explanation": "LF is a time coordinate, not float."
+            },
+            {
+              "id": "A14.03-Q04-D",
+              "text": "3 days",
+              "explanation": "LF−EF=12−9=3 (also LS−ES=7−4)."
+            }
+          ],
+          "correctOptionId": "A14.03-Q04-D",
+          "rationale": "Calculate LF−EF=12−9=3 days.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S09",
+            "S12"
+          ]
+        },
+        {
+          "id": "A14.03-Q05",
+          "lessonId": "A14.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A14.03-O2",
+            "A14.03-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Network X and Y start in parallel. Z follows X; W follows Y; F follows both Z and W. Durations: X=4, Z=5, Y=6, W=3, F=2 (days). What happens to overall duration if Z alone is shortened by 2 days?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A14.03-Q05-A",
+              "text": "Remains 11 days",
+              "explanation": "Both original branches take 9 days; the unchanged Y–W branch still delays F to day 9."
+            },
+            {
+              "id": "A14.03-Q05-B",
+              "text": "Falls to 9 days",
+              "explanation": "Assumes only X–Z was critical and ignores the tied branch."
+            },
+            {
+              "id": "A14.03-Q05-C",
+              "text": "Falls to 10 days",
+              "explanation": "The unchanged branch still needs 9 days before F."
+            },
+            {
+              "id": "A14.03-Q05-D",
+              "text": "Increases to 13 days",
+              "explanation": "Shortening Z under fixed constraints cannot increase the longest path."
+            }
+          ],
+          "correctOptionId": "A14.03-Q05-A",
+          "rationale": "Original paths X–Z–F and Y–W–F both take 11 days. After shortening Z, they take 9 and 11 respectively. The longest still takes 11 days.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S09",
+            "S12"
+          ]
+        }
+      ]
+    },
+    {
       "id": "B02.01",
       "title": "Notation and assignment",
       "version": "0.2.0",
@@ -2357,6 +4950,1264 @@
           "sourceIds": [
             "R02",
             "R05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B02.03",
+      "title": "Selection",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S01"
+      ],
+      "scope": "R02 group 2; R05 pp2–3; Trace if, elseif and else branches.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "B02.01 notation and assignment; A01.05 Boolean logic. Conditions use standard numerical comparisons defined here.",
+      "objectives": [
+        {
+          "id": "B02.03-O1",
+          "text": "Trace if, elseif, else and endif with mutually exclusive branches."
+        },
+        {
+          "id": "B02.03-O2",
+          "text": "Distinguish an if/elseif chain from separate if statements."
+        },
+        {
+          "id": "B02.03-O3",
+          "text": "Select boundary conditions that implement a stated decision rule."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Selection changes which instructions run",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A condition evaluates to true or false. In if (condition), execute the following body only if the condition is true. An elseif is tested only when earlier conditions in that same chain failed. An optional else runs if no earlier branch was chosen. endif marks the end of the selection. Only one body in a single if/elseif/else chain can run. Independent if statements are evaluated separately, using values as they exist at each statement."
+            },
+            {
+              "type": "text",
+              "text": "In the examples, = compares values, ← assigns a value, > means greater than, < less than, ≥ at least, and ≤ at most. AND requires both conditions, OR requires at least one. Parentheses group conditions. All integer variables are initialized before use."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Boundary and branch order",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "integer: marks ← 70\nstring: grade\nif (marks ≥ 80)\n  grade ← \"H\"\nelseif (marks ≥ 60)\n  grade ← \"M\"\nelse\n  grade ← \"L\"\nendif\noutput grade"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "marks",
+                "First condition",
+                "Second condition",
+                "Output"
+              ],
+              "rows": [
+                [
+                  "80",
+                  "true",
+                  "not tested",
+                  "H"
+                ],
+                [
+                  "70",
+                  "false",
+                  "true",
+                  "M"
+                ],
+                [
+                  "60",
+                  "false",
+                  "true",
+                  "M"
+                ],
+                [
+                  "59",
+                  "false",
+                  "false",
+                  "L"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "The program covers disjoint intervals: ≥80, 60–79, and below 60. Test exact boundaries 80 and 60 as well as adjacent values."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Separate conditions",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "integer: x ← 3\nif (x < 5)\n  x ← x + 4\nendif\nif (x > 6)\n  x ← x × 2\nendif\noutput x"
+            },
+            {
+              "type": "text",
+              "text": "The first condition is true, making x=7. The next independent condition uses 7, so it is true and x becomes 14. With elseif instead of the second independent if, the second branch would not be tested after the first branch was chosen."
+            }
+          ]
+        },
+        {
+          "title": "Read the decision before tracing",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "For a rule such as “accept an integer from 10 through 20 inclusive,” the condition is (n ≥ 10) AND (n ≤ 20). Using OR would accept all integers because every integer satisfies at least one half. If several rules overlap, order the most restrictive/highest priority rule first or explicitly exclude the overlap."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Do not evaluate elseif after a true earlier branch.",
+                "Do not use initial values after an assignment has changed them.",
+                "Choose inclusive comparisons when the exact boundary belongs to a category."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "B02.03-G1",
+        "prompt": [
+          {
+            "type": "code",
+            "text": "integer: level ← 5\ninteger: result ← 0\nif (level > 5)\n  result ← 2\nelseif (level ≥ 3)\n  result ← 1\nelse\n  result ← 3\nendif\noutput result"
+          },
+          {
+            "type": "text",
+            "text": "Trace the output. What would change if level were 2?"
+          }
+        ],
+        "hints": [
+          "Check level > 5 at the exact boundary.",
+          "If the first condition is false, examine the next condition."
+        ],
+        "solution": "With level=5 the first condition is false, second true, so output 1. With level=2 both conditions are false and output 3."
+      },
+      "summary": "Trace the first satisfied branch in each chain; for separate selections, retest using updated values. Write boundary partitions before choosing a condition. Next: B02.04 iteration.",
+      "questions": [
+        {
+          "id": "B02.03-Q01",
+          "lessonId": "B02.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "B02.03-O1"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the output?"
+            },
+            {
+              "type": "code",
+              "text": "integer: n ← 8\nif (n ≥ 8)\n  n ← n - 2\nelse\n  n ← n + 2\nendif\noutput n"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.03-Q01-A",
+              "text": "10",
+              "explanation": "The else branch runs only when the condition is false."
+            },
+            {
+              "id": "B02.03-Q01-B",
+              "text": "6",
+              "explanation": "Equality satisfies ≥; execute subtraction."
+            },
+            {
+              "id": "B02.03-Q01-C",
+              "text": "8",
+              "explanation": "Ignores the executed assignment."
+            },
+            {
+              "id": "B02.03-Q01-D",
+              "text": "0",
+              "explanation": "No statement sets n to zero."
+            }
+          ],
+          "correctOptionId": "B02.03-Q01-B",
+          "rationale": "8 ≥ 8 is true, so n becomes 8−2=6; else is skipped.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.03-Q02",
+          "lessonId": "B02.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.03-O1",
+            "B02.03-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A charge code is 3 for usage ≥ 100, 2 for usage from 40 to 99, and 1 for usage below 40. Which pair of conditions correctly fills the blanks?"
+            },
+            {
+              "type": "code",
+              "text": "if (______)\n  charge ← 3\nelseif (______)\n  charge ← 2\nelse\n  charge ← 1\nendif"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.03-Q02-A",
+              "text": "usage > 100; usage > 40",
+              "explanation": "Misclassifies usage 100 and 40."
+            },
+            {
+              "id": "B02.03-Q02-B",
+              "text": "usage ≥ 40; usage ≥ 100",
+              "explanation": "The first condition captures the entire upper range before the second is tested."
+            },
+            {
+              "id": "B02.03-Q02-C",
+              "text": "usage ≥ 100; usage ≥ 40",
+              "explanation": "The chain partitions at the required inclusive lower limits."
+            },
+            {
+              "id": "B02.03-Q02-D",
+              "text": "usage ≤ 100; usage ≥ 40",
+              "explanation": "The first condition captures low usage and the exact 100 incorrectly."
+            }
+          ],
+          "correctOptionId": "B02.03-Q02-C",
+          "rationale": "Choose the highest lower bound first, then the next. Values ≥100 get 3; if that fails, values ≥40 get 2; the rest get 1.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.03-Q03",
+          "lessonId": "B02.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.03-O2"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the output after the two independent selections?"
+            },
+            {
+              "type": "code",
+              "text": "integer: v ← 4\nif (v ≤ 4)\n  v ← v + 3\nendif\nif (v ≥ 7)\n  v ← v - 1\nendif\noutput v"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.03-Q03-A",
+              "text": "7",
+              "explanation": "Treats the second independent if as an untested elseif."
+            },
+            {
+              "id": "B02.03-Q03-B",
+              "text": "3",
+              "explanation": "Applies subtraction to the initial value without first updating."
+            },
+            {
+              "id": "B02.03-Q03-C",
+              "text": "4",
+              "explanation": "Ignores the first true condition."
+            },
+            {
+              "id": "B02.03-Q03-D",
+              "text": "6",
+              "explanation": "First update yields 7; second condition is then true and subtracts 1."
+            }
+          ],
+          "correctOptionId": "B02.03-Q03-D",
+          "rationale": "Trace v: initially 4, then 7, then 6. Both separate conditions are true at their respective evaluation times.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.03-Q04",
+          "lessonId": "B02.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.03-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A booking is valid only when people is between 2 and 6 inclusive and the Boolean paid is true. Which condition implements the rule?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.03-Q04-A",
+              "text": "(people ≥ 2) OR ((people ≤ 6) AND paid)",
+              "explanation": "Does not require both numeric bounds; for 7 and paid=true it accepts."
+            },
+            {
+              "id": "B02.03-Q04-B",
+              "text": "(people > 2) AND (people < 6) AND paid",
+              "explanation": "Rejects valid groups of exactly 2 or 6."
+            },
+            {
+              "id": "B02.03-Q04-C",
+              "text": "(people ≥ 2) AND (people ≤ 6) AND paid",
+              "explanation": "Requires both bounds and completed payment."
+            },
+            {
+              "id": "B02.03-Q04-D",
+              "text": "((people ≥ 2) AND (people ≤ 6)) OR paid",
+              "explanation": "The final OR accepts unpaid in-range groups or paid out-of-range groups."
+            },
+            {
+              "id": "B02.03-Q04-E",
+              "text": "(people ≥ 2) AND (people ≤ 6) AND NOT paid",
+              "explanation": "Reverses the payment requirement."
+            }
+          ],
+          "correctOptionId": "B02.03-Q04-C",
+          "rationale": "All three requirements must be satisfied, so combine the inclusive lower and upper bounds and the Boolean payment flag with AND.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.03-Q05",
+          "lessonId": "B02.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "B02.03-O1",
+            "B02.03-O2"
+          ],
+          "duration": "120–150 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the final output pair (a,b)?"
+            },
+            {
+              "type": "code",
+              "text": "integer: a ← 5\ninteger: b ← 2\nif (a > b)\n  b ← a - b\n  if (b = 3)\n    a ← a + b\n  endif\nelseif (b = 2)\n  a ← 0\nendif\nif (a > 7)\n  b ← b + 1\nendif\noutput a, b"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.03-Q05-A",
+              "text": "8, 3",
+              "explanation": "Omits the final independent condition."
+            },
+            {
+              "id": "B02.03-Q05-B",
+              "text": "0, 2",
+              "explanation": "Incorrectly uses the elseif even though the first branch was true."
+            },
+            {
+              "id": "B02.03-Q05-C",
+              "text": "5, 4",
+              "explanation": "Leaves a unchanged but incorrectly runs the final condition that requires a>7."
+            },
+            {
+              "id": "B02.03-Q05-D",
+              "text": "8, 4",
+              "explanation": "First branch sets b=3, nested condition sets a=8, final independent condition sets b=4."
+            },
+            {
+              "id": "B02.03-Q05-E",
+              "text": "7, 4",
+              "explanation": "Uses initial b when adding and incorrectly runs the final condition with a=7."
+            }
+          ],
+          "correctOptionId": "B02.03-Q05-D",
+          "rationale": "Initial (5,2); a>b is true, b becomes 3; nested b=3 true, a becomes 8; elseif skipped. Last if uses a=8, b becomes 4.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B02.04",
+      "title": "Iteration",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S01"
+      ],
+      "scope": "R02 group 2; R05 pp2–3; Trace for, while and post-test loops including termination conditions.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "B02.01 notation and assignment; B02.03 selection.",
+      "objectives": [
+        {
+          "id": "B02.04-O1",
+          "text": "Trace pre-test while, counted for and post-test do-while loops."
+        },
+        {
+          "id": "B02.04-O2",
+          "text": "Track changes to the loop variable and accumulated values."
+        },
+        {
+          "id": "B02.04-O3",
+          "text": "Recognize termination and off-by-one errors under stated constraints."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Iteration: repeating a body",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A loop repeats instructions. In a while (condition) … endwhile loop, the condition is checked before each iteration; if false initially, the body runs zero times. A do … while (condition) loop executes the body once before its first condition check and repeats while true. A for (sequence) … endfor loop follows the stated sequence. In this lesson “i increases from L to U by 1” means L, L+1, …, U inclusive when L≤U; an empty sequence performs no iterations."
+            },
+            {
+              "type": "text",
+              "text": "A counter measures progress or iterations. An accumulator combines values (such as a running sum). Initialize both before the loop and update the controlling value so that the stopping condition can eventually become false."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — While trace",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "integer: i ← 2\ninteger: total ← 0\nwhile (i ≤ 6)\n  total ← total + i\n  i ← i + 2\nendwhile\noutput total"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "i before check",
+                "Condition",
+                "total after body",
+                "i after body"
+              ],
+              "rows": [
+                [
+                  "2",
+                  "true",
+                  "2",
+                  "4"
+                ],
+                [
+                  "4",
+                  "true",
+                  "6",
+                  "6"
+                ],
+                [
+                  "6",
+                  "true",
+                  "12",
+                  "8"
+                ],
+                [
+                  "8",
+                  "false",
+                  "12 (unchanged)",
+                  "8"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "The last tested i is 8, but it is not added because the condition fails. Output 12."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — For sequence and post-test",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "integer: i\ninteger: sum ← 0\nfor (i increases from 1 to 4 by 1)\n  sum ← sum + i\nendfor\noutput sum"
+            },
+            {
+              "type": "text",
+              "text": "The sequence contains 1, 2, 3 and 4, so sum=10. If a while loop starts with its condition false, it executes zero times. The following post-test loop starts at x=7 and performs one subtraction before checking the condition."
+            },
+            {
+              "type": "code",
+              "text": "integer: x ← 7\ndo\n  x ← x - 2\nwhile (x > 7)\noutput x"
+            },
+            {
+              "type": "text",
+              "text": "After the mandatory body x=5; 5>7 is false, so it stops and outputs 5."
+            }
+          ]
+        },
+        {
+          "title": "Correct bounds and termination",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "To process integers 1 to n inclusive, initialize i=1, test i≤n, and increase i by 1 on every iteration. For n=0, the initial condition is false. For n=1, exactly one iteration runs. If you forget i←i+1, or update in the wrong direction, the condition may remain true forever. Assume mathematical integers in the examples (no overflow)."
+            },
+            {
+              "type": "list",
+              "items": [
+                "A while condition is tested before the body, not after.",
+                "Do not confuse the final loop-control value with the last value actually processed.",
+                "Check n=0, n=1 and the upper boundary to identify one-too-many or one-too-few iterations."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "B02.04-G1",
+        "prompt": [
+          {
+            "type": "code",
+            "text": "integer: n ← 5\ninteger: count ← 0\nwhile (n > 0)\n  n ← n - 2\n  count ← count + 1\nendwhile\noutput n, count"
+          },
+          {
+            "type": "text",
+            "text": "Find the output pair."
+          }
+        ],
+        "hints": [
+          "Write columns for n and count after each body.",
+          "Check n > 0 again after n becomes negative."
+        ],
+        "solution": "The states (n,count) are (5,0), (3,1), (1,2), (−1,3). The condition is then false. Output −1, 3."
+      },
+      "summary": "Initialize, test, execute, update and retest. For inclusive ranges use the stated sequence; for post-test loops remember the first mandatory execution. Next: B02.05 counters, accumulators and nested loops (planned), and B03.02 linear search.",
+      "questions": [
+        {
+          "id": "B02.04-Q01",
+          "lessonId": "B02.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "B02.04-O1"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the output?"
+            },
+            {
+              "type": "code",
+              "text": "integer: i ← 5\ninteger: c ← 0\nwhile (i < 5)\n  c ← c + 1\n  i ← i + 1\nendwhile\noutput c"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.04-Q01-A",
+              "text": "1",
+              "explanation": "Would be possible with a post-test loop, not this while loop."
+            },
+            {
+              "id": "B02.04-Q01-B",
+              "text": "5",
+              "explanation": "Initial value is i, not c."
+            },
+            {
+              "id": "B02.04-Q01-C",
+              "text": "0",
+              "explanation": "The condition 5<5 is false before any body runs."
+            },
+            {
+              "id": "B02.04-Q01-D",
+              "text": "6",
+              "explanation": "Would confuse the updated loop-control value with c."
+            }
+          ],
+          "correctOptionId": "B02.04-Q01-C",
+          "rationale": "The condition is false initially, so there are zero iterations and c remains 0.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.04-Q02",
+          "lessonId": "B02.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.04-O1",
+            "B02.04-O2"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "The sequence includes both endpoints. What is the output?"
+            },
+            {
+              "type": "code",
+              "text": "integer: i\ninteger: total ← 1\nfor (i increases from 2 to 5 by 1)\n  total ← total + i\nendfor\noutput total"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.04-Q02-A",
+              "text": "14",
+              "explanation": "Adds the sequence but forgets initial total=1."
+            },
+            {
+              "id": "B02.04-Q02-B",
+              "text": "10",
+              "explanation": "Stops before adding endpoint 5."
+            },
+            {
+              "id": "B02.04-Q02-C",
+              "text": "21",
+              "explanation": "Adds an extra iteration at i=6."
+            },
+            {
+              "id": "B02.04-Q02-D",
+              "text": "15",
+              "explanation": "1+2+3+4+5=15."
+            }
+          ],
+          "correctOptionId": "B02.04-Q02-D",
+          "rationale": "Four iterations add 2,3,4,5 to initial total 1, giving 15.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.04-Q03",
+          "lessonId": "B02.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.04-O1",
+            "B02.04-O2"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the final output pair?"
+            },
+            {
+              "type": "code",
+              "text": "integer: x ← 12\ninteger: k ← 0\ndo\n  x ← x - 5\n  k ← k + 1\nwhile (x > 5)\noutput x, k"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.04-Q03-A",
+              "text": "2, 2",
+              "explanation": "After first body (7,1) repeats; after (2,2) the condition is false."
+            },
+            {
+              "id": "B02.04-Q03-B",
+              "text": "7, 1",
+              "explanation": "Stops while x>5 is still true."
+            },
+            {
+              "id": "B02.04-Q03-C",
+              "text": "−3, 3",
+              "explanation": "Runs one extra body after x=2."
+            },
+            {
+              "id": "B02.04-Q03-D",
+              "text": "12, 0",
+              "explanation": "Omits the mandatory body."
+            }
+          ],
+          "correctOptionId": "B02.04-Q03-A",
+          "rationale": "Start (12,0); after two bodies (7,1) and (2,2), 2>5 is false. Output 2,2.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.04-Q04",
+          "lessonId": "B02.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.04-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "For nonnegative integer n, the function must add every integer from 1 through n to total. Which condition and update fill the two blanks?"
+            },
+            {
+              "type": "code",
+              "text": "integer: i ← 1\ninteger: total ← 0\nwhile (______)\n  total ← total + i\n  ______\nendwhile\noutput total"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.04-Q04-A",
+              "text": "i < n; i ← i + 1",
+              "explanation": "Excludes the endpoint n when n≥1."
+            },
+            {
+              "id": "B02.04-Q04-B",
+              "text": "i ≤ n; i ← i - 1",
+              "explanation": "When n≥1 the controlling value decreases and condition stays true."
+            },
+            {
+              "id": "B02.04-Q04-C",
+              "text": "i ≥ n; i ← i + 1",
+              "explanation": "For n>1 it skips all values; for n≤1 it may never terminate."
+            },
+            {
+              "id": "B02.04-Q04-D",
+              "text": "i ≤ n; i ← i + 1",
+              "explanation": "Includes n, handles n=0, and eventually terminates."
+            },
+            {
+              "id": "B02.04-Q04-E",
+              "text": "i = n; i ← i + 1",
+              "explanation": "Only processes a value if n=1, not an arbitrary range."
+            }
+          ],
+          "correctOptionId": "B02.04-Q04-D",
+          "rationale": "The inclusive condition permits i=n; increasing i eventually makes it n+1. With n=0 the first check is false.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.04-Q05",
+          "lessonId": "B02.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "B02.04-O2",
+            "B02.04-O3"
+          ],
+          "duration": "120–150 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Trace the changing total and loop variable. What is the output pair?"
+            },
+            {
+              "type": "code",
+              "text": "integer: i ← 1\ninteger: s ← 0\nwhile (i ≤ 7)\n  if (i < 4)\n    s ← s + 2 × i\n  else\n    s ← s + i\n  endif\n  i ← i + 2\nendwhile\noutput s, i"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.04-Q05-A",
+              "text": "20, 7",
+              "explanation": "Confuses last processed i with the next value that fails the condition."
+            },
+            {
+              "id": "B02.04-Q05-B",
+              "text": "28, 9",
+              "explanation": "Doubles all four i values; the else branch uses i unchanged."
+            },
+            {
+              "id": "B02.04-Q05-C",
+              "text": "13, 7",
+              "explanation": "Stops before processing 7."
+            },
+            {
+              "id": "B02.04-Q05-D",
+              "text": "16, 9",
+              "explanation": "Adds each i once without the doubling rule."
+            },
+            {
+              "id": "B02.04-Q05-E",
+              "text": "20, 9",
+              "explanation": "i=1,3,5,7; add 2,6,5,7=20; final i=9."
+            }
+          ],
+          "correctOptionId": "B02.04-Q05-E",
+          "rationale": "While visits i=1,3,5,7. Values below 4 add 2 and 6, others add 5 and 7; s=20. Update after i=7 yields i=9, which fails the next test.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B03.02",
+      "title": "Linear search",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.1 author checked, 2026-12-28; independent review and learner trial pending.",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S02"
+      ],
+      "scope": "R02 group 3; Trace search steps and handle unsuccessful matches.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "B02.01 assignments, B02.03 selection, B02.04 iteration. An array refresher is included.",
+      "objectives": [
+        {
+          "id": "B03.02-O1",
+          "text": "Read a one-based array and specify search results for found/not found."
+        },
+        {
+          "id": "B03.02-O2",
+          "text": "Trace linear search with early return and duplicate values."
+        },
+        {
+          "id": "B03.02-O3",
+          "text": "Choose a loop range and update that handle empty arrays and last positions."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Linear search: inspect values one by one",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An array is a sequence of values indexed by position. All arrays in this lesson use 1-based indexing: a length-n array has valid positions 1 through n, and a length-zero array has no valid positions. Linear search compares values in sequence until a match is found or every value has been inspected. It works on unsorted arrays. We use 0 as a sentinel for “not found” because 0 is never a valid position here. A function return immediately ends the whole function and supplies its result."
+            },
+            {
+              "type": "text",
+              "text": "A match is a value equal to the target; the position of that value may be different from the value itself. With repeated matches, “first match” means the lowest index."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — First match",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "○ integer: findFirst(integer []: a, integer: n, integer: target)\n  integer: i ← 1\n  while (i ≤ n)\n    if (a[i] = target)\n      return i\n    endif\n    i ← i + 1\n  endwhile\n  return 0"
+            },
+            {
+              "type": "text",
+              "text": "Call findFirst with a=[9, 4, 7, 4], n=4, target=4."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "i",
+                "a[i]",
+                "Equal to 4?",
+                "Action"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "9",
+                  "false",
+                  "continue"
+                ],
+                [
+                  "2",
+                  "4",
+                  "true",
+                  "return 2"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Position 4 also contains 4, but the return at position 2 ends the search."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Absent value and empty array",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "With a=[6, 1, 8], n=3 and target=2, all three comparisons fail. The increment takes i to 4 and i≤3 fails before any array access. Return 0. With n=0, i=1 fails the initial condition, so there are no comparisons and the function returns 0."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Case",
+                "Value comparisons",
+                "Return"
+              ],
+              "rows": [
+                [
+                  "First element matches",
+                  "1",
+                  "1"
+                ],
+                [
+                  "Last element is only match",
+                  "n",
+                  "n"
+                ],
+                [
+                  "No match",
+                  "n",
+                  "0"
+                ],
+                [
+                  "Empty",
+                  "0",
+                  "0"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Worst-case number of value comparisons grows linearly with n; commonly denoted O(n). For this simple implementation, the best case for a nonempty array is one comparison. No ordering is required. A sorted array allows other methods, including binary search (later lesson)."
+            }
+          ]
+        },
+        {
+          "title": "Finding all matches instead",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "If the goal is to count all matching values, do not return from inside the loop. Initialize count=0, check every valid position, add 1 to count on each match, and return count after the loop. If the goal is the last match, update a saved index each time and return after the loop."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Do not compare i to target when searching values; compare a[i].",
+                "For one-based indices, include n and do not inspect n+1.",
+                "Distinguish the “first match” specification from “any”, “last” or “count all”."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "B03.02-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Use findFirst from the lesson with a=[3,8,1,8,6], n=5. Determine returned index and number of value comparisons when target is 6, and when target is 8."
+          }
+        ],
+        "hints": [
+          "Check positions in increasing order.",
+          "A return ends the search immediately."
+        ],
+        "solution": "For target 6, compare all five entries and return 5. For target 8, compare 3 then 8, return 2 after two comparisons."
+      },
+      "summary": "Linear search handles any ordering, uses one comparison per inspected entry, and can stop at the first match. Check bounds and whether the specification requires first, last, count or missing sentinel. Next: B03.03 binary search (planned).",
+      "questions": [
+        {
+          "id": "B03.02-Q01",
+          "lessonId": "B03.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "B03.02-O1",
+            "B03.02-O2"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A linear search returns the first 1-based position equal to the target, or 0 if absent. For [12, 3, 8, 3], with target 3, what is returned?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.02-Q01-A",
+              "text": "3",
+              "explanation": "This is the target value, not the first position."
+            },
+            {
+              "id": "B03.02-Q01-B",
+              "text": "4",
+              "explanation": "This is the last occurrence."
+            },
+            {
+              "id": "B03.02-Q01-C",
+              "text": "0",
+              "explanation": "The target is present."
+            },
+            {
+              "id": "B03.02-Q01-D",
+              "text": "2",
+              "explanation": "The first occurrence is at position 2."
+            }
+          ],
+          "correctOptionId": "B03.02-Q01-D",
+          "rationale": "Inspect position 1 (12, no match), then position 2 (3, match); return 2.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.02-Q02",
+          "lessonId": "B03.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.02-O2"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "The array is [4, 9, 1, 9, 2] and n=5; positions are 1 through n. What will the function return for target 9?"
+            },
+            {
+              "type": "code",
+              "text": "○ integer: lastMatch(integer []: a, integer: n, integer: target)\n  integer: answer ← 0\n  integer: i ← 1\n  while (i ≤ n)\n    if (a[i] = target)\n      answer ← i\n    endif\n    i ← i + 1\n  endwhile\n  return answer"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.02-Q02-A",
+              "text": "4",
+              "explanation": "The match at index 4 overwrites the earlier saved index 2."
+            },
+            {
+              "id": "B03.02-Q02-B",
+              "text": "2",
+              "explanation": "Would return the first occurrence rather than continue."
+            },
+            {
+              "id": "B03.02-Q02-C",
+              "text": "9",
+              "explanation": "This is the value, not the index."
+            },
+            {
+              "id": "B03.02-Q02-D",
+              "text": "5",
+              "explanation": "This is the array length; the last element is not 9."
+            }
+          ],
+          "correctOptionId": "B03.02-Q02-A",
+          "rationale": "At i=2 set answer=2; at i=4 set answer=4. All positions are inspected; no further match, so return 4.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.02-Q03",
+          "lessonId": "B03.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.02-O2",
+            "B03.02-O3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "This function must return the first 1-based index of target or 0 if absent. For any n≥0, positions are 1..n. Which condition and expression are correct?"
+            },
+            {
+              "type": "code",
+              "text": "integer: i ← 1\nwhile (______)\n  if (______ = target)\n    return i\n  endif\n  i ← i + 1\nendwhile\nreturn 0"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.02-Q03-A",
+              "text": "i < n; a[i]",
+              "explanation": "Misses the last position (and misses all positions for n=1)."
+            },
+            {
+              "id": "B03.02-Q03-B",
+              "text": "i ≤ n; i",
+              "explanation": "Compares the position, not the array value."
+            },
+            {
+              "id": "B03.02-Q03-C",
+              "text": "i ≥ n; a[i]",
+              "explanation": "For n>1 the first condition fails, and for some smaller n it accesses invalid positions."
+            },
+            {
+              "id": "B03.02-Q03-D",
+              "text": "i ≤ n; a[i]",
+              "explanation": "Visits every valid position if necessary and compares values."
+            },
+            {
+              "id": "B03.02-Q03-E",
+              "text": "i ≤ n+1; a[i]",
+              "explanation": "Attempts invalid a[n+1] if no earlier match."
+            }
+          ],
+          "correctOptionId": "B03.02-Q03-D",
+          "rationale": "Check the inclusive upper bound before accessing the array. Compare a[i] with target, not i itself.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.02-Q04",
+          "lessonId": "B03.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.02-O2"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "For a 1-based linear search of [11, 5, 13, 6, 2, 8] that returns immediately on the first match, how many value comparisons are made when searching for 2?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.02-Q04-A",
+              "text": "2",
+              "explanation": "Confuses the target value with comparison count."
+            },
+            {
+              "id": "B03.02-Q04-B",
+              "text": "4",
+              "explanation": "Counts only the prior failed comparisons."
+            },
+            {
+              "id": "B03.02-Q04-C",
+              "text": "5",
+              "explanation": "2 appears at the fifth position, so five values are compared."
+            },
+            {
+              "id": "B03.02-Q04-D",
+              "text": "6",
+              "explanation": "Would inspect every position even after the match."
+            }
+          ],
+          "correctOptionId": "B03.02-Q04-C",
+          "rationale": "Compare 11,5,13,6,2; the fifth comparison succeeds and ends the search.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.02-Q05",
+          "lessonId": "B03.02",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "B03.02-O2",
+            "B03.02-O3"
+          ],
+          "duration": "120–150 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "The array is 1-based, n is its length, and this function should return the number of matches. Which change correctly handles repeated matches and an empty array?"
+            },
+            {
+              "type": "code",
+              "text": "○ integer: countMatches(integer []: a, integer: n, integer: target)\n  integer: i ← 1\n  integer: count ← 0\n  while (i ≤ n)\n    if (a[i] = target)\n      count ← count + 1\n      return count\n    endif\n    i ← i + 1\n  endwhile\n  return count"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.02-Q05-A",
+              "text": "Remove the return count inside the if block",
+              "explanation": "Continue scanning after a match, returning the total after the loop; empty returns 0."
+            },
+            {
+              "id": "B03.02-Q05-B",
+              "text": "Replace i ≤ n with i < n",
+              "explanation": "Misses the last item and still stops at the first match."
+            },
+            {
+              "id": "B03.02-Q05-C",
+              "text": "Initialize count to 1",
+              "explanation": "Empty arrays would return 1, and early return remains."
+            },
+            {
+              "id": "B03.02-Q05-D",
+              "text": "Remove i ← i + 1",
+              "explanation": "When the first value is not a match the index never advances."
+            },
+            {
+              "id": "B03.02-Q05-E",
+              "text": "Return i instead of count inside the if block",
+              "explanation": "Reports a position at the first match, not the total."
+            }
+          ],
+          "correctOptionId": "B03.02-Q05-A",
+          "rationale": "The early return is the defect. Removing it allows count to accumulate across the entire valid range; an empty array skips the loop and returns initial 0.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
           ]
         }
       ]

@@ -28,7 +28,7 @@ export const pilotSchema=z.object({
  summary:text,questions:z.array(questionSchema).length(5)
 }).strict()
 const source=z.object({id:sourceId,title:text,url:z.url().refine(x=>x.startsWith('https://'),'HTTPS only'),rights:text}).strict()
-const pack=z.object({schemaVersion:z.literal(1),releaseId:text,sources:z.array(source).min(1),modules:z.array(moduleSchema).length(28),pilots:z.array(pilotSchema).length(3)}).strict()
+const pack=z.object({schemaVersion:z.literal(1),releaseId:text,sources:z.array(source).min(1),modules:z.array(moduleSchema).length(28),pilots:z.array(pilotSchema).min(1).max(181)}).strict()
 const normalize=(s:string)=>s.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
 export const catalogSchema=pack.superRefine((data,ctx)=>{
  const issue=(path:(string|number)[],message:string)=>ctx.addIssue({code:'custom',path,message})
