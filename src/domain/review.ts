@@ -11,7 +11,7 @@ export const keyOf=(q:Pick<Question,'id'|'version'>)=>q.id+'@'+q.version
 export const intervals=[1,3,7,14] as const
 export function addDays(day:string,n:number){const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 export function history(sessions:StudySession[]){
- return sessions.flatMap(s=>s.kind==='practice'?s.slots.flatMap((slot,i)=>slot.answer?[{...slot.answer,question:slot.question,key:keyOf(slot.question),mode:s.mode??'practice',tie:s.id+':'+i}]:[]):[])
+ return sessions.flatMap(s=>s.kind!=='learn'?s.slots.flatMap((slot,i)=>slot.answer?[{...slot.answer,question:slot.question,key:keyOf(slot.question),mode:s.kind==='exam'?'exam':s.mode??'practice',tie:s.id+':'+i}]:[]):[])
  .sort((a,b)=>a.submittedAt.localeCompare(b.submittedAt)||a.tie.localeCompare(b.tie))
 }
 export type ReviewAttempt=ReturnType<typeof history>[number]

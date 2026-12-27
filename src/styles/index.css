@@ -294,3 +294,26 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;text-align:right;overflow-wrap
 .lab-save{display:grid;justify-items:start;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:800px){.lab-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:359px){.lab-field-grid{grid-template-columns:minmax(0,1fr)}.lab-bit small{font-size:9px}.lab-number strong{font-size:17px}}
+/* Timed pilot testing: existing theme tokens, no answer feedback until finalized. */
+.exam-presets{display:grid;gap:8px;border:0;padding:0;min-width:0}
+.exam-presets legend{font-weight:650;margin-bottom:8px}
+.exam-preset{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--control-line);border-radius:12px;min-width:0;cursor:pointer}
+.exam-preset input{flex:none;accent-color:var(--brand);width:18px;height:18px}
+.exam-preset>div{flex:1;min-width:0;display:grid;gap:4px}
+.exam-preset>div span{font-size:13px;color:var(--muted)}
+.exam-preset.selected{background:var(--soft);border:2px solid var(--focus);padding:11px}
+.exam-setup-facts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.exam-setup-facts span{display:flex;gap:6px;align-items:center;font-weight:600}
+.exam-timer-panel{min-width:0}
+.exam-timer{display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--hero-bg);color:var(--hero-ink);border-radius:12px}
+.exam-timer>div{display:grid;gap:3px}
+.exam-timer strong{font:700 34px/1.15 ui-monospace,monospace}
+.exam-timer span{font-size:13px}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px;max-width:600px}
+.exam-index{min-height:44px;border:1px solid var(--control-line);background:var(--raised);color:var(--ink);border-radius:9px;display:flex;gap:4px;align-items:center;justify-content:center;font-weight:650;cursor:pointer}
+.exam-index.answered{background:var(--soft);color:var(--selected-ink)}
+.exam-index.current{border:2px solid var(--focus);text-decoration:underline;text-underline-offset:4px}
+.exam-index:disabled{opacity:.65;cursor:default}
+.exam-question-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.exam-timer-panel{position:sticky;top:0;z-index:10}
+@media(max-width:599px){.exam-timer-panel{padding:10px 12px;gap:8px}.exam-timer{padding:8px 12px}.exam-timer strong{font-size:26px}.exam-timer-panel>p{font-size:12px}}

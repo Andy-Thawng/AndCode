@@ -25,8 +25,8 @@ export async function startPractice(filters:Filters,count:number,database=db):Pr
  if(!Number.isInteger(count)||count<1||count>q.length||count>100)throw Error('Not enough unique questions for this session.')
  return database.transaction('rw',database.profiles,database.sessions,async()=>{
   const p=validateProfile(await database.profiles.get('personal'))
-  const existing=(await listSessions(database)).find(s=>s.kind==='practice'&&unfinished(s))
-  if(existing)throw Error('Resume or discard your unfinished practice or review session first.')
+  const existing=(await listSessions(database)).find(s=>s.kind!=='learn'&&unfinished(s))
+  if(existing)throw Error('Finish or resume your unfinished practice, review or timed session first.')
   const row=sessionSchema.parse({...base(p.profileId),kind:'practice',filters:f,position:0,slots:shuffle(q).slice(0,count).map(question=>({question,optionOrder:shuffle(question.options.map(o=>o.id)),selected:null,answer:null,skipped:false}))}) as PracticeSession
   await database.sessions.add(row);return row
  })
@@ -35,7 +35,7 @@ export async function startReview(selection:ReviewSelection,count:number,databas
  const filters=filtersSchema.parse(selection.filters)
  return database.transaction('rw',database.profiles,database.sessions,database.bookmarks,async()=>{
   const p=validateProfile(await database.profiles.get('personal')),sessions=await listSessions(database),bookmarks=await listBookmarks(database)
-  if(sessions.some(s=>s.kind==='practice'&&unfinished(s)))throw Error('Resume or discard your unfinished practice or review session first.')
+  if(sessions.some(s=>s.kind!=='learn'&&unfinished(s)))throw Error('Finish or resume your unfinished practice, review or timed session first.')
   const q=queue(sessions,bookmarks,{...selection,filters})
   if(!Number.isInteger(count)||count<1||count>q.length||count>100)throw Error('Not enough matching review questions.')
   const row=sessionSchema.parse({...base(p.profileId),kind:'practice',mode:'review',reviewType:selection.type,filters,position:0,slots:q.slice(0,count).map(question=>({question,optionOrder:shuffle(question.options.map(o=>o.id)),selected:null,answer:null,skipped:false}))}) as PracticeSession
@@ -47,6 +47,7 @@ export async function act(id:string,revision:number,action:Action,database:AndCo
  return database.transaction('rw',database.profiles,database.sessions,async()=>{
   const profile=validateProfile(await database.profiles.get('personal'))
   const s=sessionSchema.parse(await database.sessions.get(id))
+  if(s.kind==='exam')throw Error('Use timed test controls.')
   if(s.profileId!==profile.profileId||!unfinished(s)||s.revision!==revision)throw Error('Session changed or finished. Reopen the latest saved state.')
   const now=iso(),type=action.type
   if(type==='abandon'){s.status='abandoned';s.endedAt=now}

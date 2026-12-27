@@ -15,7 +15,7 @@ function Brand(){return <Link to="/" className="brand"><span className="brand-ic
 export function Shell({children}:{children:ReactNode}){
   const {profile,loading,error,retry}=useProfile()
   const pwa=usePwa()
-  const study=useStudy(),activeStudy=study.sessions.some(s=>s.status==='active')
+  const study=useStudy(),activeStudy=study.sessions.some(s=>s.status==='active'),runningExam=study.sessions.find(s=>s.kind==='exam'&&s.status==='active')
   const path=useLocation()
   const main=useRef<HTMLElement>(null)
   const previous=useRef(path.pathname)
@@ -32,7 +32,7 @@ export function Shell({children}:{children:ReactNode}){
     apply();query.addEventListener('change',apply);return()=>query.removeEventListener('change',apply)
   },[prefs.palette,prefs.appearance,prefs.reducedMotion])
   useEffect(()=>{
-    const item=nav.find(n=>n.to===path.pathname||(n.to==='/learn'||n.to==='/practice'||n.to==='/review')&&path.pathname.startsWith(n.to+'/'))
+    const item=nav.find(n=>n.to===path.pathname||(n.to==='/learn'||n.to==='/practice'||n.to==='/review'||n.to==='/exams')&&path.pathname.startsWith(n.to+'/'))
     document.title=(item?.name??'Page not found')+' · AndCode'
     if(previous.current!==path.pathname){window.scrollTo(0,0);main.current?.focus();previous.current=path.pathname}
   },[path.pathname])
@@ -43,7 +43,7 @@ export function Shell({children}:{children:ReactNode}){
       <nav aria-label="Main navigation" className="sidebar-nav">
         {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20}/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15}/></NavLink>)}
       </nav>
-      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.4.0</small></div>
+      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.5.0</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
@@ -55,7 +55,8 @@ export function Shell({children}:{children:ReactNode}){
         </div>
       </header>
       <main id="main-content" className="main" ref={main} tabIndex={-1}>
-        {pwa.update&&<div className="update-banner" role="status"><DownloadCloud size={21}/><span>Application update available.{activeStudy?' Pause active study sessions before applying.':''}</span><button className="button secondary small" disabled={activeStudy||study.loading} onClick={()=>void pwa.applyUpdate()}>Apply update</button></div>}
+        {runningExam&&!path.pathname.startsWith('/exams/session/')&&<div className="notice"><div><strong>Timed pilot test in progress.</strong> The clock continues when you leave. <Link className="text-link" to={'/exams/session/'+runningExam.id}>Return to test</Link></div></div>}
+        {pwa.update&&<div className="update-banner" role="status"><DownloadCloud size={21}/><span>Application update available.{activeStudy?' Finish timed tests or pause untimed sessions before applying.':''}</span><button className="button secondary small" disabled={activeStudy||study.loading} onClick={()=>void pwa.applyUpdate()}>Apply update</button></div>}
         {error&&<div className="error-banner" role="alert">{error} <button className="button secondary small" onClick={retry}>Retry</button></div>}
         {loading&&<div className="sr-only" role="status">Opening local storage.</div>}
         {children}

@@ -16,11 +16,11 @@ export function Practice(){
  const [filters,setFilters]=useState<Filters>({...defaultFilters,lesson:(catalog?.pilots.some(p=>p.id===initial)?initial:'all')})
  const [count,setCount]=useState('5'),[busy,setBusy]=useState(false),[problem,setProblem]=useState('')
  const available=eligible(filters).length
- const active=sessions.find(s=>s.kind==='practice'&&unfinished(s))
+ const active=sessions.find(s=>s.kind!=='learn'&&unfinished(s))
  const history=sessions.filter((s):s is PracticeSession=>s.kind==='practice'&&s.mode!=='review'&&s.status==='completed')
  const modules=catalog?.modules.filter(m=>(filters.subject==='all'||m.subject===filters.subject)&&catalog?.pilots.some(p=>p.id.startsWith(m.id+'.')))??[]
  const lessons=catalog?.pilots.filter(p=>(filters.subject==='all'||p.id[0]===filters.subject)&&(filters.module==='all'||p.id.startsWith(filters.module+'.')))??[]
- return <><PageHeading title="Practice" description="Build problem-solving skills with original pilot questions."/><StudyWarning/><SessionList sessions={sessions.filter(s=>s.kind==='practice')}/>
+ return <><PageHeading title="Practice" description="Build problem-solving skills with original pilot questions."/><StudyWarning/><SessionList sessions={sessions.filter(s=>s.kind!=='learn')}/>
  <Panel><h2>Set up practice</h2><p>Choose from {catalog?.pilots.reduce((n,p)=>n+p.questions.length,0)??0} pilot questions. No reviewed questions have been released.</p>
  <div className="practice-filters"><label>Subject<select aria-label="Subject" value={filters.subject} onChange={e=>setFilters({...filters,subject:e.target.value as Filters['subject'],module:'all',lesson:'all'})}><option value="all">All subjects</option><option value="A">Subject A</option><option value="B">Subject B</option></select></label>
  <label>Module<select aria-label="Module" value={filters.module} onChange={e=>setFilters({...filters,module:e.target.value,lesson:'all'})}><option value="all">All modules</option>{modules.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
@@ -29,7 +29,7 @@ export function Practice(){
  <label>Number of questions<input aria-label="Number of questions" type="number" min={1} max={15} value={count} onChange={e=>setCount(e.target.value)}/></label></div>
  <p role="status">{available} unique questions available.</p>
  {Number(count)>available&&<Notice>Not enough matching questions. Lower the requested number or change your filters.</Notice>}
- {active&&<Notice>Resume or discard your unfinished practice or review session before starting another.</Notice>}{(error||problem)&&<div role="alert" className="error-banner">{error||problem}</div>}
+ {active&&<Notice>Finish or resume your unfinished practice, review or timed session before starting another.</Notice>}{(error||problem)&&<div role="alert" className="error-banner">{error||problem}</div>}
  <button className="button primary" disabled={loading||busy||!!active||!!error||!Number.isInteger(Number(count))||Number(count)<1||Number(count)>available} onClick={async()=>{setBusy(true);setProblem('');try{const s=await startPractice(filters,Number(count));commit(s);navigate('/practice/session/'+s.id)}catch(e){setProblem(e instanceof Error?e.message:'Unable to start practice.')}finally{setBusy(false)}}}>Start pilot practice</button></Panel>
  {history.length>0&&<Panel><h2>Past practice sessions</h2><div className="lesson-list">{history.map(s=><Link key={s.id} to={'/practice/session/'+s.id} className="lesson-row"><div><strong>{results(s).correct} / {s.slots.length} correct</strong><p>{new Date(s.updatedAt).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})}</p></div><span className="status-tag">Results</span></Link>)}</div></Panel>}
  <Link className="text-link" to="/lab">Interactive Lab</Link></>
