@@ -1,0 +1,57 @@
+import {useState} from 'react'
+import {Link,useNavigate,useParams,useSearchParams} from 'react-router-dom'
+import {Panel,PageHeading,Notice,EmptyState} from '../components/UI'
+import {BookOpen} from 'lucide-react'
+import {Blocks} from './Content'
+import {catalog} from '../content/repository'
+import {defaultFilters,eligible,results,unfinished,type Filters,type PracticeSession} from '../domain/study'
+import {useStudy} from '../storage/StudyContext'
+import {startPractice} from '../storage/studyRepository'
+import {ProgressLine,SessionList,StudyWarning,useSessionAction} from '../components/StudyControls'
+export function Practice(){
+ const {sessions,loading,error,commit}=useStudy(),navigate=useNavigate(),[params]=useSearchParams()
+ const initial=params.get('lesson')??'all'
+ const [filters,setFilters]=useState<Filters>({...defaultFilters,lesson:(catalog?.pilots.some(p=>p.id===initial)?initial:'all')})
+ const [count,setCount]=useState('5'),[busy,setBusy]=useState(false),[problem,setProblem]=useState('')
+ const available=eligible(filters).length
+ const active=sessions.find(s=>s.kind==='practice'&&unfinished(s))
+ const history=sessions.filter((s):s is PracticeSession=>s.kind==='practice'&&s.status==='completed')
+ const modules=catalog?.modules.filter(m=>(filters.subject==='all'||m.subject===filters.subject)&&catalog?.pilots.some(p=>p.id.startsWith(m.id+'.')))??[]
+ const lessons=catalog?.pilots.filter(p=>(filters.subject==='all'||p.id[0]===filters.subject)&&(filters.module==='all'||p.id.startsWith(filters.module+'.')))??[]
+ return <><PageHeading title="Practice" description="Build problem-solving skills with original pilot questions."/><StudyWarning/><SessionList sessions={sessions.filter(s=>s.kind==='practice')}/>
+ <Panel><h2>Set up practice</h2><p>Choose from {catalog?.pilots.reduce((n,p)=>n+p.questions.length,0)??0} pilot questions. No reviewed questions have been released.</p>
+ <div className="practice-filters"><label>Subject<select aria-label="Subject" value={filters.subject} onChange={e=>setFilters({...filters,subject:e.target.value as Filters['subject'],module:'all',lesson:'all'})}><option value="all">All subjects</option><option value="A">Subject A</option><option value="B">Subject B</option></select></label>
+ <label>Module<select aria-label="Module" value={filters.module} onChange={e=>setFilters({...filters,module:e.target.value,lesson:'all'})}><option value="all">All modules</option>{modules.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
+ <label>Lesson<select aria-label="Lesson" value={filters.lesson} onChange={e=>setFilters({...filters,lesson:e.target.value})}><option value="all">All lessons</option>{lessons.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</select></label>
+ <label>Difficulty<select aria-label="Difficulty" value={filters.difficulty} onChange={e=>setFilters({...filters,difficulty:e.target.value as Filters['difficulty']})}><option value="all">All levels</option><option value="F">Foundation</option><option value="I">Intermediate</option><option value="I/stretch">Intermediate / stretch</option><option value="A">Advanced</option></select></label>
+ <label>Number of questions<input aria-label="Number of questions" type="number" min={1} max={15} value={count} onChange={e=>setCount(e.target.value)}/></label></div>
+ <p role="status">{available} unique questions available.</p>
+ {Number(count)>available&&<Notice>Not enough matching questions. Lower the requested number or change your filters.</Notice>}
+ {active&&<Notice>Resume or discard your unfinished practice session before starting another.</Notice>}{(error||problem)&&<div role="alert" className="error-banner">{error||problem}</div>}
+ <button className="button primary" disabled={loading||busy||!!active||!!error||!Number.isInteger(Number(count))||Number(count)<1||Number(count)>available} onClick={async()=>{setBusy(true);setProblem('');try{const s=await startPractice(filters,Number(count));commit(s);navigate('/practice/session/'+s.id)}catch(e){setProblem(e instanceof Error?e.message:'Unable to start practice.')}finally{setBusy(false)}}}>Start pilot practice</button></Panel>
+ {history.length>0&&<Panel><h2>Past practice sessions</h2><div className="lesson-list">{history.map(s=><Link key={s.id} to={'/practice/session/'+s.id} className="lesson-row"><div><strong>{results(s).correct} / {s.slots.length} correct</strong><p>{new Date(s.updatedAt).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})}</p></div><span className="status-tag">Results</span></Link>)}</div></Panel>}
+ <Link className="text-link" to="/lab">Interactive Lab</Link></>
+}
+function Feedback({slot}:{slot:PracticeSession['slots'][number]}){
+ const q=slot.question
+ return <div className="lesson-feedback"><strong>{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{q.rationale}</p><ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link></div>
+}
+function Results({s}:{s:PracticeSession}){
+ const r=results(s)
+ return <><PageHeading title="Pilot practice results" description="Saved results · not an exam readiness score"/><StudyWarning/><div className="metric-grid"><Panel className="metric"><span>Correct / total</span><strong>{r.correct} / {r.total}</strong><p>{r.raw}% overall</p></Panel><Panel className="metric"><span>Answered accuracy</span><strong>{r.accuracy===null?'—':r.accuracy+'%'}</strong><p>{r.answered} answered</p></Panel><Panel className="metric"><span>Incorrect / skipped</span><strong>{r.incorrect} / {r.unanswered}</strong></Panel></div><Panel><h2>Question breakdown</h2>{s.slots.map((slot,i)=><details key={slot.question.id} className="study-detail"><summary>Question {i+1} · {slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</summary><Blocks items={slot.question.stem}/><p>Selected: {slot.question.options.find(o=>o.id===slot.answer?.optionId)?.text??'None'}</p><Feedback slot={slot}/></details>)}</Panel><Link className="button primary" to="/practice">New practice</Link></>
+}
+function ActivePractice({s}:{s:PracticeSession}){
+ const {busy,error,run}=useSessionAction(),navigate=useNavigate(),[confirm,setConfirm]=useState(false)
+ const slot=s.slots[s.position],q=slot.question,locked=!!slot.answer||slot.skipped
+ return <><PageHeading title="Pilot practice" description="Untimed · saved on this device"/><StudyWarning/><Panel className="reader-panel"><ProgressLine value={s.position+1} max={s.slots.length} label="Question"/>{error&&<div className="error-banner" role="alert">{error}</div>}
+ {s.status==='paused'?<><h2>Practice paused</h2><button disabled={busy} className="button primary" onClick={()=>void run(s,{type:'resume'})}>Resume practice</button></>:<><section className="preview-question"><fieldset disabled={busy||locked}><legend>Question {s.position+1} · {q.duration}</legend><Blocks items={q.stem}/><div className="choice-list">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <label className={'choice-row '+(slot.selected===id?'chosen':'')} key={id}><input type="radio" name={q.id} checked={slot.selected===id} onChange={()=>void run(s,{type:'select',optionId:id})}/><span>{String.fromCharCode(65+i)}. {o.text}</span></label>})}</div></fieldset>
+ {locked?<><Feedback slot={slot}/><button className="button primary" disabled={busy} onClick={()=>void run(s,{type:'next'})}>{s.position===s.slots.length-1?'Finish practice':'Next question'}</button></>:<div className="button-row"><button className="button primary" disabled={busy||!slot.selected} onClick={()=>void run(s,{type:'submit'})}>Submit answer</button><button className="button secondary" disabled={busy} onClick={()=>void run(s,{type:'skip'})}>Skip question</button></div>}</section></>}
+ <div className="divider"/><div className="button-row">{s.status==='active'&&<button className="button secondary" disabled={busy} onClick={()=>void run(s,{type:'pause'},()=>navigate('/practice'))}>Pause and exit</button>}<button className="button secondary" disabled={busy} onClick={()=>setConfirm(v=>!v)}>Discard session</button></div>{confirm&&<div className="lesson-feedback"><p>End this session? Submitted answers remain in pilot history; unanswered items will not count.</p><div className="button-row"><button className="button secondary" onClick={()=>setConfirm(false)}>Cancel</button><button className="button primary" disabled={busy} onClick={()=>void run(s,{type:'abandon'},()=>navigate('/practice'))}>Confirm discard</button></div></div>}</Panel></>
+}
+export function PracticeSessionPage(){
+ const {sessionId}=useParams(),{sessions,loading,error}=useStudy()
+ const s=sessions.find((v):v is PracticeSession=>v.id===sessionId&&v.kind==='practice')
+ if(loading)return <Panel><p role="status">Opening saved practice…</p></Panel>
+ if(!s||error||s.status==='abandoned')return <Panel><EmptyState icon={BookOpen} title="Practice unavailable" description={error??'This session is missing or was discarded.'} action={<Link className="button secondary" to="/practice">Back to Practice</Link>}/></Panel>
+ return s.status==='completed'?<Results s={s}/>:<ActivePractice key={s.id} s={s}/>
+}

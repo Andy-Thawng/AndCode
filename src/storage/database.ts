@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
+import type { StudySession } from '../domain/study'
 import { DEFAULT_PREFERENCES, preferenceSchema, type Preferences } from '../domain/preferences'
 
 const recordSchema = z.object({
@@ -12,9 +13,11 @@ export type LocalProfile = z.infer<typeof recordSchema>
 
 export class AndCodeDB extends Dexie {
   profiles!: Table<LocalProfile, 'personal'>
+  sessions!: Table<StudySession, string>
   constructor(name='andcode-local') {
     super(name)
     this.version(1).stores({profiles:'id, profileId'})
+    this.version(2).stores({profiles:'id, profileId',sessions:'id, profileId, kind, status, updatedAt'})
   }
 }
 export const db = new AndCodeDB()

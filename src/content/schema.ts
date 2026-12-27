@@ -16,19 +16,19 @@ const difficulty=z.enum(['F','I','A'])
 const plan=z.object({id:lessonId,title:text,difficulty,objective:text}).strict()
 const moduleSchema=z.object({id:moduleId,title:text,subject:z.enum(['A','B']),track:z.enum(['technology','management','strategy','applied']),scope:text,prerequisites:text,sourceIds:refs,lessons:z.array(plan).min(1)}).strict()
 const option=z.object({id:text,text,explanation:text}).strict()
-const question=z.object({
+export const questionSchema=z.object({
  id:z.string().regex(/^[AB]\d{2}\.\d{2}-Q\d{2}$/),lessonId,version,status:z.literal('author-checked'),origin:z.literal('original'),
  difficulty:z.enum(['F','I','A','I/stretch']),objectiveIds:z.array(text).min(1),duration:text,stem:blocks,options:z.array(option).min(2).max(8),correctOptionId:text,rationale:text,sourceIds:refs
 }).strict()
-const pilot=z.object({
+export const pilotSchema=z.object({
  id:lessonId,title:text,version,status:z.literal('author-checked'),origin:z.literal('original'),authorReview:text,sourceIds:refs,scope:text,minutes:z.tuple([z.number().int().positive(),z.number().int().positive()]),prerequisites:text,
  objectives:z.array(z.object({id:text,text}).strict()).min(1).max(3),
  sections:z.array(z.object({title:text,blocks}).strict()).min(2),
  guided:z.object({id:text,prompt:blocks,hints:z.array(text).min(1),solution:text}).strict(),
- summary:text,questions:z.array(question).length(5)
+ summary:text,questions:z.array(questionSchema).length(5)
 }).strict()
 const source=z.object({id:sourceId,title:text,url:z.url().refine(x=>x.startsWith('https://'),'HTTPS only'),rights:text}).strict()
-const pack=z.object({schemaVersion:z.literal(1),releaseId:text,sources:z.array(source).min(1),modules:z.array(moduleSchema).length(28),pilots:z.array(pilot).length(3)}).strict()
+const pack=z.object({schemaVersion:z.literal(1),releaseId:text,sources:z.array(source).min(1),modules:z.array(moduleSchema).length(28),pilots:z.array(pilotSchema).length(3)}).strict()
 const normalize=(s:string)=>s.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
 export const catalogSchema=pack.superRefine((data,ctx)=>{
  const issue=(path:(string|number)[],message:string)=>ctx.addIssue({code:'custom',path,message})
@@ -72,7 +72,7 @@ export const catalogSchema=pack.superRefine((data,ctx)=>{
  }
 })
 export type ContentBlock=z.infer<typeof block>
-export type Pilot=z.infer<typeof pilot>
-export type Question=z.infer<typeof question>
+export type Pilot=z.infer<typeof pilotSchema>
+export type Question=z.infer<typeof questionSchema>
 export type CurriculumModule=z.infer<typeof moduleSchema>
 export type Catalog=z.infer<typeof catalogSchema>

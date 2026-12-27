@@ -1,15 +1,15 @@
-# AndCode v1.1.0 — Phase 3.2 Content Engine
+# AndCode v1.2.0 — Phase 3.3 Learning and Practice Engine
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
-This milestone adds the complete planned catalog (28 modules, 181 lesson entries), a versioned content pack, a validated lesson renderer and three author-checked pilot previews with 15 original questions. The other 178 lessons are planning entries, not finished learning material. Zero lessons and questions are released for scored study pending independent review.
+This milestone builds on v1.1.0. It adds persistent, resumable learning sessions, filtered untimed pilot practice, saved answers, result history and separately labelled pilot progress. All 28 modules / 181 planned lessons remain in the catalog; the 3 original author-checked pilot lessons and 15 questions are the only usable content. No reviewed learning or scored exam-preparation content has been released.
 
 ## Update the existing hosted app (no local installation)
 
-1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include the new src/content files, changed source, tests, package files and docs.
+1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the new study domain, storage and practice files, tests, package files and docs.
 2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary.
 3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
-4. If the previous PWA remains open, look in Settings for an update and apply it when ready. Reload; About AndCode should report 1.1.0.
+4. If the previous PWA remains open, use the application update banner when ready; pause active study sessions first. Reload; About AndCode should report 1.2.0.
 
 No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. The build does not add cloud services or fees; provider quotas and billing rules remain those of your existing account.
 
@@ -35,11 +35,11 @@ The package uses React, TypeScript, Vite, React Router, Tailwind CSS, Dexie, Zod
 
 ## Local storage and data safety
 
-IndexedDB database andcode-local, schema v1, stores one personal profile, stable local profile ID, preferences, revision and last export request timestamp. It does not create future learning tables before their schema contracts are established. Updates are validated and applied in transactions to the latest record; tabs observe committed changes. Bad profile records are not reset automatically. Settings include daily goal, optional exam date, palette, Blue appearance preference and reduced motion. Study day is Asia/Yangon. No actual study history is created yet.
+IndexedDB database andcode-local is upgraded additively to schema v2. The original profiles store, identity, preferences and checksum-protected settings backup remain compatible. A new sessions store contains frozen question/option snapshots, lesson checkpoints, status, immutable submitted slot answers, day keys (Asia/Yangon), and session revisions. All state changes use compare-and-set transactions; duplicate submissions and stale tabs are rejected. No incomplete question counts until explicit submission; skipped questions count toward total session denominator but not answered-only accuracy. Discard abandons the session while preserving submitted answers.
 
-Export/import is deliberately foundation-specific, format and schema version 1, settings only. A SHA-256 checksum detects accidental changes, not malicious authenticity or encryption. Import validates structure, checks size and checksum, shows preview, requires Replace settings, and rejects stale revisions. Download completion is controlled by browser; timestamp records a download request, not proof of a file saved. Do not edit the backup JSON by hand. Future full study backup formats need version-aware migration.
+All activity is local and classified pilot. The existing independent-question goal is unchanged; the separately displayed pilot goal counts distinct question IDs per Yangon study day. First/latest accuracy uses distinct question versions. Reading completion does not imply mastery. Resume shows only active/paused sessions; one practice session can be unfinished at a time. New practice sessions freeze item and choice order; one answer per slot. Lesson navigation saves each section, hint and solution. Resume restores the latest committed state.
 
-The production app shell and bundled catalog/pilot content are precached. First online preload and storage availability are required; local data may be evicted or cleared. No background-sync dependency. Apply update is an explicit action. Pilot answers, hints and reader state are ephemeral and reset on reload/navigation; saved assessed sessions and safe in-progress update handling are later milestones. Browser install and storage persistence are browser-controlled.
+The existing settings backup still contains settings only. Full study backup/restore and sync are deferred. Clearing site data or browser eviction can destroy pilot study history; do not clear browser data to update. The production app shell and bundled pilot content are precached; first online preload is needed. Updates are explicit; active sessions must be paused before applying an update. The app uses no new dependencies, Firebase SDK, paid API or server code runner.
 
 ## Theme behaviour
 
@@ -58,4 +58,4 @@ The E2E suite starts a production preview and uses Chromium. If a compatible loc
 
 ## Next
 
-Complete independent review of the pilot previews before releasing them. Phase 3.3 will integrate scored learning and practice workflows according to the planning documents. Learning, Practice, Review, Lab, Exam and mastery engines will follow in planned milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.
+Complete independent review of the pilot material before released scoring. Phase 3.4 is intended for the review and mistake-tracking engine. Interactive Lab, Exam, full study backup and mastery engines remain later milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.
