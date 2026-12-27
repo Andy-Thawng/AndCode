@@ -1,6 +1,7 @@
 import {describe,it,expect} from 'vitest'
 import priorPilots from './fixtures/phase37-pilots.json'
 import phase41Pilots from './fixtures/phase41-pilots.json'
+import phase42Pilots from './fixtures/phase42-pilots.json'
 import raw from '../src/content/catalog.json'
 import {catalogSchema} from '../src/content/schema'
 import {catalog,validation,previewCounts,releasedCounts,plannedLessonById,pilotById} from '../src/content/repository'
@@ -10,7 +11,7 @@ describe('Content pack',()=>{
   expect(catalog?.modules).toHaveLength(28)
   expect(catalog?.modules.flatMap(m=>m.lessons)).toHaveLength(181)
   expect(['technology','management','strategy','applied'].map(t=>catalog?.modules.filter(m=>m.track===t).reduce((n,m)=>n+m.lessons.length,0))).toEqual([91,15,32,43])
-  expect(previewCounts).toEqual({lessons:24,questions:120})
+  expect(previewCounts).toEqual({lessons:36,questions:180})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
   for(const id of ['A01.01','B02.01','B05.04']){expect(plannedLessonById(id)).toBeDefined();expect(pilotById(id)?.status).toBe('author-checked')}
   expect(pilotById('A01.03')).toBeUndefined()
@@ -22,6 +23,9 @@ describe('Content pack',()=>{
  })
  it('preserves all 12 Phase 4.1 lesson and question snapshots exactly',()=>{
   for(const p of phase41Pilots)expect(raw.pilots.find(x=>x.id===p.id)).toEqual(p)
+ })
+ it('preserves all 24 Phase 4.2 lesson and item snapshots exactly',()=>{
+  for(const p of phase42Pilots)expect(raw.pilots.find(x=>x.id===p.id)).toEqual(p)
  })
  it('rejects duplicate and orphan identifiers',()=>{
   invalid(d=>{d.modules[1].id=d.modules[0].id})

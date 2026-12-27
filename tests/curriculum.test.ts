@@ -4,14 +4,14 @@ import {displayRationale} from '../src/content/feedback'
 import {eligible,defaultFilters} from '../src/domain/study'
 const correct=(id:string)=>{const q=pilotById(id.split('-Q')[0])!.questions.find(q=>q.id===id)!;return q.options.find(o=>o.id===q.correctOptionId)!.text}
 const verify=(lesson:string,answers:(string|number)[])=>answers.forEach((answer,i)=>expect(correct(lesson+'-Q'+String(i+1).padStart(2,'0')),lesson+' Q'+(i+1)).toBe(String(answer)))
-describe('Phase 4.1–4.2 content quality checks (author QA, not independent review)',()=>{
- it('covers the intended subjects and all 105 new items without changing released counts',()=>{
-  expect(previewCounts).toEqual({lessons:24,questions:120})
+describe('Phase 4.1–4.3 content quality checks (author QA, not independent review)',()=>{
+ it('covers the intended subjects and all 165 new items without changing released counts',()=>{
+  expect(previewCounts).toEqual({lessons:36,questions:180})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
-  expect(eligible({...defaultFilters,subject:'A'})).toHaveLength(70)
-  expect(eligible({...defaultFilters,subject:'B'})).toHaveLength(50)
+  expect(eligible({...defaultFilters,subject:'A'})).toHaveLength(110)
+  expect(eligible({...defaultFilters,subject:'B'})).toHaveLength(70)
   const authored=catalog!.pilots.filter(p=>p.version==='1.0.0')
-  expect(authored).toHaveLength(21)
+  expect(authored).toHaveLength(33)
   const stems=new Set<string>()
   for(const p of catalog!.pilots)for(const q of p.questions){
    const stem=JSON.stringify(q.stem);expect(stems.has(stem),q.id).toBe(false);stems.add(stem)
@@ -144,5 +144,81 @@ describe('Phase 4.2: answer key and computation checks',()=>{
  })
  it('checks endpoint protection scenario requirements',()=>{
   verify('B05.03',['Apply its approved security update','Leave the file unopened and report it through the approved channel','Full-disk encryption with protected credentials','Perform approved isolation, notify IT security, and preserve evidence','Approved patching, standard user accounts, EDR, and tested isolated backups'])
+ })
+})
+
+describe('Phase 4.3 authored answer key and computation checks',()=>{
+ it('recomputes counting and probability',()=>{
+  const fact=(n:number):number=>n<=1?1:n*fact(n-1)
+  const arr=4*3,groups=fact(7)/(fact(3)*fact(4))
+  expect(3/8*2/7).toBeCloseTo(3/28)
+  expect(6/15).toBeCloseTo(2/5)
+  verify('A01.06',[arr,groups,'3/28','2/5',(0*0.2+4*0.5+12*0.3).toFixed(1)])
+ })
+ it('recomputes availability under the stated model',()=>{
+  const pct=(n:number)=>Number((n*100).toFixed(2))+'%'
+  const series=(a:number,b:number)=>a*b
+  const parallel=(a:number,b:number)=>1-(1-a)*(1-b)
+  verify('A04.05',[pct(90/(90+10)),pct((500-15)/500),pct(series(.95,.8)),pct(parallel(.8,.9)),pct(series(parallel(.9,.9),.95))])
+ })
+ it('independently traces SQL filtering, grouping, order, and missing values',()=>{
+  const rows=[[1,15],[2,9],[3,15],[4,20]]
+  const ids=rows.filter(x=>x[1]>=15).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0])
+  const groups=(items: [string,number][])=>{const m=new Map<string,number>();for(const [key,n] of items)m.set(key,(m.get(key)??0)+n);return [...m].filter(x=>x[1]>=10).map(x=>x.join(', ')).join(' and ')}
+  const a=[8,null,4,null],known=a.filter((x):x is number=>x!==null)
+  const orders:[string,string,number][]=[['N','open',6],['N','closed',30],['N','open',8],['S','open',7],['S','open',9],['S','closed',50]]
+  const totals=new Map<string,number>();for(const [region,status,amount] of orders)if(status==='open')totals.set(region,(totals.get(region)??0)+amount)
+  verify('A09.06',['WHERE',ids.join(', '),groups([['X',3],['X',8],['Y',4],['Y',2]]),[a.length,known.length,known.reduce((x,y)=>x+y)/known.length].join(', '),[...totals].filter(x=>x[1]>=15).map(x=>x.join(', ')).join(' and ')])
+ })
+ it('recomputes CIDR host counts and aligned subnet boundaries',()=>{
+  const mask=(p:number)=>Array.from({length:4},(_,i)=>Math.max(0,Math.min(8,p-8*i))).map(n=>256-2**(8-n)).join('.')
+  const size=(p:number)=>2**(32-p),net=(last:number,p:number)=>Math.floor(last/size(p))*size(p)
+  const prefix=Array.from({length:31},(_,i)=>30-i).find(p=>size(p)-2>=63)
+  verify('A10.06',[mask(26),size(28)-2,'192.168.12.'+net(118,26),'10.5.1.'+(net(197,27)+size(27)-1),'/'+prefix])
+  expect(net(143,28)).toBe(128)
+ })
+ it('checks identity, access models, least privilege and test-design criteria',()=>{
+  verify('A11.04',['Authorization','Password and registered hardware security key','An identity or name to a public key',{Reader:'Role-based access control'}.Reader,'Remove Payroll rights, assign Support rights and verify effective access'])
+  const bounds=[20-1,20,20+1,40-1,40,40+1]
+  const outcomes=['T','F'].flatMap(a=>['T','F'].map(b=>a+b))
+  const covered=new Set(['first T','second T','first T','second F'])
+  expect(covered.size/4).toBe(.75)
+  verify('A12.06',['Equivalence partitioning',bounds.join(', '),outcomes.join(', '),18/24*100+'%','75%; first false, second true'])
+ })
+ it('checks incident response and independently recomputes cost-volume-profit',()=>{
+  verify('A15.03',['Restore agreed service operation promptly','Service request','P2','Investigate the cause, document the workaround and plan correction','Restore via failover, verify and communicate service, then investigate and test an approved fix'])
+  const fmt=(n:number)=>n.toLocaleString('en-US')
+  verify('A22.06',[40-26,1800/(35-20),fmt(2000/(50-30)*50),300*(25-15)-2500,Math.ceil((1000+261)/(18-11))])
+  expect(180*7-1000).toBeLessThan(261)
+ })
+ it('traces two-dimensional indexing, mutations, columns, jagged rows and parity',()=>{
+  const a=[[2,5],[7,4]];a[0][1]=a[1][0];a[1][1]=a[0][1]+1
+  const b=[[1,4,8],[2,5,3]],columns=b[0].map((_,c)=>b.reduce((n,row)=>n+row[c],0))
+  const c=[[6,1],[],[4,9,2]]
+  let sum=0;[[2,1,5],[4,3,6]].forEach((row,r)=>row.forEach((x,col)=>{if((r+1+col+1)%2===0)sum+=x}))
+  const show=(v:number[][])=>'['+v.map(row=>'['+row.join(', ')+']').join(', ')+']'
+  verify('B02.07',['a[3][2]',show(a),'['+columns.join(', ')+']',c.flat().filter(x=>x>=4).length,sum])
+ })
+ it('replays selection, bubble and insertion steps',()=>{
+  const selection=(a:number[],passes:number)=>{for(let i=0;i<passes;i++){let k=i;for(let j=i+1;j<a.length;j++)if(a[j]<a[k])k=j;[a[i],a[k]]=[a[k],a[i]]}return a}
+  const bubble=(a:number[])=>{for(let j=0;j<a.length-1;j++)if(a[j]>a[j+1])[a[j],a[j+1]]=[a[j+1],a[j]];return a}
+  const insertion=(a:number[],i:number)=>{const v=a[i];let j=i-1;while(j>=0&&a[j]>v){a[j+1]=a[j];j--}a[j+1]=v;return a}
+  const fmt=(a:number[])=>'['+a.join(', ')+']'
+  verify('B03.04',['Select minimum of unsorted region and exchange into its first position',fmt(selection([9,4,7,2,6],1)),fmt(bubble([5,1,4,3])),fmt(insertion([2,6,9,4,8],3)),fmt(selection([8,3,5,2],2))])
+ })
+ it('replays LIFO and bracket matching, preserving postfix operand order',()=>{
+  const a=[5,8],x=a.pop(),b=[2,6,4],peek=b.at(-1),p=b.pop();b.push(9)
+  function balanced(s:string){const stack:string[]=[],pairs:Record<string,string>={')':'(',']':'[','}':'{'};for(const ch of s){if('([{'.includes(ch))stack.push(ch);else if(stack.pop()!==pairs[ch])return false}return stack.length===0}
+  const postfix=[12,4],right=postfix.pop()!,left=postfix.pop()!;postfix.push(left/right,5);const rhs=postfix.pop()!,lhs=postfix.pop()!
+  const accepted=['([{}])','([)]','(()','())',']['].filter(balanced)
+  expect(accepted).toHaveLength(1)
+  verify('B03.06',[x!,peek+', '+p+'; ['+b.join(', ')+']','Reject or otherwise explicitly handle overflow',lhs+rhs,accepted[0]])
+ })
+ it('computes disaster-recovery timing and verifies the plan constraints',()=>{
+  const loss=9*60-(8*60+40),duration=9*60+35-9*60
+  expect(loss<=30).toBe(true);expect(duration<=30).toBe(false)
+  const plans=[{name:'P',loss:25,time:55,copy:true},{name:'Q',loss:20,time:70,copy:true},{name:'R',loss:45,time:40,copy:true},{name:'S',loss:15,time:50,copy:false}].filter(p=>p.loss<=30&&p.time<=60&&p.copy)
+  expect(plans).toHaveLength(1)
+  verify('B05.06',['RPO of 15 minutes','RPO met; RTO missed','Sunday full and Wednesday differential','Full → I1 → I2 → I3','Plan '+plans[0].name])
  })
 })

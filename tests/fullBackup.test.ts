@@ -184,5 +184,24 @@ it('restores a v1.7.0 Phase 4.1 backup with an older pilot and its frozen questi
  const restored=await createFullBackup(target)
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(l.pilot.id).toBe('A09.02')
- expect(restored.appVersion).toBe('1.8.0')
+ expect(restored.appVersion).toBe('1.9.0')
+})
+
+it('restores a v1.8.0 Phase 4.2 backup with its previous lesson, answer and bookmark',async()=>{
+ const l=await startLearning('A10.04',source)
+ let p=await startPractice({...defaultFilters,lesson:'B03.03'},1,source)
+ const q=p.slots[0].question
+ p=await act(p.id,p.revision,{type:'select',optionId:q.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ await setBookmark({type:'question',targetId:q.id,version:q.version},true,source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.8.0',contentRelease:'andcode-1.8.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
+ expect(l.pilot.id).toBe('A10.04')
+ expect(restored.appVersion).toBe('1.9.0')
 })

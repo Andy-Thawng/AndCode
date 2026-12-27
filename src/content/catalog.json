@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "releaseId": "andcode-1.8.0-curriculum-preview",
+  "releaseId": "andcode-1.9.0-curriculum-preview",
   "sources": [
     {
       "id": "R02",
@@ -127,6 +127,60 @@
       "title": "OpenDSA: searching in an array",
       "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/ucsc/tst-101p/spring-2025/TST-101P-01/html/BinarySearch.html",
       "rights": "Reference only; original explanations and exercises, no copied source questions or textbook passages."
+    },
+    {
+      "id": "S18",
+      "title": "PostgreSQL tutorial: aggregate functions",
+      "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
+    },
+    {
+      "id": "S19",
+      "title": "IETF RFC 4632: CIDR",
+      "url": "https://www.rfc-editor.org/info/rfc4632/",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
+    },
+    {
+      "id": "S20",
+      "title": "ISTQB Foundation Level syllabus v4.0.1",
+      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
+    },
+    {
+      "id": "S21",
+      "title": "OpenStax managerial accounting: cost-volume-profit",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-summary",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
+    },
+    {
+      "id": "S22",
+      "title": "NIST glossary: recovery point objective",
+      "url": "https://csrc.nist.gov/glossary/term/recovery_point_objective",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
+    },
+    {
+      "id": "S23",
+      "title": "NIST glossary: recovery time objective",
+      "url": "https://csrc.nist.gov/glossary/term/recovery_time_objective",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
+    },
+    {
+      "id": "S24",
+      "title": "NIST glossary: authentication",
+      "url": "https://csrc.nist.gov/glossary/term/authentication",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
+    },
+    {
+      "id": "S25",
+      "title": "NIST glossary: authorization",
+      "url": "https://csrc.nist.gov/glossary/term/authorization",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
+    },
+    {
+      "id": "S26",
+      "title": "Atlassian service management: aim of problem management",
+      "url": "https://support.atlassian.com/jira-service-management-cloud/docs/what-is-the-aim-of-problem-management/",
+      "rights": "Reference only; all teaching material and practice questions authored independently."
     }
   ],
   "modules": [
@@ -11143,6 +11197,4733 @@
             "S04",
             "S06",
             "S16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A01.06",
+      "title": "Combinatorics and probability",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S07"
+      ],
+      "scope": "IPA English syllabus v4.0 mapping pp. 2–7; original study content, not official questions.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "A01.05 sets; basic fractions",
+      "objectives": [
+        {
+          "id": "A01.06-O1",
+          "text": "Distinguish ordered arrangements from unordered selections."
+        },
+        {
+          "id": "A01.06-O2",
+          "text": "Compute probability with and without replacement and conditional probability."
+        },
+        {
+          "id": "A01.06-O3",
+          "text": "Calculate expected value of discrete outcomes."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Counting helps find how many outcomes are possible. When r distinct items are ordered from n distinct items without replacement, nPr = n!/(n−r)!. When order does not matter, nCr = n!/(r!(n−r)!). Factorial n! = n×(n−1)×…×1, with 0!=1. For equally likely outcomes, probability equals favorable outcomes divided by possible outcomes. For sequential events P(A and B)=P(A)×P(B|A); only independent events allow replacing the conditional probability with P(B)."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Concept",
+                "Formula"
+              ],
+              "rows": [
+                [
+                  "Conditional probability",
+                  "P(A|B) = P(A and B)/P(B), if P(B)>0"
+                ],
+                [
+                  "Complement",
+                  "P(not A) = 1−P(A)"
+                ],
+                [
+                  "Expected value",
+                  "sum of each outcome × its probability"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Expected value is a long-run average, not necessarily an outcome of one trial."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Order matters or does not",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "From 5 distinct trainees choose a leader and assistant. There are 5×4=20 ordered assignments. If a pair of trainees has identical responsibilities and selection order is irrelevant, there are 5×4/2=10 pairs."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Changing probabilities and expected value",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A box holds 4 blue and 2 red tokens. Draw twice uniformly without replacement. P(two blue)=4/6×3/5=2/5. With replacement the second probability stays 4/6, so P(two blue)=4/9. A simulated score gives 10 points with probability 0.3 and 2 points otherwise. Expected points = 10×0.3+2×0.7=4.4."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Do not multiply unconditional probabilities of dependent events.",
+                "Do not count both orderings when order is irrelevant.",
+                "Use probabilities that sum to one for expected value.",
+                "Distinguish P(A|B) from P(B|A)."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A01.06-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A team of 6 distinct people selects two members without roles; a bag of 5 green and 3 yellow tokens is sampled twice without replacement. Find team count and probability of two yellow."
+          }
+        ],
+        "hints": [
+          "Order does not matter for the team.",
+          "After a yellow draw, 2 yellow remain among 7 tokens."
+        ],
+        "solution": "6×5/2=15 teams; 3/8×2/7=3/28."
+      },
+      "summary": "Identify whether order matters, whether events are independent, and whether a requested quantity is a probability or weighted average.",
+      "questions": [
+        {
+          "id": "A01.06-Q01",
+          "lessonId": "A01.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A01.06-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "How many ways can 4 distinct students fill two distinct roles, with no student filling both?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.06-Q01-A",
+              "text": "12",
+              "explanation": "Four choices for first role and three for the second."
+            },
+            {
+              "id": "A01.06-Q01-B",
+              "text": "6",
+              "explanation": "This is the unordered pair count."
+            },
+            {
+              "id": "A01.06-Q01-C",
+              "text": "8",
+              "explanation": "Adding choices does not count both role assignments."
+            },
+            {
+              "id": "A01.06-Q01-D",
+              "text": "16",
+              "explanation": "Allows reuse of the same student."
+            }
+          ],
+          "correctOptionId": "A01.06-Q01-A",
+          "rationale": "4P2=4×3=12.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        },
+        {
+          "id": "A01.06-Q02",
+          "lessonId": "A01.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A01.06-O1"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "How many unordered groups of 3 can be selected from 7 distinct members?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.06-Q02-A",
+              "text": "343",
+              "explanation": "Allows replacement and order."
+            },
+            {
+              "id": "A01.06-Q02-B",
+              "text": "35",
+              "explanation": "7×6×5/(3×2×1)=35."
+            },
+            {
+              "id": "A01.06-Q02-C",
+              "text": "210",
+              "explanation": "Counts all ordered arrangements."
+            },
+            {
+              "id": "A01.06-Q02-D",
+              "text": "21",
+              "explanation": "Counts pairs instead of groups of three."
+            }
+          ],
+          "correctOptionId": "A01.06-Q02-B",
+          "rationale": "Divide the ordered count 210 by 3!=6.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        },
+        {
+          "id": "A01.06-Q03",
+          "lessonId": "A01.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A01.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A box has 3 red and 5 white tokens. Two are drawn uniformly without replacement. What is P(two red)?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.06-Q03-A",
+              "text": "3/8",
+              "explanation": "Uses only one draw."
+            },
+            {
+              "id": "A01.06-Q03-B",
+              "text": "1/4",
+              "explanation": "Uses an incorrect denominator."
+            },
+            {
+              "id": "A01.06-Q03-C",
+              "text": "3/28",
+              "explanation": "3/8×2/7=6/56."
+            },
+            {
+              "id": "A01.06-Q03-D",
+              "text": "9/64",
+              "explanation": "Treats both draws as with replacement."
+            }
+          ],
+          "correctOptionId": "A01.06-Q03-C",
+          "rationale": "After drawing one red, two of seven remaining tokens are red.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        },
+        {
+          "id": "A01.06-Q04",
+          "lessonId": "A01.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A01.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "In 40 records, 15 are flagged and 6 of those flagged records are duplicates. If a flagged record is selected uniformly, what is P(duplicate | flagged)?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.06-Q04-A",
+              "text": "3/20",
+              "explanation": "Uses all 40 records rather than flagged records."
+            },
+            {
+              "id": "A01.06-Q04-B",
+              "text": "3/8",
+              "explanation": "Computes the proportion flagged in all records."
+            },
+            {
+              "id": "A01.06-Q04-C",
+              "text": "5/2",
+              "explanation": "Reverses numerator and denominator."
+            },
+            {
+              "id": "A01.06-Q04-D",
+              "text": "2/5",
+              "explanation": "There are 6 duplicates among the 15 flagged records."
+            }
+          ],
+          "correctOptionId": "A01.06-Q04-D",
+          "rationale": "Condition on the flagged subset: 6/15=2/5.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        },
+        {
+          "id": "A01.06-Q05",
+          "lessonId": "A01.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A01.06-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A simulation yields scores 0, 4 and 12 with probabilities 0.2, 0.5 and 0.3 respectively. What is its expected score?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.06-Q05-A",
+              "text": "5.6",
+              "explanation": "0×0.2 + 4×0.5 + 12×0.3 = 5.6."
+            },
+            {
+              "id": "A01.06-Q05-B",
+              "text": "16/3",
+              "explanation": "Takes an unweighted average of outcomes."
+            },
+            {
+              "id": "A01.06-Q05-C",
+              "text": "6.4",
+              "explanation": "Uses the wrong weights for positive outcomes."
+            },
+            {
+              "id": "A01.06-Q05-D",
+              "text": "12",
+              "explanation": "Reports the maximum rather than the weighted mean."
+            }
+          ],
+          "correctOptionId": "A01.06-Q05-A",
+          "rationale": "Expected value weights each score by its probability.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A04.05",
+      "title": "Reliability and availability",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S01"
+      ],
+      "scope": "IPA English syllabus v4.0 mapping pp. 26–28; original study content, not official questions.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "A01.06 probability",
+      "objectives": [
+        {
+          "id": "A04.05-O1",
+          "text": "Compute availability using explicit uptime and repair definitions."
+        },
+        {
+          "id": "A04.05-O2",
+          "text": "Calculate independent series and parallel service availability."
+        },
+        {
+          "id": "A04.05-O3",
+          "text": "Interpret availability separately from failure frequency and recovery time."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Reliability describes operation without failure for a stated interval; availability measures the proportion of time a service is usable. In an alternating uptime/repair model, MTBF means mean operating time between failures (excluding repair), MTTR means mean time to repair, and steady-state availability = MTBF/(MTBF+MTTR). Actual observed availability = available time/total observation time. A series service requires every component to work; independent availability multiplies. A parallel design works when at least one component works; independent component unavailability multiplies, so A=1−(1−A1)×(1−A2)."
+            },
+            {
+              "type": "text",
+              "text": "These are simplified models. Shared power, dependencies, failover delay and common-cause issues can invalidate independence or instant failover assumptions. A high available-time fraction does not prove that failures rarely occur."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Repair and availability",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A system averages 196 hours operating, then 4 hours under repair. Availability = 196/200 = 0.98 = 98%. If repair time becomes 2 hours while operating time stays 196, availability rises to 196/198 ≈ 98.99%."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Independent components",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Two components each have availability 0.9. Series, both required: 0.9×0.9=0.81. Parallel, either sufficient: 1−0.1×0.1=0.99."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Configuration",
+                "Working condition",
+                "Availability"
+              ],
+              "rows": [
+                [
+                  "Series",
+                  "Both up",
+                  "81%"
+                ],
+                [
+                  "Parallel",
+                  "At least one up",
+                  "99%"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "If both depend on the same failing network, the simple independent parallel calculation may overstate service availability."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Use uptime plus downtime in the denominator.",
+                "Do not add probabilities of overlapping events.",
+                "State independence and failover assumptions before applying parallel formulas.",
+                "Do not confuse reliability over a mission period with long-run availability."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A04.05-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A service alternates 147 hours of operation and 3 hours of repair. It is paired with an independent identical service, either sufficient with immediate failover. Calculate each and combined availability."
+          }
+        ],
+        "hints": [
+          "Compute 147/(147+3).",
+          "Only both services down makes the parallel service down."
+        ],
+        "solution": "Single=0.98; parallel=1−0.02²=0.9996 or 99.96%."
+      },
+      "summary": "Define what working means, choose the correct denominator and architecture model, and explicitly check independence.",
+      "questions": [
+        {
+          "id": "A04.05-Q01",
+          "lessonId": "A04.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A04.05-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "In a simplified alternating model, mean operating time is 90 h and mean repair time is 10 h. What is availability?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A04.05-Q01-A",
+              "text": "900%",
+              "explanation": "Divides uptime by downtime."
+            },
+            {
+              "id": "A04.05-Q01-B",
+              "text": "90%",
+              "explanation": "90/(90+10)=0.9."
+            },
+            {
+              "id": "A04.05-Q01-C",
+              "text": "10%",
+              "explanation": "This is downtime fraction."
+            },
+            {
+              "id": "A04.05-Q01-D",
+              "text": "99%",
+              "explanation": "Uses an unrelated smaller downtime proportion."
+            }
+          ],
+          "correctOptionId": "A04.05-Q01-B",
+          "rationale": "90 of each average 100 hours are available.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01"
+          ]
+        },
+        {
+          "id": "A04.05-Q02",
+          "lessonId": "A04.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A04.05-O1",
+            "A04.05-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A service is observed for 500 minutes and unavailable for 15. What is observed availability?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A04.05-Q02-A",
+              "text": "96.9%",
+              "explanation": "Uses 485 rather than 500 as denominator."
+            },
+            {
+              "id": "A04.05-Q02-B",
+              "text": "99.7%",
+              "explanation": "Treats 15 minutes as 1.5 minutes."
+            },
+            {
+              "id": "A04.05-Q02-C",
+              "text": "97%",
+              "explanation": "485/500=0.97."
+            },
+            {
+              "id": "A04.05-Q02-D",
+              "text": "3%",
+              "explanation": "Reports the unavailable fraction."
+            }
+          ],
+          "correctOptionId": "A04.05-Q02-C",
+          "rationale": "Available time = 500−15=485 minutes; divide by 500.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01"
+          ]
+        },
+        {
+          "id": "A04.05-Q03",
+          "lessonId": "A04.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A04.05-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Two independent components have availabilities 0.95 and 0.80. Both must work. What is service availability?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A04.05-Q03-A",
+              "text": "99%",
+              "explanation": "This is the parallel result."
+            },
+            {
+              "id": "A04.05-Q03-B",
+              "text": "87.5%",
+              "explanation": "Averages rather than combines probabilities."
+            },
+            {
+              "id": "A04.05-Q03-C",
+              "text": "80%",
+              "explanation": "Ignores failure of the first component."
+            },
+            {
+              "id": "A04.05-Q03-D",
+              "text": "76%",
+              "explanation": "0.95×0.80=0.76."
+            }
+          ],
+          "correctOptionId": "A04.05-Q03-D",
+          "rationale": "A series service requires simultaneous availability.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01"
+          ]
+        },
+        {
+          "id": "A04.05-Q04",
+          "lessonId": "A04.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A04.05-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Two independent devices have availabilities 0.80 and 0.90. Either one suffices; failover is immediate. What is service availability?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A04.05-Q04-A",
+              "text": "98%",
+              "explanation": "1−0.20×0.10=0.98."
+            },
+            {
+              "id": "A04.05-Q04-B",
+              "text": "72%",
+              "explanation": "Both working corresponds to series."
+            },
+            {
+              "id": "A04.05-Q04-C",
+              "text": "85%",
+              "explanation": "An average does not represent redundancy."
+            },
+            {
+              "id": "A04.05-Q04-D",
+              "text": "90%",
+              "explanation": "Ignores availability supplied by the second independent route."
+            }
+          ],
+          "correctOptionId": "A04.05-Q04-A",
+          "rationale": "Both unavailable occurs with probability 0.02.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01"
+          ]
+        },
+        {
+          "id": "A04.05-Q05",
+          "lessonId": "A04.05",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A04.05-O2",
+            "A04.05-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Two independent backend devices each have availability 0.9; at least one backend is required. A separate independent frontend with availability 0.95 is also required. Find total availability."
+            }
+          ],
+          "options": [
+            {
+              "id": "A04.05-Q05-A",
+              "text": "76.95%",
+              "explanation": "Requires both backends rather than either."
+            },
+            {
+              "id": "A04.05-Q05-B",
+              "text": "94.05%",
+              "explanation": "0.99×0.95=0.9405."
+            },
+            {
+              "id": "A04.05-Q05-C",
+              "text": "99%",
+              "explanation": "Omits the required frontend."
+            },
+            {
+              "id": "A04.05-Q05-D",
+              "text": "85.5%",
+              "explanation": "Uses one backend without redundancy."
+            }
+          ],
+          "correctOptionId": "A04.05-Q05-B",
+          "rationale": "Combine the parallel backends first, then multiply by frontend availability.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A09.06",
+      "title": "SQL selection and grouping",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S05",
+        "S18"
+      ],
+      "scope": "IPA English syllabus v4.0 mapping pp. 40–44; original study content, not official questions.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "A09.02 tables and keys",
+      "objectives": [
+        {
+          "id": "A09.06-O1",
+          "text": "Use SELECT, WHERE and ORDER BY to retrieve rows."
+        },
+        {
+          "id": "A09.06-O2",
+          "text": "Aggregate rows by group using COUNT, SUM and AVG."
+        },
+        {
+          "id": "A09.06-O3",
+          "text": "Distinguish row filtering, group filtering and NULL treatment."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "SQL is declarative. For the simple queries here, reason in logical order: FROM identifies rows; WHERE keeps rows whose condition is true; GROUP BY forms groups; HAVING filters groups; SELECT builds result columns; ORDER BY specifies result order. COUNT(*) counts rows, COUNT(column) counts non-NULL values, and SUM/AVG ignore NULL values. NULL means missing or unknown; use IS NULL rather than = NULL. Without ORDER BY the result order is not guaranteed."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Clause",
+                "Purpose"
+              ],
+              "rows": [
+                [
+                  "WHERE",
+                  "Filter individual rows before grouping"
+                ],
+                [
+                  "GROUP BY",
+                  "Create one group per key value"
+                ],
+                [
+                  "HAVING",
+                  "Filter results of groups"
+                ],
+                [
+                  "ORDER BY",
+                  "Sort output rows"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Filter then sort",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "id",
+                "name",
+                "score"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Moe",
+                  "72"
+                ],
+                [
+                  "2",
+                  "Lin",
+                  "84"
+                ],
+                [
+                  "3",
+                  "Kai",
+                  "61"
+                ],
+                [
+                  "4",
+                  "May",
+                  "84"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "text": "SELECT name, score FROM results\nWHERE score >= 70\nORDER BY score DESC, id ASC;"
+            },
+            {
+              "type": "text",
+              "text": "Assume results has exactly these rows. The output is Lin 84, May 84, Moe 72. Kai is removed; the id tie-break puts Lin before May."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Aggregate with NULL",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "team",
+                "points"
+              ],
+              "rows": [
+                [
+                  "Red",
+                  "4"
+                ],
+                [
+                  "Red",
+                  "6"
+                ],
+                [
+                  "Blue",
+                  "8"
+                ],
+                [
+                  "Blue",
+                  "NULL"
+                ],
+                [
+                  "Blue",
+                  "2"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "text": "SELECT team, COUNT(*) AS n,\n       COUNT(points) AS known, SUM(points) AS total\nFROM scores\nGROUP BY team\nHAVING COUNT(*) >= 3;"
+            },
+            {
+              "type": "text",
+              "text": "Red has 2 rows so it is excluded. Blue has 3 rows, 2 known points and total 10. COUNT(*) and COUNT(points) differ because one value is NULL."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Do not write aggregate filters in WHERE.",
+                "Use IS NULL for missing values.",
+                "Select grouping keys and aggregates in simple grouped queries.",
+                "Do not assume a row order without ORDER BY."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A09.06-G1",
+        "prompt": [
+          {
+            "type": "table",
+            "headers": [
+              "product",
+              "quantity"
+            ],
+            "rows": [
+              [
+                "A",
+                "2"
+              ],
+              [
+                "A",
+                "5"
+              ],
+              [
+                "B",
+                "3"
+              ],
+              [
+                "B",
+                "1"
+              ]
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Return products whose total quantity is at least five, along with the total."
+          }
+        ],
+        "hints": [
+          "Group by product.",
+          "Use HAVING for the SUM condition."
+        ],
+        "solution": "SELECT product, SUM(quantity) AS total FROM sales GROUP BY product HAVING SUM(quantity)>=5; with these rows returns A, 7."
+      },
+      "summary": "Trace WHERE before GROUP BY, HAVING after aggregation, and ORDER BY last. Pay attention to NULL and ties.",
+      "questions": [
+        {
+          "id": "A09.06-Q01",
+          "lessonId": "A09.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A09.06-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which clause filters individual rows before grouping?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.06-Q01-A",
+              "text": "ORDER BY",
+              "explanation": "Orders the returned result."
+            },
+            {
+              "id": "A09.06-Q01-B",
+              "text": "GROUP BY",
+              "explanation": "Partitions rows into groups."
+            },
+            {
+              "id": "A09.06-Q01-C",
+              "text": "WHERE",
+              "explanation": "WHERE evaluates a row-level condition."
+            },
+            {
+              "id": "A09.06-Q01-D",
+              "text": "HAVING",
+              "explanation": "HAVING filters groups after grouping."
+            }
+          ],
+          "correctOptionId": "A09.06-Q01-C",
+          "rationale": "A row-level filter belongs in WHERE.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S18"
+          ]
+        },
+        {
+          "id": "A09.06-Q02",
+          "lessonId": "A09.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A09.06-O1"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "table",
+              "headers": [
+                "id",
+                "price"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "15"
+                ],
+                [
+                  "2",
+                  "9"
+                ],
+                [
+                  "3",
+                  "15"
+                ],
+                [
+                  "4",
+                  "20"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "text": "SELECT id FROM items\nWHERE price >= 15\nORDER BY price DESC, id ASC;"
+            },
+            {
+              "type": "text",
+              "text": "Which id sequence is returned?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.06-Q02-A",
+              "text": "1, 3, 4",
+              "explanation": "Uses ascending price instead."
+            },
+            {
+              "id": "A09.06-Q02-B",
+              "text": "4, 3, 1",
+              "explanation": "Reverses the tie-break order."
+            },
+            {
+              "id": "A09.06-Q02-C",
+              "text": "4, 1, 3, 2",
+              "explanation": "Includes the row failing WHERE."
+            },
+            {
+              "id": "A09.06-Q02-D",
+              "text": "4, 1, 3",
+              "explanation": "20 first, then equal 15 values ordered by ascending id."
+            }
+          ],
+          "correctOptionId": "A09.06-Q02-D",
+          "rationale": "Keep rows 1,3,4; descending price and ascending id gives 4,1,3.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S18"
+          ]
+        },
+        {
+          "id": "A09.06-Q03",
+          "lessonId": "A09.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A09.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "table",
+              "headers": [
+                "group_id",
+                "units"
+              ],
+              "rows": [
+                [
+                  "X",
+                  "3"
+                ],
+                [
+                  "X",
+                  "8"
+                ],
+                [
+                  "Y",
+                  "4"
+                ],
+                [
+                  "Y",
+                  "2"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "text": "SELECT group_id, SUM(units)\nFROM sales GROUP BY group_id\nHAVING SUM(units) >= 10;"
+            },
+            {
+              "type": "text",
+              "text": "What is the output?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.06-Q03-A",
+              "text": "X, 11",
+              "explanation": "X total is 11; Y totals only 6."
+            },
+            {
+              "id": "A09.06-Q03-B",
+              "text": "Y, 6",
+              "explanation": "Y fails the HAVING condition."
+            },
+            {
+              "id": "A09.06-Q03-C",
+              "text": "X, 8",
+              "explanation": "Reports one row instead of the sum."
+            },
+            {
+              "id": "A09.06-Q03-D",
+              "text": "X, 11 and Y, 6",
+              "explanation": "Ignores HAVING."
+            }
+          ],
+          "correctOptionId": "A09.06-Q03-A",
+          "rationale": "Sum units by group, then discard any group below ten.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S18"
+          ]
+        },
+        {
+          "id": "A09.06-Q04",
+          "lessonId": "A09.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A09.06-O2",
+            "A09.06-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A table has four rows with values 8, NULL, 4 and NULL in column amount."
+            },
+            {
+              "type": "code",
+              "text": "SELECT COUNT(*), COUNT(amount), AVG(amount)\nFROM ledger;"
+            },
+            {
+              "type": "text",
+              "text": "What are the values?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.06-Q04-A",
+              "text": "4, 2, 3",
+              "explanation": "Divides the sum by all rows instead of known values."
+            },
+            {
+              "id": "A09.06-Q04-B",
+              "text": "4, 2, 6",
+              "explanation": "Four total rows; two known values average to six."
+            },
+            {
+              "id": "A09.06-Q04-C",
+              "text": "4, 4, 3",
+              "explanation": "Counts NULL and treats it as zero."
+            },
+            {
+              "id": "A09.06-Q04-D",
+              "text": "2, 2, 6",
+              "explanation": "COUNT(*) counts all four rows."
+            }
+          ],
+          "correctOptionId": "A09.06-Q04-B",
+          "rationale": "COUNT(*)=4; COUNT(amount)=2; AVG(amount)=12/2=6.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S18"
+          ]
+        },
+        {
+          "id": "A09.06-Q05",
+          "lessonId": "A09.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A09.06-O1",
+            "A09.06-O2",
+            "A09.06-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "table",
+              "headers": [
+                "region",
+                "status",
+                "amount"
+              ],
+              "rows": [
+                [
+                  "N",
+                  "open",
+                  "6"
+                ],
+                [
+                  "N",
+                  "closed",
+                  "30"
+                ],
+                [
+                  "N",
+                  "open",
+                  "8"
+                ],
+                [
+                  "S",
+                  "open",
+                  "7"
+                ],
+                [
+                  "S",
+                  "open",
+                  "9"
+                ],
+                [
+                  "S",
+                  "closed",
+                  "50"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "text": "SELECT region, SUM(amount) AS total\nFROM orders WHERE status = 'open'\nGROUP BY region HAVING SUM(amount) >= 15\nORDER BY region;"
+            },
+            {
+              "type": "text",
+              "text": "What is the result?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A09.06-Q05-A",
+              "text": "N, 14 and S, 16",
+              "explanation": "Omits HAVING."
+            },
+            {
+              "id": "A09.06-Q05-B",
+              "text": "No rows",
+              "explanation": "Applies the group threshold to individual amounts."
+            },
+            {
+              "id": "A09.06-Q05-C",
+              "text": "S, 16",
+              "explanation": "Open N totals 14 and open S totals 16."
+            },
+            {
+              "id": "A09.06-Q05-D",
+              "text": "N, 44 and S, 66",
+              "explanation": "Includes closed rows."
+            }
+          ],
+          "correctOptionId": "A09.06-Q05-C",
+          "rationale": "WHERE discards closed orders before summation; HAVING keeps only S.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S05",
+            "S18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A10.06",
+      "title": "Subnetting and CIDR",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S03",
+        "S19"
+      ],
+      "scope": "IPA English syllabus v4.0 mapping pp. 45–50; original study content, not official questions.",
+      "minutes": [
+        25,
+        40
+      ],
+      "prerequisites": "A01.01 binary; A10.02 basic network layers",
+      "objectives": [
+        {
+          "id": "A10.06-O1",
+          "text": "Interpret IPv4 prefix length and mask."
+        },
+        {
+          "id": "A10.06-O2",
+          "text": "Determine conventional subnet range and usable host count."
+        },
+        {
+          "id": "A10.06-O3",
+          "text": "Select a prefix that meets a stated device capacity requirement."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An IPv4 address has 32 bits, written as four decimal octets. A CIDR prefix /p fixes the first p network bits; remaining 32−p bits vary. A subnet mask has p leading ones and then zeros. Network address = IP bitwise AND mask. Broadcast address sets all remaining host bits to one. For ordinary IPv4 broadcast subnets with at least two host bits, usable host count = 2^(32−p)−2, excluding the network and broadcast addresses. /31 point-to-point and /32 host routes have special rules and are outside these exercises."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Prefix",
+                "Mask",
+                "Block size",
+                "Conventional usable hosts"
+              ],
+              "rows": [
+                [
+                  "/24",
+                  "255.255.255.0",
+                  "256",
+                  "254"
+                ],
+                [
+                  "/25",
+                  "255.255.255.128",
+                  "128",
+                  "126"
+                ],
+                [
+                  "/26",
+                  "255.255.255.192",
+                  "64",
+                  "62"
+                ],
+                [
+                  "/27",
+                  "255.255.255.224",
+                  "32",
+                  "30"
+                ],
+                [
+                  "/28",
+                  "255.255.255.240",
+                  "16",
+                  "14"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "When subnetting inside a /24, fourth-octet blocks begin at multiples of the block size."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Locate a subnet",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Given 192.168.40.77/27, block size = 32. Fourth-octet ranges: 0–31, 32–63, 64–95 and so on. The address is in 64–95: network .64, broadcast .95, usable .65–.94. There are 30 usable host addresses."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Capacity calculation",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A conventional subnet must support 45 device addresses in total, excluding network and broadcast. /27 allows 30, not enough. /26 allows 62 and is the smallest sufficient block. If a question also demands gateway addresses, include them in the total needed."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Convert prefix length to host bits before calculating 2 to the power.",
+                "Use aligned block boundaries, not an arbitrary starting address.",
+                "Do not count network/broadcast as ordinary hosts.",
+                "A larger prefix number means a smaller address block."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A10.06-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Find the network, broadcast, and usable range for 10.0.3.143/28."
+          }
+        ],
+        "hints": [
+          "There are 4 host bits, block size 16.",
+          "143 is in the interval 128–143."
+        ],
+        "solution": "Network 10.0.3.128, broadcast 10.0.3.143, hosts 10.0.3.129–10.0.3.142. The given IP is the broadcast address, not an ordinary host."
+      },
+      "summary": "Calculate prefix, aligned network boundary, broadcast and host range under the explicitly conventional IPv4 assumptions.",
+      "questions": [
+        {
+          "id": "A10.06-Q01",
+          "lessonId": "A10.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A10.06-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which IPv4 subnet mask corresponds to /26?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.06-Q01-A",
+              "text": "255.255.255.128",
+              "explanation": "This mask is /25."
+            },
+            {
+              "id": "A10.06-Q01-B",
+              "text": "255.255.255.224",
+              "explanation": "This mask is /27."
+            },
+            {
+              "id": "A10.06-Q01-C",
+              "text": "255.255.0.0",
+              "explanation": "This mask is /16."
+            },
+            {
+              "id": "A10.06-Q01-D",
+              "text": "255.255.255.192",
+              "explanation": "The final octet has two leading one bits (128+64)."
+            }
+          ],
+          "correctOptionId": "A10.06-Q01-D",
+          "rationale": "26 bits of one are 24 full octet bits plus two more.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03",
+            "S19"
+          ]
+        },
+        {
+          "id": "A10.06-Q02",
+          "lessonId": "A10.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A10.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "How many conventional usable host addresses does a /28 subnet contain?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.06-Q02-A",
+              "text": "14",
+              "explanation": "2^(32−28)−2 = 14."
+            },
+            {
+              "id": "A10.06-Q02-B",
+              "text": "16",
+              "explanation": "Includes network and broadcast."
+            },
+            {
+              "id": "A10.06-Q02-C",
+              "text": "30",
+              "explanation": "This is the /27 usable count."
+            },
+            {
+              "id": "A10.06-Q02-D",
+              "text": "12",
+              "explanation": "Subtracts too many reserved addresses."
+            }
+          ],
+          "correctOptionId": "A10.06-Q02-A",
+          "rationale": "Four host bits provide 16 addresses; exclude two.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03",
+            "S19"
+          ]
+        },
+        {
+          "id": "A10.06-Q03",
+          "lessonId": "A10.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A10.06-O1",
+            "A10.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the network address for 192.168.12.118/26?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.06-Q03-A",
+              "text": "192.168.12.128",
+              "explanation": "Starts the next subnet."
+            },
+            {
+              "id": "A10.06-Q03-B",
+              "text": "192.168.12.64",
+              "explanation": "118 lies in the aligned range 64–127."
+            },
+            {
+              "id": "A10.06-Q03-C",
+              "text": "192.168.12.0",
+              "explanation": "Uses the larger /24 network boundary."
+            },
+            {
+              "id": "A10.06-Q03-D",
+              "text": "192.168.12.118",
+              "explanation": "Returns the host address itself."
+            }
+          ],
+          "correctOptionId": "A10.06-Q03-B",
+          "rationale": "A /26 block has size 64, so floor(118/64)×64=64.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03",
+            "S19"
+          ]
+        },
+        {
+          "id": "A10.06-Q04",
+          "lessonId": "A10.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A10.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "For 10.5.1.197/27, which is the broadcast address?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.06-Q04-A",
+              "text": "10.5.1.192",
+              "explanation": "This is the network address."
+            },
+            {
+              "id": "A10.06-Q04-B",
+              "text": "10.5.1.224",
+              "explanation": "This begins the next network."
+            },
+            {
+              "id": "A10.06-Q04-C",
+              "text": "10.5.1.223",
+              "explanation": "The aligned block is 192–223."
+            },
+            {
+              "id": "A10.06-Q04-D",
+              "text": "10.5.1.191",
+              "explanation": "This is the previous block broadcast."
+            }
+          ],
+          "correctOptionId": "A10.06-Q04-C",
+          "rationale": "A /27 block has 32 addresses; 192+31=223.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03",
+            "S19"
+          ]
+        },
+        {
+          "id": "A10.06-Q05",
+          "lessonId": "A10.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A10.06-O2",
+            "A10.06-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A team needs 61 device addresses plus 2 gateway addresses, all usable. Which smallest conventional IPv4 prefix accommodates them?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A10.06-Q05-A",
+              "text": "/26",
+              "explanation": "Only 62 usable addresses, one short."
+            },
+            {
+              "id": "A10.06-Q05-B",
+              "text": "/27",
+              "explanation": "Only 30 usable addresses."
+            },
+            {
+              "id": "A10.06-Q05-C",
+              "text": "/24",
+              "explanation": "Sufficient but uses a larger block than necessary."
+            },
+            {
+              "id": "A10.06-Q05-D",
+              "text": "/25",
+              "explanation": "126 usable; /26 allows only 62, below 63."
+            }
+          ],
+          "correctOptionId": "A10.06-Q05-D",
+          "rationale": "63 ordinary host addresses are required; /26 is insufficient and /25 is the next smallest block.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S03",
+            "S19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A11.04",
+      "title": "Authentication and authorization",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S04",
+        "S06",
+        "S24",
+        "S25"
+      ],
+      "scope": "IPA English syllabus v4.0 mapping pp. 51–58; original study content, not official questions.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "A11.01 security objectives",
+      "objectives": [
+        {
+          "id": "A11.04-O1",
+          "text": "Distinguish identification, authentication and authorization."
+        },
+        {
+          "id": "A11.04-O2",
+          "text": "Classify authentication factors and certificate-based identity."
+        },
+        {
+          "id": "A11.04-O3",
+          "text": "Compare access models and apply least privilege."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Identification states an identity (such as a username). Authentication verifies the claimed identity using an authenticator. Authorization decides whether the authenticated subject is allowed to perform a requested action. Authentication factors may be knowledge (password/PIN), possession (security key or authenticator device), or inherence (biometric trait). MFA combines different factor types; two passwords are not two different factors. A certificate can bind an identity or name to a public key when validated against trusted issuers and policy; proof of the corresponding private key is part of authentication."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Access model",
+                "Decisions use"
+              ],
+              "rows": [
+                [
+                  "RBAC",
+                  "Roles assigned to subjects"
+                ],
+                [
+                  "ABAC",
+                  "Attributes of subject, resource, action and environment"
+                ],
+                [
+                  "DAC",
+                  "Resource owner discretionary permissions, subject to policy"
+                ],
+                [
+                  "MAC",
+                  "Centrally enforced security labels and clearances"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Least privilege grants only permissions required for the task. Authentication does not imply permission to every resource; authorization should be enforced by the trusted application or service for each protected action."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Authentication factors",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An employee enters a password and confirms with a registered hardware security key that proves possession. The combination uses knowledge and possession. A username and password alone use one authentication factor; the username identifies."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Access evaluation",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A portal has reader and editor roles. Dana authenticates successfully as reader. Dana may read reports but cannot edit them. A server-side policy checks the requested operation; hiding an edit button is not sufficient enforcement. If Dana later changes role, remove permissions no longer needed."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Do not mistake identification for verification.",
+                "Two knowledge secrets are not distinct factors.",
+                "A valid login is not permission to every record.",
+                "Do not rely on client-side visibility as access control."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A11.04-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A staff portal allows finance staff to see financial records only during approved working hours from managed devices. Which access model most directly expresses the conditions, and why is a successful login insufficient?"
+          }
+        ],
+        "hints": [
+          "Conditions include role, time and device attributes.",
+          "Authentication and authorization are separate decisions."
+        ],
+        "solution": "ABAC can evaluate subject, time, device and resource attributes. Login authenticates identity; authorization evaluates all specified conditions before allowing record access."
+      },
+      "summary": "Separate identification, authentication and authorization; distinguish factors and enforce the minimum necessary access under policy.",
+      "questions": [
+        {
+          "id": "A11.04-Q01",
+          "lessonId": "A11.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A11.04-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A user has proved their identity. What determines whether they may delete a particular record?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.04-Q01-A",
+              "text": "Authorization",
+              "explanation": "Permission to perform the action is checked."
+            },
+            {
+              "id": "A11.04-Q01-B",
+              "text": "Identification",
+              "explanation": "Only states who the user claims to be."
+            },
+            {
+              "id": "A11.04-Q01-C",
+              "text": "Authentication alone",
+              "explanation": "Proves identity, not delete privilege."
+            },
+            {
+              "id": "A11.04-Q01-D",
+              "text": "Data backup",
+              "explanation": "Supports recovery rather than permission checks."
+            }
+          ],
+          "correctOptionId": "A11.04-Q01-A",
+          "rationale": "The system must authorize the delete action after identity is established.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S04",
+            "S06",
+            "S24",
+            "S25"
+          ]
+        },
+        {
+          "id": "A11.04-Q02",
+          "lessonId": "A11.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A11.04-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which pair uses two distinct authentication factor categories?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.04-Q02-A",
+              "text": "Username and password",
+              "explanation": "Username identifies; password is the single factor."
+            },
+            {
+              "id": "A11.04-Q02-B",
+              "text": "Password and registered hardware security key",
+              "explanation": "Knowledge plus possession."
+            },
+            {
+              "id": "A11.04-Q02-C",
+              "text": "Password and PIN",
+              "explanation": "Both are knowledge factors."
+            },
+            {
+              "id": "A11.04-Q02-D",
+              "text": "Two different passwords",
+              "explanation": "Both rely on knowledge."
+            }
+          ],
+          "correctOptionId": "A11.04-Q02-B",
+          "rationale": "Password uses knowledge; a hardware security key demonstrates possession.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S04",
+            "S06",
+            "S24",
+            "S25"
+          ]
+        },
+        {
+          "id": "A11.04-Q03",
+          "lessonId": "A11.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A11.04-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What does a properly validated identity certificate primarily bind?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.04-Q03-A",
+              "text": "Every user to full administrative access",
+              "explanation": "Certificate validation does not grant universal privileges."
+            },
+            {
+              "id": "A11.04-Q03-B",
+              "text": "A backup archive to its restore schedule",
+              "explanation": "Backup scheduling is unrelated."
+            },
+            {
+              "id": "A11.04-Q03-C",
+              "text": "An identity or name to a public key",
+              "explanation": "The trusted certificate makes this association under validation policy."
+            },
+            {
+              "id": "A11.04-Q03-D",
+              "text": "A password directly to an account password hash",
+              "explanation": "Certificates are not password database entries."
+            }
+          ],
+          "correctOptionId": "A11.04-Q03-C",
+          "rationale": "The certificate binds identity information and public key; proof of private-key possession remains important.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S04",
+            "S06",
+            "S24",
+            "S25"
+          ]
+        },
+        {
+          "id": "A11.04-Q04",
+          "lessonId": "A11.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A11.04-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A document system grants permissions to staff according to assigned roles such as Reader, Author and Approver. Which model best describes it?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.04-Q04-A",
+              "text": "Mandatory access control",
+              "explanation": "A central label/clearance scheme is not specified."
+            },
+            {
+              "id": "A11.04-Q04-B",
+              "text": "Discretionary access control",
+              "explanation": "Resource owner discretion is not specified."
+            },
+            {
+              "id": "A11.04-Q04-C",
+              "text": "Attribute-based access control",
+              "explanation": "The direct mechanism described is role assignment."
+            },
+            {
+              "id": "A11.04-Q04-D",
+              "text": "Role-based access control",
+              "explanation": "Rights follow assigned job roles."
+            }
+          ],
+          "correctOptionId": "A11.04-Q04-D",
+          "rationale": "Permissions grouped by job role are RBAC.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S04",
+            "S06",
+            "S24",
+            "S25"
+          ]
+        },
+        {
+          "id": "A11.04-Q05",
+          "lessonId": "A11.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A11.04-O1",
+            "A11.04-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "An employee transfers from Payroll to Support. They no longer need payroll records, but must view tickets. Existing authentication still works. Which change follows least privilege?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A11.04-Q05-A",
+              "text": "Remove Payroll rights, assign Support rights and verify effective access",
+              "explanation": "Removes obsolete permission and adds only duties needed."
+            },
+            {
+              "id": "A11.04-Q05-B",
+              "text": "Keep Payroll rights and add Support rights",
+              "explanation": "Retains privilege no longer needed."
+            },
+            {
+              "id": "A11.04-Q05-C",
+              "text": "Reset the password but keep the roles unchanged",
+              "explanation": "Authentication changes without correcting authorization."
+            },
+            {
+              "id": "A11.04-Q05-D",
+              "text": "Grant administrative access to simplify the transfer",
+              "explanation": "Provides broader privilege than the task requires."
+            }
+          ],
+          "correctOptionId": "A11.04-Q05-A",
+          "rationale": "The prior role must be revoked; authentication can stay intact while authorization is updated.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S04",
+            "S06",
+            "S24",
+            "S25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A12.06",
+      "title": "Test design techniques",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S01",
+        "S20"
+      ],
+      "scope": "IPA English syllabus v4.0 mapping pp. 59–74; original study content, not official questions.",
+      "minutes": [
+        25,
+        40
+      ],
+      "prerequisites": "B01.04 boundary reasoning recommended",
+      "objectives": [
+        {
+          "id": "A12.06-O1",
+          "text": "Apply equivalence partitioning and specified boundary testing."
+        },
+        {
+          "id": "A12.06-O2",
+          "text": "Construct tests for explicit decision-table rules."
+        },
+        {
+          "id": "A12.06-O3",
+          "text": "Compute statement and branch coverage from executed outcomes."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Black-box tests derive cases from observable requirements. Equivalence partitioning chooses representatives from classes expected to behave alike. For an inclusive integer interval, common boundary checks include immediately below, at, and above each endpoint. The exact coverage criterion must be stated: here “six neighboring values” means testing L−1,L,L+1,U−1,U,U+1. Decision tables combine conditions and expected actions, especially where multiple conditions affect behavior."
+            },
+            {
+              "type": "text",
+              "text": "White-box coverage measures executed code structure. Statement coverage = executed statements/total executable statements; branch coverage = covered branch outcomes/total branch outcomes under the question’s model. Even 100% branch coverage does not guarantee that all requirements, combinations, or paths are tested."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Equivalence classes",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The form accepts whole-number duration 10 through 30 days inclusive. Partitions: values below 10, values 10–30, values above 30. Choose one representative of each, such as 5,20,40. Six neighboring boundary tests: 9,10,11,29,30,31."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Decision table and coverage",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Free delivery requires order total ≥ 50 and active membership. Here conditions T/F are evaluated independently."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Condition A",
+                "Condition B",
+                "Delivery free?"
+              ],
+              "rows": [
+                [
+                  "True",
+                  "True",
+                  "Yes"
+                ],
+                [
+                  "True",
+                  "False",
+                  "No"
+                ],
+                [
+                  "False",
+                  "True",
+                  "No"
+                ],
+                [
+                  "False",
+                  "False",
+                  "No"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "For one simple if/else decision, a test taking true and a test taking false cover both branch outcomes. They may not exercise every combination in the decision table."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Test expected outcomes from specifications, not the implementation alone.",
+                "Do not equate branch coverage with complete behavioral coverage.",
+                "Boundary tests should include adjacent values when required.",
+                "Do not count the number of tests as branch coverage."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A12.06-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "An integer order quantity must be 2 to 12 inclusive. Provide one value from each partition and six boundary values. If a test suite visits 7 of 10 executable statements, calculate statement coverage."
+          }
+        ],
+        "hints": [
+          "Use below/inside/above for partitions.",
+          "Coverage = executed / total."
+        ],
+        "solution": "Partition examples 1,6,13. Boundary values 1,2,3,11,12,13. Statement coverage=7/10=70%."
+      },
+      "summary": "Choose representative partitions, boundaries, condition combinations and structural coverage based on the specified test objective.",
+      "questions": [
+        {
+          "id": "A12.06-Q01",
+          "lessonId": "A12.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A12.06-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which technique selects one representative from each group of inputs expected to receive the same processing?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A12.06-Q01-A",
+              "text": "Regression scheduling",
+              "explanation": "Organizes reruns rather than defining the partitions."
+            },
+            {
+              "id": "A12.06-Q01-B",
+              "text": "Equivalence partitioning",
+              "explanation": "Inputs divided into classes with similar expected behavior."
+            },
+            {
+              "id": "A12.06-Q01-C",
+              "text": "Branch coverage",
+              "explanation": "Measures exercised control-flow outcomes."
+            },
+            {
+              "id": "A12.06-Q01-D",
+              "text": "Performance profiling",
+              "explanation": "Measures runtime performance."
+            }
+          ],
+          "correctOptionId": "A12.06-Q01-B",
+          "rationale": "Equivalence partitioning reduces tests by choosing representatives of defined classes.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01",
+            "S20"
+          ]
+        },
+        {
+          "id": "A12.06-Q02",
+          "lessonId": "A12.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A12.06-O1"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A valid integer is 20–40 inclusive. Which set contains the six immediately neighboring boundary values?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A12.06-Q02-A",
+              "text": "19, 20, 21, 22, 23, 24",
+              "explanation": "Only covers the lower boundary."
+            },
+            {
+              "id": "A12.06-Q02-B",
+              "text": "0, 20, 25, 30, 40, 100",
+              "explanation": "Includes endpoints but not immediate neighbors."
+            },
+            {
+              "id": "A12.06-Q02-C",
+              "text": "19, 20, 21, 39, 40, 41",
+              "explanation": "Includes just below, at, and just above both endpoints."
+            },
+            {
+              "id": "A12.06-Q02-D",
+              "text": "20, 21, 22, 38, 39, 40",
+              "explanation": "Does not check invalid neighbors."
+            }
+          ],
+          "correctOptionId": "A12.06-Q02-C",
+          "rationale": "The six specified values are 19–21 and 39–41.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01",
+            "S20"
+          ]
+        },
+        {
+          "id": "A12.06-Q03",
+          "lessonId": "A12.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A12.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Access is allowed only if both account active and fee paid are true. Which set covers all four decision-table condition combinations?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A12.06-Q03-A",
+              "text": "TT, TT, TF, FT",
+              "explanation": "Repeats TT and misses FF."
+            },
+            {
+              "id": "A12.06-Q03-B",
+              "text": "TT, FF",
+              "explanation": "Covers both outcomes but not all combinations."
+            },
+            {
+              "id": "A12.06-Q03-C",
+              "text": "TF, FT, FF",
+              "explanation": "Misses the only allowed combination."
+            },
+            {
+              "id": "A12.06-Q03-D",
+              "text": "TT, TF, FT, FF",
+              "explanation": "All assignments of the two independent Boolean conditions."
+            }
+          ],
+          "correctOptionId": "A12.06-Q03-D",
+          "rationale": "Two independent Boolean conditions have 2²=4 combinations.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01",
+            "S20"
+          ]
+        },
+        {
+          "id": "A12.06-Q04",
+          "lessonId": "A12.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A12.06-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A test suite executes 18 distinct executable statements out of 24. What is statement coverage?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A12.06-Q04-A",
+              "text": "75%",
+              "explanation": "18/24=0.75."
+            },
+            {
+              "id": "A12.06-Q04-B",
+              "text": "25%",
+              "explanation": "Reports uncovered statements."
+            },
+            {
+              "id": "A12.06-Q04-C",
+              "text": "80%",
+              "explanation": "Uses an incorrect denominator."
+            },
+            {
+              "id": "A12.06-Q04-D",
+              "text": "133.3%",
+              "explanation": "Reverses the coverage fraction."
+            }
+          ],
+          "correctOptionId": "A12.06-Q04-A",
+          "rationale": "Coverage = 18÷24 ×100%.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01",
+            "S20"
+          ]
+        },
+        {
+          "id": "A12.06-Q05",
+          "lessonId": "A12.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A12.06-O2",
+            "A12.06-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Two independent if/else decisions have one true and one false branch each. Test T1 takes true at both; T2 takes true at the first and false at the second. What is branch coverage and which additional test completes it?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A12.06-Q05-A",
+              "text": "75%; first true, second true",
+              "explanation": "This repeats T1 and misses the required branch."
+            },
+            {
+              "id": "A12.06-Q05-B",
+              "text": "75%; first false, second true",
+              "explanation": "Three distinct outcomes covered; first false is missing."
+            },
+            {
+              "id": "A12.06-Q05-C",
+              "text": "50%; first true, second false",
+              "explanation": "T2 already covers that path; three of four outcomes exist."
+            },
+            {
+              "id": "A12.06-Q05-D",
+              "text": "100%; no additional test",
+              "explanation": "The first false branch has not run."
+            }
+          ],
+          "correctOptionId": "A12.06-Q05-B",
+          "rationale": "Outcomes covered: first true, second true, second false. Add a test with first false to cover all four.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S01",
+            "S20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A15.03",
+      "title": "Incident and problem management",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S26"
+      ],
+      "scope": "IPA English syllabus v4.0 mapping pp. 88–93; original study content, not official questions.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "No prerequisite; service management basics helpful",
+      "objectives": [
+        {
+          "id": "A15.03-O1",
+          "text": "Distinguish service incidents, problems and service requests."
+        },
+        {
+          "id": "A15.03-O2",
+          "text": "Prioritize incidents using a stated impact-and-urgency model."
+        },
+        {
+          "id": "A15.03-O3",
+          "text": "Choose restoration, investigation and controlled change actions."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In IT service management, an incident is an unplanned interruption or degradation of a service. Incident management focuses on restoring agreed service levels promptly. A problem is the cause or potential cause of one or more incidents; problem management seeks to reduce recurrence and impact through investigation, workarounds and resolution. A routine request for an approved service, such as access provisioning, is handled as a service request if nothing has failed. A workaround can restore service without removing the cause."
+            },
+            {
+              "type": "text",
+              "text": "Impact describes extent and business consequences; urgency describes how quickly action is required. Priority matrices vary by organization. Follow the matrix and escalation rules given in a question, not an assumed universal numbering scheme."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Restore first, investigate cause",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An office ticket system stops responding during working hours. An approved failover restores service after five minutes. The incident record documents affected users, restoration and communications. Similar interruptions recur weekly. A linked problem investigation analyzes logs and workload, identifies a memory management fault and proposes a tested fix through the change process. Closing the incident after restoration is not equivalent to removing the underlying cause."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Apply an explicit priority matrix",
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Impact / urgency",
+                "High urgency",
+                "Low urgency"
+              ],
+              "rows": [
+                [
+                  "High impact",
+                  "P1",
+                  "P2"
+                ],
+                [
+                  "Low impact",
+                  "P2",
+                  "P3"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "In this fictional policy, P1 is highest. A company-wide outage with high urgency is P1. A single noncritical report issue with low urgency is P3. A single-user urgent issue is P2 if impact is classified low. Communicate and escalate according to the declared priority."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Do not delay restoration just to find a root cause if an approved workaround exists.",
+                "A service request is not automatically an incident.",
+                "Avoid bypassing change approval for a permanent fix when policy requires it.",
+                "Severity labels depend on the defined matrix."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A15.03-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "A payroll portal repeatedly fails. Support restores it through approved failover; a permanent resolution needs a configuration change. What work belongs in incident versus problem management?"
+          }
+        ],
+        "hints": [
+          "First address current service disruption.",
+          "Then identify why the failures recur and plan authorized correction."
+        ],
+        "solution": "Incident: log impact, restore service, confirm with affected users and communicate closure. Problem: link incidents, investigate cause, document workaround, propose and validate a controlled change."
+      },
+      "summary": "Restore current service quickly under policy, distinguish recurrence investigation from the incident itself, and prioritize using explicit criteria.",
+      "questions": [
+        {
+          "id": "A15.03-Q01",
+          "lessonId": "A15.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A15.03-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the primary goal of incident management for an unexpectedly unavailable service?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A15.03-Q01-A",
+              "text": "Approve a new service portfolio",
+              "explanation": "Portfolio decisions are unrelated to current restoration."
+            },
+            {
+              "id": "A15.03-Q01-B",
+              "text": "Perform routine procurement",
+              "explanation": "Purchasing alone does not restore an incident."
+            },
+            {
+              "id": "A15.03-Q01-C",
+              "text": "Restore agreed service operation promptly",
+              "explanation": "Incident handling reduces current disruption."
+            },
+            {
+              "id": "A15.03-Q01-D",
+              "text": "Find every possible future fault before restoring operation",
+              "explanation": "This can unnecessarily delay incident restoration."
+            }
+          ],
+          "correctOptionId": "A15.03-Q01-C",
+          "rationale": "The first purpose is timely service restoration according to the organization’s process.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S26"
+          ]
+        },
+        {
+          "id": "A15.03-Q02",
+          "lessonId": "A15.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A15.03-O1"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "An employee submits a normal request for access to a standard approved application. No service failure occurred. What is the most direct classification?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A15.03-Q02-A",
+              "text": "Major incident",
+              "explanation": "There is no unplanned service failure."
+            },
+            {
+              "id": "A15.03-Q02-B",
+              "text": "Problem",
+              "explanation": "No underlying incident cause is indicated."
+            },
+            {
+              "id": "A15.03-Q02-C",
+              "text": "Availability failure",
+              "explanation": "The application is not stated to be unavailable."
+            },
+            {
+              "id": "A15.03-Q02-D",
+              "text": "Service request",
+              "explanation": "Routine approved access provisioning is a request."
+            }
+          ],
+          "correctOptionId": "A15.03-Q02-D",
+          "rationale": "A routine request for an existing service is distinct from an unplanned disruption.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S26"
+          ]
+        },
+        {
+          "id": "A15.03-Q03",
+          "lessonId": "A15.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A15.03-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "table",
+              "headers": [
+                "Impact / urgency",
+                "High",
+                "Low"
+              ],
+              "rows": [
+                [
+                  "High impact",
+                  "P1",
+                  "P2"
+                ],
+                [
+                  "Low impact",
+                  "P2",
+                  "P3"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "According to this priority matrix, a low-impact issue has high urgency. What priority applies?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A15.03-Q03-A",
+              "text": "P2",
+              "explanation": "Intersect low impact with high urgency."
+            },
+            {
+              "id": "A15.03-Q03-B",
+              "text": "P1",
+              "explanation": "Requires high impact and high urgency in this matrix."
+            },
+            {
+              "id": "A15.03-Q03-C",
+              "text": "P3",
+              "explanation": "Requires low impact and low urgency."
+            },
+            {
+              "id": "A15.03-Q03-D",
+              "text": "No priority",
+              "explanation": "The matrix defines a priority for this case."
+            }
+          ],
+          "correctOptionId": "A15.03-Q03-A",
+          "rationale": "The stated matrix maps low impact and high urgency to P2.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S26"
+          ]
+        },
+        {
+          "id": "A15.03-Q04",
+          "lessonId": "A15.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A15.03-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A recurring network service outage is temporarily resolved by an approved workaround. What should the problem-management team do next?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A15.03-Q04-A",
+              "text": "Apply an untested permanent change immediately",
+              "explanation": "May introduce disruption and bypass change controls."
+            },
+            {
+              "id": "A15.03-Q04-B",
+              "text": "Investigate the cause, document the workaround and plan correction",
+              "explanation": "Addresses recurrence while retaining usable restoration knowledge."
+            },
+            {
+              "id": "A15.03-Q04-C",
+              "text": "Delete the incident records",
+              "explanation": "Removes useful investigation evidence."
+            },
+            {
+              "id": "A15.03-Q04-D",
+              "text": "Only repeat the workaround forever",
+              "explanation": "Does not seek to reduce recurrence."
+            }
+          ],
+          "correctOptionId": "A15.03-Q04-B",
+          "rationale": "A workaround restores operation but investigation and controlled correction reduce future incidents.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S26"
+          ]
+        },
+        {
+          "id": "A15.03-Q05",
+          "lessonId": "A15.03",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A15.03-O1",
+            "A15.03-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A ticket system fails during a critical period. The authorized operations playbook provides safe failover; permanent changes require testing and approval. Which response best satisfies every rule?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A15.03-Q05-A",
+              "text": "Fail over and close all linked problem records without investigation",
+              "explanation": "Restores service but ignores a potential recurring cause."
+            },
+            {
+              "id": "A15.03-Q05-B",
+              "text": "Deploy an untested fix instead of failover",
+              "explanation": "Violates the stated permanent-change approval requirement."
+            },
+            {
+              "id": "A15.03-Q05-C",
+              "text": "Restore via failover, verify and communicate service, then investigate and test an approved fix",
+              "explanation": "Restoration and recurrence prevention both follow policy."
+            },
+            {
+              "id": "A15.03-Q05-D",
+              "text": "Wait for full root-cause analysis before failover",
+              "explanation": "Unnecessarily prolongs disruption despite approved restoration."
+            }
+          ],
+          "correctOptionId": "A15.03-Q05-C",
+          "rationale": "Use approved incident restoration first; linked problem work and tested change address the cause.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S26"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A22.06",
+      "title": "Costs, margins and break-even",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S07",
+        "S10",
+        "S21"
+      ],
+      "scope": "IPA English syllabus v4.0 mapping pp. 117–122; original study content, not official questions.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "A22.05 accounting basics",
+      "objectives": [
+        {
+          "id": "A22.06-O1",
+          "text": "Distinguish fixed costs, variable unit cost and contribution margin."
+        },
+        {
+          "id": "A22.06-O2",
+          "text": "Compute break-even units and sales revenue under stated assumptions."
+        },
+        {
+          "id": "A22.06-O3",
+          "text": "Evaluate simplified profit or target-profit quantity."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "In a simplified single-product cost-volume-profit model, fixed cost F is constant within the relevant range, variable cost per unit v is constant, selling price per unit p is constant, and all units produced are sold. Total cost = F+vq; sales revenue = pq; contribution per unit = p−v; operating profit = q(p−v)−F. Contribution margin ratio = (p−v)/p when price is positive. If p>v, break-even units = F/(p−v); round up for a minimum whole-unit sales requirement. Break-even revenue in a divisible continuous model = F/contribution margin ratio. An integer-unit model may require rounding up units before finding revenue."
+            },
+            {
+              "type": "text",
+              "text": "If p≤v and F>0, this model has no positive break-even quantity. The calculations here are fictional exam exercises, not advice about real investments."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Break-even units",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A fictional printing activity has F=1,200, p=15 and v=9 (currency units). Contribution=6 per unit. Break-even=1,200/6=200 units; revenue at that quantity = 3,000. At 230 units, profit=230×6−1,200=180."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Minimum target profit",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "F=950, p=20, v=13. Contribution=7. To earn at least 100, q ≥ (950+100)/7=150. Exactly 150 units give profit 100. To earn at least 101, q≥1051/7≈150.14 so sell 151 whole units."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Units",
+                "Revenue",
+                "Total cost",
+                "Profit"
+              ],
+              "rows": [
+                [
+                  "150",
+                  "3000",
+                  "2900",
+                  "100"
+                ],
+                [
+                  "151",
+                  "3020",
+                  "2913",
+                  "107"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Do not divide fixed cost by selling price; use contribution.",
+                "Distinguish contribution from operating profit after fixed costs.",
+                "Use ceiling for a minimum whole-unit target.",
+                "Respect the constant price/cost and all-units-sold assumptions."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "A22.06-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For F=750, p=12 and v=7, find break-even units and profit at 180 units."
+          }
+        ],
+        "hints": [
+          "Contribution is 12−7.",
+          "Multiply units by contribution before subtracting fixed cost."
+        ],
+        "solution": "Contribution=5; break-even=750/5=150 units; profit at 180=180×5−750=150."
+      },
+      "summary": "Calculate unit contribution, subtract fixed costs from total contribution, and round up when a minimum whole-unit requirement is specified.",
+      "questions": [
+        {
+          "id": "A22.06-Q01",
+          "lessonId": "A22.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "A22.06-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Selling price is 40 and variable cost per unit is 26. What is unit contribution?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A22.06-Q01-A",
+              "text": "26",
+              "explanation": "This is variable cost, not contribution."
+            },
+            {
+              "id": "A22.06-Q01-B",
+              "text": "40",
+              "explanation": "This is sales price."
+            },
+            {
+              "id": "A22.06-Q01-C",
+              "text": "66",
+              "explanation": "Adds rather than subtracts the variable cost."
+            },
+            {
+              "id": "A22.06-Q01-D",
+              "text": "14",
+              "explanation": "Selling price less variable cost: 40−26=14."
+            }
+          ],
+          "correctOptionId": "A22.06-Q01-D",
+          "rationale": "Each unit contributes 14 toward fixed cost and profit.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07",
+            "S10",
+            "S21"
+          ]
+        },
+        {
+          "id": "A22.06-Q02",
+          "lessonId": "A22.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A22.06-O1",
+            "A22.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Fixed cost is 1,800, price is 35 and variable cost is 20 per unit. How many units break even?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A22.06-Q02-A",
+              "text": "120",
+              "explanation": "1,800/(35−20)=120."
+            },
+            {
+              "id": "A22.06-Q02-B",
+              "text": "90",
+              "explanation": "Divides fixed cost by variable cost."
+            },
+            {
+              "id": "A22.06-Q02-C",
+              "text": "52",
+              "explanation": "Rounds up fixed cost divided by price."
+            },
+            {
+              "id": "A22.06-Q02-D",
+              "text": "180",
+              "explanation": "Uses a contribution of ten instead of fifteen."
+            }
+          ],
+          "correctOptionId": "A22.06-Q02-A",
+          "rationale": "Unit contribution=15, and 120×15 covers 1,800 fixed cost.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07",
+            "S10",
+            "S21"
+          ]
+        },
+        {
+          "id": "A22.06-Q03",
+          "lessonId": "A22.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A22.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Price is 50, variable cost is 30 and fixed cost is 2,000. What sales revenue corresponds to the break-even point?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A22.06-Q03-A",
+              "text": "100",
+              "explanation": "Reports units, not sales revenue."
+            },
+            {
+              "id": "A22.06-Q03-B",
+              "text": "5,000",
+              "explanation": "100 break-even units ×50."
+            },
+            {
+              "id": "A22.06-Q03-C",
+              "text": "2,000",
+              "explanation": "Reports fixed cost only."
+            },
+            {
+              "id": "A22.06-Q03-D",
+              "text": "3,000",
+              "explanation": "Reports total variable cost at break-even."
+            }
+          ],
+          "correctOptionId": "A22.06-Q03-B",
+          "rationale": "Contribution=20; q=100; revenue=100×50=5,000.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07",
+            "S10",
+            "S21"
+          ]
+        },
+        {
+          "id": "A22.06-Q04",
+          "lessonId": "A22.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "A22.06-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "At 300 units sold, fixed cost=2,500, selling price=25 and variable unit cost=15. What is operating profit?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A22.06-Q04-A",
+              "text": "7,500",
+              "explanation": "Reports sales revenue."
+            },
+            {
+              "id": "A22.06-Q04-B",
+              "text": "−500",
+              "explanation": "Reverses the subtraction."
+            },
+            {
+              "id": "A22.06-Q04-C",
+              "text": "500",
+              "explanation": "300×10−2,500=500."
+            },
+            {
+              "id": "A22.06-Q04-D",
+              "text": "3,000",
+              "explanation": "Reports total contribution before fixed cost."
+            }
+          ],
+          "correctOptionId": "A22.06-Q04-C",
+          "rationale": "Contribution is 3,000; deduct fixed cost 2,500.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07",
+            "S10",
+            "S21"
+          ]
+        },
+        {
+          "id": "A22.06-Q05",
+          "lessonId": "A22.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "A22.06-O2",
+            "A22.06-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Fixed cost=1,000, price=18, variable cost=11. What minimum whole-unit quantity yields at least 261 operating profit?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A22.06-Q05-A",
+              "text": "143",
+              "explanation": "Rounds up break-even quantity without target profit."
+            },
+            {
+              "id": "A22.06-Q05-B",
+              "text": "37",
+              "explanation": "Divides target profit by contribution but ignores fixed cost."
+            },
+            {
+              "id": "A22.06-Q05-C",
+              "text": "180",
+              "explanation": "180×7−1000=260, below the target."
+            },
+            {
+              "id": "A22.06-Q05-D",
+              "text": "181",
+              "explanation": "(1000+261)/7≈180.14, rounded upward."
+            }
+          ],
+          "correctOptionId": "A22.06-Q05-D",
+          "rationale": "Required contribution=1,261; price minus variable cost=7; q ≥180.14, so at least 181 whole units.",
+          "sourceIds": [
+            "R03",
+            "R04",
+            "S07",
+            "S10",
+            "S21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B02.07",
+      "title": "Two-dimensional and nested arrays",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S01"
+      ],
+      "scope": "R02 group 2; R05 pp2–3; original study content, not official questions.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "B02.06 arrays and B02.05 nested loops",
+      "objectives": [
+        {
+          "id": "B02.07-O1",
+          "text": "Interpret one-based row and column indices and dimensions."
+        },
+        {
+          "id": "B02.07-O2",
+          "text": "Trace element updates and nested iteration in rectangular and jagged arrays."
+        },
+        {
+          "id": "B02.07-O3",
+          "text": "Calculate row totals, column totals and conditional cell counts."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A two-dimensional array can represent a rectangular grid of rows and columns, or an array of rows with different lengths (jagged). Here a[r][c] means row r, column c using one-based indices. For a rectangular R×C array, valid indices are 1..R and 1..C. A jagged array must use the actual length of each row; empty rows have no valid column. Inclusive for loops run zero times when lower bound exceeds upper. Assignments take effect immediately."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "r / c",
+                "1",
+                "2",
+                "3"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "5",
+                  "7",
+                  "9"
+                ],
+                [
+                  "2",
+                  "2",
+                  "4",
+                  "6"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "For this 2×3 grid a[2][3]=6. Reading a[3][2] would be invalid."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Row totals",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "for r from 1 to R\n    s ← 0\n    for c from 1 to C\n        s ← s + a[r][c]\n    endfor\n    totals[r] ← s\nendfor"
+            },
+            {
+              "type": "text",
+              "text": "For [[5,7,9],[2,4,6]], totals=[21,12]. Reset s for every new row; for a grand total initialize outside both loops."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Jagged array traversal",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "a=[[4,1],[],[3,6,2]]; rows 1,2,3 have lengths 2,0,3."
+            },
+            {
+              "type": "code",
+              "text": "count ← 0\nfor r from 1 to length(a)\n    for c from 1 to length(a[r])\n        if a[r][c] > 3 then count ← count + 1\n    endfor\nendfor"
+            },
+            {
+              "type": "text",
+              "text": "Row 1 contributes one (4); row 2 contributes zero; row 3 contributes one (6). Result 2. Using a constant column limit 3 would exceed row 1 and row 2 bounds."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Do not swap row and column dimensions.",
+                "For jagged data, use each row’s length.",
+                "Place accumulator reset according to whether the result is per row or global.",
+                "Trace updated values rather than original values after assignments."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "B02.07-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "For a=[[3,2],[7,4],[1,8]], compute both column totals using one-based indices."
+          }
+        ],
+        "hints": [
+          "Fix a column and iterate over all rows.",
+          "Initialize the column sum each time."
+        ],
+        "solution": "Column 1 = 3+7+1=11; column 2=2+4+8=14. A nested loop over columns then rows obtains [11,14]."
+      },
+      "summary": "Confirm indices and row lengths; trace the inner dimension and initialize totals at the appropriate loop level.",
+      "questions": [
+        {
+          "id": "B02.07-Q01",
+          "lessonId": "B02.07",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "B02.07-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "In a one-based 3×2 rectangular array, which index is valid?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.07-Q01-A",
+              "text": "a[3][2]",
+              "explanation": "Row 3 and column 2 are the last valid indices."
+            },
+            {
+              "id": "B02.07-Q01-B",
+              "text": "a[2][3]",
+              "explanation": "Column 3 exceeds the two-column dimension."
+            },
+            {
+              "id": "B02.07-Q01-C",
+              "text": "a[0][1]",
+              "explanation": "Zero is invalid in the one-based convention."
+            },
+            {
+              "id": "B02.07-Q01-D",
+              "text": "a[4][1]",
+              "explanation": "Row 4 exceeds the row dimension."
+            }
+          ],
+          "correctOptionId": "B02.07-Q01-A",
+          "rationale": "Use 1..3 for row and 1..2 for column.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.07-Q02",
+          "lessonId": "B02.07",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.07-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "One-based a=[[2,5],[7,4]]. Trace the assignments."
+            },
+            {
+              "type": "code",
+              "text": "a[1][2] ← a[2][1]\na[2][2] ← a[1][2] + 1"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.07-Q02-A",
+              "text": "[[2, 7], [7, 4]]",
+              "explanation": "Fails to apply the second assignment."
+            },
+            {
+              "id": "B02.07-Q02-B",
+              "text": "[[2, 7], [7, 8]]",
+              "explanation": "The second assignment uses the updated value seven."
+            },
+            {
+              "id": "B02.07-Q02-C",
+              "text": "[[2, 7], [7, 6]]",
+              "explanation": "Uses old row 1 column 2."
+            },
+            {
+              "id": "B02.07-Q02-D",
+              "text": "[[7, 5], [7, 8]]",
+              "explanation": "Changes the wrong first cell."
+            }
+          ],
+          "correctOptionId": "B02.07-Q02-B",
+          "rationale": "First row second value becomes 7, then row 2 column 2 becomes 8.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.07-Q03",
+          "lessonId": "B02.07",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.07-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "One-based a=[[1,4,8],[2,5,3]]. What are totals?"
+            },
+            {
+              "type": "code",
+              "text": "for c from 1 to 3\n    s ← 0\n    for r from 1 to 2\n        s ← s + a[r][c]\n    endfor\n    totals[c] ← s\nendfor"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.07-Q03-A",
+              "text": "[3, 12, 23]",
+              "explanation": "Fails to reset s per column."
+            },
+            {
+              "id": "B02.07-Q03-B",
+              "text": "[1, 4, 8]",
+              "explanation": "Reads only the first row."
+            },
+            {
+              "id": "B02.07-Q03-C",
+              "text": "[3, 9, 11]",
+              "explanation": "Column sums are 1+2, 4+5 and 8+3."
+            },
+            {
+              "id": "B02.07-Q03-D",
+              "text": "[13, 10]",
+              "explanation": "Computes row sums."
+            }
+          ],
+          "correctOptionId": "B02.07-Q03-C",
+          "rationale": "Outer loop iterates columns; inner loop visits every row.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.07-Q04",
+          "lessonId": "B02.07",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B02.07-O2",
+            "B02.07-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "For one-based jagged a=[[6,1],[],[4,9,2]], what count is returned?"
+            },
+            {
+              "type": "code",
+              "text": "count ← 0\nfor r from 1 to length(a)\n    for c from 1 to length(a[r])\n        if a[r][c] ≥ 4 then count ← count+1\n    endfor\nendfor\nreturn count"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.07-Q04-A",
+              "text": "2",
+              "explanation": "Misses the inclusive threshold value 4."
+            },
+            {
+              "id": "B02.07-Q04-B",
+              "text": "5",
+              "explanation": "Counts every cell regardless of value."
+            },
+            {
+              "id": "B02.07-Q04-C",
+              "text": "0",
+              "explanation": "Mistakenly stops at the empty row."
+            },
+            {
+              "id": "B02.07-Q04-D",
+              "text": "3",
+              "explanation": "Matching cells contain 6, 4 and 9."
+            }
+          ],
+          "correctOptionId": "B02.07-Q04-D",
+          "rationale": "The empty row has no inner iterations, and the third row is still processed.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        },
+        {
+          "id": "B02.07-Q05",
+          "lessonId": "B02.07",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "B02.07-O2",
+            "B02.07-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "For one-based a=[[2,1,5],[4,3,6]], what is total?"
+            },
+            {
+              "type": "code",
+              "text": "total ← 0\nfor r from 1 to 2\n    for c from 1 to 3\n        if (r+c) mod 2 = 0 then\n            total ← total + a[r][c]\n        endif\n    endfor\nendfor"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.07-Q05-A",
+              "text": "3",
+              "explanation": "Includes only the second row’s matching cell."
+            },
+            {
+              "id": "B02.07-Q05-B",
+              "text": "10",
+              "explanation": "Selected cells (1,1), (1,3), (2,2) yield 2+5+3."
+            },
+            {
+              "id": "B02.07-Q05-C",
+              "text": "11",
+              "explanation": "Selects odd index sums instead."
+            },
+            {
+              "id": "B02.07-Q05-D",
+              "text": "21",
+              "explanation": "Adds every cell without the condition."
+            },
+            {
+              "id": "B02.07-Q05-E",
+              "text": "7",
+              "explanation": "Includes only the first row’s matching cells."
+            }
+          ],
+          "correctOptionId": "B02.07-Q05-B",
+          "rationale": "Even index sums select exactly three cells; their values total ten.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B03.04",
+      "title": "Simple sorting",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S02"
+      ],
+      "scope": "R02 group 3; original study content, not official questions.",
+      "minutes": [
+        30,
+        40
+      ],
+      "prerequisites": "B02.06 arrays and B02.05 nested loops",
+      "objectives": [
+        {
+          "id": "B03.04-O1",
+          "text": "Trace selection, bubble and insertion sorting under explicit variants."
+        },
+        {
+          "id": "B03.04-O2",
+          "text": "Identify how each pass changes the sorted portion of an array."
+        },
+        {
+          "id": "B03.04-O3",
+          "text": "Compare simple sorting properties and correct loop boundaries."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Sorting rearranges elements by a specified key. This lesson uses ascending order and one-based arrays. Selection sort chooses the smallest remaining element and swaps it into the next output position. Bubble sort repeatedly compares adjacent elements and swaps when the left value is greater; a left-to-right pass moves the largest remaining value to its final right-side position. Insertion sort grows a sorted prefix by taking the next item and shifting larger prior items right before inserting it."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Algorithm",
+                "After a complete pass"
+              ],
+              "rows": [
+                [
+                  "Selection",
+                  "Smallest remaining element is fixed on left"
+                ],
+                [
+                  "Bubble (left to right)",
+                  "Largest remaining element is fixed on right"
+                ],
+                [
+                  "Insertion",
+                  "One more item belongs to sorted prefix"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "These simple variants have quadratic worst-case time. Strict greater-than comparisons preserve equal-key order in bubble and insertion sort; ordinary selection sort swapping may change equal-key order. Stability depends on the exact implementation."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Selection and bubble first pass",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Start [6,2,5,1]. Selection compares the whole unsorted region; minimum 1 swaps with 6 ⇒ [1,2,5,6]. Bubble compares adjacent pairs left to right: [2,6,5,1] → [2,5,6,1] → [2,5,1,6]. Different first-pass states; both progress toward ascending order."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Insertion trace",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Start [3,8,2,5]. Initially prefix [3]. With key=8 no shift, prefix [3,8]. Next key=2: save 2, shift 8 then 3 right, insert at first position → [2,3,8,5]. Next key=5: shift 8 right then insert → [2,3,5,8]."
+            },
+            {
+              "type": "code",
+              "text": "for i from 2 to n\n    key ← a[i]\n    j ← i-1\n    while j ≥ 1\n        if a[j] ≤ key then break\n        a[j+1] ← a[j]\n        j ← j-1\n    endwhile\n    a[j+1] ← key\nendfor"
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Know which direction a pass runs.",
+                "Do not confuse all remaining minimum with adjacent swaps.",
+                "Save the insertion key before shifting cells.",
+                "Check the lower bound before accessing a[j], including when j becomes 0."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "B03.04-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Do one full left-to-right bubble pass and one selection pass on [7,3,9,2] separately."
+          }
+        ],
+        "hints": [
+          "Bubble compares neighbors 1/2, 2/3, 3/4.",
+          "Selection exchanges first item with the minimum."
+        ],
+        "solution": "Bubble: [3,7,9,2] → unchanged → [3,7,2,9]. Selection: [2,3,9,7]."
+      },
+      "summary": "Trace the specified algorithm and pass direction, preserve the correct sorted region and handle index boundaries safely.",
+      "questions": [
+        {
+          "id": "B03.04-Q01",
+          "lessonId": "B03.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "B03.04-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which operation characterizes the given variant of selection sort?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.04-Q01-A",
+              "text": "Select middle index and discard a half",
+              "explanation": "This describes binary search."
+            },
+            {
+              "id": "B03.04-Q01-B",
+              "text": "Select minimum of unsorted region and exchange into its first position",
+              "explanation": "The minimum becomes the next fixed left element."
+            },
+            {
+              "id": "B03.04-Q01-C",
+              "text": "Only compare adjacent elements left to right",
+              "explanation": "This describes bubble sort."
+            },
+            {
+              "id": "B03.04-Q01-D",
+              "text": "Shift preceding larger elements and insert the next key",
+              "explanation": "This describes insertion sort."
+            }
+          ],
+          "correctOptionId": "B03.04-Q01-B",
+          "rationale": "Selection sort searches the unsorted region for its minimum.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.04-Q02",
+          "lessonId": "B03.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.04-O1",
+            "B03.04-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A one-based array starts [9,4,7,2,6]. One ascending selection-sort pass swaps the first element with the minimum of the full array. What follows?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.04-Q02-A",
+              "text": "[2, 4, 6, 7, 9]",
+              "explanation": "Completes sorting rather than a single swap."
+            },
+            {
+              "id": "B03.04-Q02-B",
+              "text": "[2, 9, 4, 7, 6]",
+              "explanation": "Shifts elements instead of swapping only minima."
+            },
+            {
+              "id": "B03.04-Q02-C",
+              "text": "[2, 4, 7, 9, 6]",
+              "explanation": "Swap positions 1 and 4."
+            },
+            {
+              "id": "B03.04-Q02-D",
+              "text": "[4, 7, 2, 6, 9]",
+              "explanation": "Represents an adjacent-swap pass rather than selection."
+            }
+          ],
+          "correctOptionId": "B03.04-Q02-C",
+          "rationale": "The minimum 2 is at index 4; swapping with index 1 yields the stated array.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.04-Q03",
+          "lessonId": "B03.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.04-O1",
+            "B03.04-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Starting [5,1,4,3], execute one complete ascending bubble-sort pass comparing positions 1/2, 2/3, then 3/4. What is the final array?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.04-Q03-A",
+              "text": "[1, 3, 4, 5]",
+              "explanation": "This is fully sorted, requiring additional passes."
+            },
+            {
+              "id": "B03.04-Q03-B",
+              "text": "[1, 5, 4, 3]",
+              "explanation": "Stops after the first comparison."
+            },
+            {
+              "id": "B03.04-Q03-C",
+              "text": "[3, 1, 4, 5]",
+              "explanation": "Swaps nonadjacent positions rather than adjacent comparisons."
+            },
+            {
+              "id": "B03.04-Q03-D",
+              "text": "[1, 4, 3, 5]",
+              "explanation": "Five moves right through each adjacent comparison."
+            }
+          ],
+          "correctOptionId": "B03.04-Q03-D",
+          "rationale": "Trace [1,5,4,3] → [1,4,5,3] → [1,4,3,5].",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.04-Q04",
+          "lessonId": "B03.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.04-O2",
+            "B03.04-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Array [2,6,9,4,8] has sorted prefix at indices 1..3. Insert the key at index 4 into this prefix by shifting larger elements. What follows?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.04-Q04-A",
+              "text": "[2, 4, 6, 9, 8]",
+              "explanation": "Shift 9 then 6, then insert 4 at index 2."
+            },
+            {
+              "id": "B03.04-Q04-B",
+              "text": "[2, 4, 9, 6, 8]",
+              "explanation": "Swaps 4 and 6 without preserving the prefix."
+            },
+            {
+              "id": "B03.04-Q04-C",
+              "text": "[2, 6, 4, 9, 8]",
+              "explanation": "Shifts 9 but not 6."
+            },
+            {
+              "id": "B03.04-Q04-D",
+              "text": "[2, 4, 6, 8, 9]",
+              "explanation": "Also processes the fifth element."
+            }
+          ],
+          "correctOptionId": "B03.04-Q04-A",
+          "rationale": "The sorted prefix grows to four positions; index 5 remains 8.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.04-Q05",
+          "lessonId": "B03.04",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "B03.04-O1",
+            "B03.04-O2",
+            "B03.04-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "One-based a=[8,3,5,2]. Consider this algorithm."
+            },
+            {
+              "type": "code",
+              "text": "for i from 1 to n-1\n    k ← i\n    for j from i+1 to n\n        if a[j] < a[k] then k ← j\n    endfor\n    swap a[i], a[k]\nendfor"
+            },
+            {
+              "type": "text",
+              "text": "What is a after exactly two outer iterations (i=1,2)?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.04-Q05-A",
+              "text": "[2, 8, 5, 3]",
+              "explanation": "Incorrectly changes multiple cells on first pass."
+            },
+            {
+              "id": "B03.04-Q05-B",
+              "text": "[3, 2, 5, 8]",
+              "explanation": "Fails to move global minimum into position 1."
+            },
+            {
+              "id": "B03.04-Q05-C",
+              "text": "[2, 3, 5, 8]",
+              "explanation": "First swap brings 2 to index 1; second minimum already at index 2."
+            },
+            {
+              "id": "B03.04-Q05-D",
+              "text": "[3, 5, 2, 8]",
+              "explanation": "Results from a different adjacent-swap trace."
+            },
+            {
+              "id": "B03.04-Q05-E",
+              "text": "[2, 5, 3, 8]",
+              "explanation": "Chooses 5 instead of 3 on the second pass."
+            }
+          ],
+          "correctOptionId": "B03.04-Q05-C",
+          "rationale": "Selection sort fixes 2 first, then finds 3 already at the beginning of the remaining range. A sorted result can occur before the last pass.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B03.06",
+      "title": "Stacks",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S02"
+      ],
+      "scope": "R02 group 3; original study content, not official questions.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "A02.02 data structures; B02.06 arrays",
+      "objectives": [
+        {
+          "id": "B03.06-O1",
+          "text": "Trace LIFO push, pop and peek operations."
+        },
+        {
+          "id": "B03.06-O2",
+          "text": "Recognize overflow and underflow in a bounded stack."
+        },
+        {
+          "id": "B03.06-O3",
+          "text": "Apply stack behavior to bracket matching and postfix expressions."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A stack is a last-in, first-out (LIFO) abstract data type. push(x) places x on top; pop removes and returns the top item; peek returns top without removal. In this lesson, diagrams show bottom on the left and top on the right. An array implementation may maintain a count top initially 0; push increments top and stores a[top], pop reads a[top] and decrements top. With capacity C, push on top=C would overflow; pop or peek on top=0 would underflow unless handled. Always follow any specified error behavior."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Operation",
+                "Effect"
+              ],
+              "rows": [
+                [
+                  "push(7)",
+                  "Adds 7 at stack top"
+                ],
+                [
+                  "peek()",
+                  "Reads top, no change"
+                ],
+                [
+                  "pop()",
+                  "Reads and removes top"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Bounded stack trace",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Capacity 3, initially empty."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Operation",
+                "Return",
+                "Stack bottom→top"
+              ],
+              "rows": [
+                [
+                  "push(4)",
+                  "—",
+                  "[4]"
+                ],
+                [
+                  "push(9)",
+                  "—",
+                  "[4, 9]"
+                ],
+                [
+                  "peek()",
+                  "9",
+                  "[4, 9]"
+                ],
+                [
+                  "pop()",
+                  "9",
+                  "[4]"
+                ],
+                [
+                  "push(6)",
+                  "—",
+                  "[4, 6]"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Peek did not change the stack. Only pop removed the most recent pushed item."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Postfix calculation and matching",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Postfix expression 8 3 − 2 ×: push 8 then 3; when an operator appears, pop right operand first (3), then left operand (8), compute 8−3=5 and push. Push 2, then multiply 5×2, final stack [10]. For bracket matching, push each opening bracket; on a closing bracket, the top must be its matching opener. Reject mismatched or missing openers, and require empty stack at end."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "LIFO is not FIFO queue behavior.",
+                "Peek is non-destructive.",
+                "For subtraction or division in postfix, pop right operand before left.",
+                "Check empty or full state before operations."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "B03.06-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Trace postfix 9 2 − 4 + using an initially empty stack. Also decide whether ([]) is balanced."
+          }
+        ],
+        "hints": [
+          "Process operators using the two most recent operands.",
+          "For brackets, compare each closing symbol with the current top."
+        ],
+        "solution": "9−2=7, then 7+4=11. For ([]), push ( then [, pop [ at ], pop ( at ); empty stack, so balanced."
+      },
+      "summary": "Track stack order explicitly; distinguish read from removal and validate bounds and operand order.",
+      "questions": [
+        {
+          "id": "B03.06-Q01",
+          "lessonId": "B03.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "B03.06-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A stack starts empty. Execute push(5), push(8), pop(). What does pop return?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.06-Q01-A",
+              "text": "13",
+              "explanation": "Push does not sum the values."
+            },
+            {
+              "id": "B03.06-Q01-B",
+              "text": "0",
+              "explanation": "The stack is not empty at pop."
+            },
+            {
+              "id": "B03.06-Q01-C",
+              "text": "8",
+              "explanation": "Last pushed is first removed."
+            },
+            {
+              "id": "B03.06-Q01-D",
+              "text": "5",
+              "explanation": "Would be FIFO queue behavior."
+            }
+          ],
+          "correctOptionId": "B03.06-Q01-C",
+          "rationale": "The most recent element pushed is 8, so it is popped.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.06-Q02",
+          "lessonId": "B03.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.06-O1"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Stack bottom→top is [2, 6, 4]. Execute peek(), pop(), push(9). What are the two returned values and final stack?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.06-Q02-A",
+              "text": "4, 6; [2, 9]",
+              "explanation": "Treats peek as removing the top."
+            },
+            {
+              "id": "B03.06-Q02-B",
+              "text": "2, 2; [6, 4, 9]",
+              "explanation": "Operates on the bottom instead of top."
+            },
+            {
+              "id": "B03.06-Q02-C",
+              "text": "4, 4; [2, 6, 4, 9]",
+              "explanation": "Treats pop as non-destructive."
+            },
+            {
+              "id": "B03.06-Q02-D",
+              "text": "4, 4; [2, 6, 9]",
+              "explanation": "Peek retains 4; pop removes it; push adds 9."
+            }
+          ],
+          "correctOptionId": "B03.06-Q02-D",
+          "rationale": "Peek reads 4; pop also returns 4 and removes it; 9 is pushed.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.06-Q03",
+          "lessonId": "B03.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A bounded stack has capacity 4 and currently stores 4 items. What must a correct implementation check before push?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.06-Q03-A",
+              "text": "Reject or otherwise explicitly handle overflow",
+              "explanation": "No remaining slot may be written without defined behavior."
+            },
+            {
+              "id": "B03.06-Q03-B",
+              "text": "Pop the bottom automatically without a policy",
+              "explanation": "Silently changes the stack semantics and data."
+            },
+            {
+              "id": "B03.06-Q03-C",
+              "text": "Write to slot five regardless of capacity",
+              "explanation": "Accesses outside the bounded storage."
+            },
+            {
+              "id": "B03.06-Q03-D",
+              "text": "Set current count to zero",
+              "explanation": "Destroys logical contents without handling the operation."
+            }
+          ],
+          "correctOptionId": "B03.06-Q03-A",
+          "rationale": "A full stack requires explicit overflow handling.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.06-Q04",
+          "lessonId": "B03.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B03.06-O3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Evaluate postfix 12 4 ÷ 5 + using a stack; division is exact for these integers."
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.06-Q04-A",
+              "text": "3",
+              "explanation": "Stops after division and omits addition."
+            },
+            {
+              "id": "B03.06-Q04-B",
+              "text": "8",
+              "explanation": "12÷4=3, then 3+5=8."
+            },
+            {
+              "id": "B03.06-Q04-C",
+              "text": "16/3",
+              "explanation": "Reverses division operand order."
+            },
+            {
+              "id": "B03.06-Q04-D",
+              "text": "15",
+              "explanation": "Adds 5 to 12 then ignores correct division."
+            }
+          ],
+          "correctOptionId": "B03.06-Q04-B",
+          "rationale": "Pop 4 as right and 12 as left, push 3; push 5 and add.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        },
+        {
+          "id": "B03.06-Q05",
+          "lessonId": "B03.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "B03.06-O1",
+            "B03.06-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A bracket matcher pushes opening brackets, checks the latest opener for each closing bracket, and accepts only if the stack is empty at the end. Which string is accepted?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B03.06-Q05-A",
+              "text": "(()",
+              "explanation": "Leaves an unmatched opening parenthesis."
+            },
+            {
+              "id": "B03.06-Q05-B",
+              "text": "())",
+              "explanation": "The final closing parenthesis has no opener."
+            },
+            {
+              "id": "B03.06-Q05-C",
+              "text": "][",
+              "explanation": "The first character is a closer with an empty stack."
+            },
+            {
+              "id": "B03.06-Q05-D",
+              "text": "([{}])",
+              "explanation": "Every closer matches the top and all openers are removed."
+            },
+            {
+              "id": "B03.06-Q05-E",
+              "text": "([)]",
+              "explanation": "The close parenthesis mismatches the top square bracket."
+            }
+          ],
+          "correctOptionId": "B03.06-Q05-D",
+          "rationale": "The openers (, [, { are closed in reverse order }, ], ).",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B05.06",
+      "title": "Backup and disaster recovery",
+      "version": "1.0.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 4.3 author-checked 2026-12-28; independent review pending",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S04",
+        "S06",
+        "S16",
+        "S22",
+        "S23"
+      ],
+      "scope": "R02 group 5; original study content, not official questions.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "A11.01 and B05.03 endpoint protection",
+      "objectives": [
+        {
+          "id": "B05.06-O1",
+          "text": "Distinguish RPO, RTO and backup frequency from actual recovery outcomes."
+        },
+        {
+          "id": "B05.06-O2",
+          "text": "Identify full, differential and incremental restore dependencies."
+        },
+        {
+          "id": "B05.06-O3",
+          "text": "Choose disaster recovery measures matching stated availability and data-loss constraints."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A backup is a protected copy used to recover data; disaster recovery restores systems and services after disruption. RPO (recovery point objective) defines how far back recovered data may be relative to the outage; a maximum data-loss window of 30 minutes is a 30-minute RPO in these questions. RTO (recovery time objective) is the allowable recovery duration. Actual outcomes depend on the last recoverable copy and end-to-end recovery time, not just schedule promises."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Backup type",
+                "Contains",
+                "Typical restore chain"
+              ],
+              "rows": [
+                [
+                  "Full",
+                  "All selected data at backup point",
+                  "Latest suitable full"
+                ],
+                [
+                  "Differential",
+                  "Changes since last full",
+                  "Full + latest suitable differential"
+                ],
+                [
+                  "Incremental",
+                  "Changes since last successful backup in defined chain",
+                  "Full + required incrementals in order"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Products differ; use the simplified definitions given here. Maintain protected or appropriately isolated copies and test recovery, including access to keys and dependencies. Backups do not alone guarantee data integrity, availability or clean recovery."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Compare objectives",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "At 14:00 a service fails. Last verified recoverable data is from 13:40. Restore completes at 15:15. Actual recoverable data loss is 20 minutes and recovery duration 75 minutes. Against RPO 30 minutes and RTO 60 minutes, RPO is met but RTO is missed."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Choose restore chain",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A full backup Sunday is followed by incremental backups Monday, Tuesday and Wednesday. To restore Wednesday under the stated incremental model, restore full then all three increments in order. Under a differential model, restore Sunday full then Wednesday differential, because that backup includes all changes since Sunday. If a required incremental is damaged, verify alternate recovery options rather than claim a later point is recoverable."
+            }
+          ]
+        },
+        {
+          "title": "Common mistakes",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Do not confuse maximum data loss and allowable recovery time.",
+                "Scheduled backup time is not proof of successful recoverability.",
+                "A mirror or always-connected copy is not automatically an isolated backup.",
+                "Restore only verified clean copies under the organization’s recovery policy."
+              ]
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "B05.06-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Failure at 10:30, latest verified backup at 10:05, successful recovery at 11:10. Targets: RPO 20 min, RTO 45 min. Which targets met?"
+          }
+        ],
+        "hints": [
+          "Measure back from failure for data loss.",
+          "Measure forward from failure for recovery duration."
+        ],
+        "solution": "Data loss 25 min exceeds RPO 20; recovery 40 min meets RTO 45. The backup plan needs improvement even though recovery is timely."
+      },
+      "summary": "Use verified recovery points, actual end-to-end recovery duration and required backup chains; protect and test recovery copies.",
+      "questions": [
+        {
+          "id": "B05.06-Q01",
+          "lessonId": "B05.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "B05.06-O1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A service owner specifies that at most 15 minutes of data changes may be lost after an outage. Which objective is stated?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.06-Q01-A",
+              "text": "RTO of 15 minutes",
+              "explanation": "RTO describes allowable recovery duration."
+            },
+            {
+              "id": "B05.06-Q01-B",
+              "text": "MTTR of 15 minutes",
+              "explanation": "MTTR is a mean repair metric, not this objective."
+            },
+            {
+              "id": "B05.06-Q01-C",
+              "text": "Backup retention of 15 minutes",
+              "explanation": "Retention is how long copies are kept."
+            },
+            {
+              "id": "B05.06-Q01-D",
+              "text": "RPO of 15 minutes",
+              "explanation": "The target describes the acceptable data-loss window."
+            }
+          ],
+          "correctOptionId": "B05.06-Q01-D",
+          "rationale": "RPO specifies the acceptable recovered data point.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S04",
+            "S06",
+            "S16",
+            "S22",
+            "S23"
+          ]
+        },
+        {
+          "id": "B05.06-Q02",
+          "lessonId": "B05.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B05.06-O1"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A failure occurs at 09:00; last verified recovery point is 08:40 and service is restored at 09:35. RPO=30 min, RTO=30 min. Which statement is correct?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.06-Q02-A",
+              "text": "RPO met; RTO missed",
+              "explanation": "20-min data loss meets RPO; 35-min recovery exceeds RTO."
+            },
+            {
+              "id": "B05.06-Q02-B",
+              "text": "Both met",
+              "explanation": "Recovery exceeds the specified time limit."
+            },
+            {
+              "id": "B05.06-Q02-C",
+              "text": "Both missed",
+              "explanation": "Data loss is within the allowed 30 minutes."
+            },
+            {
+              "id": "B05.06-Q02-D",
+              "text": "RPO missed; RTO met",
+              "explanation": "Reverses the two measured results."
+            }
+          ],
+          "correctOptionId": "B05.06-Q02-A",
+          "rationale": "Data loss is 20 minutes; recovery duration is 35 minutes.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S04",
+            "S06",
+            "S16",
+            "S22",
+            "S23"
+          ]
+        },
+        {
+          "id": "B05.06-Q03",
+          "lessonId": "B05.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B05.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Full backup was made Sunday. Differential copies Monday, Tuesday and Wednesday each include all changes since Sunday. Which is the minimum valid chain to restore Wednesday?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.06-Q03-A",
+              "text": "All three differentials without full",
+              "explanation": "Cannot restore the base data."
+            },
+            {
+              "id": "B05.06-Q03-B",
+              "text": "Sunday full and Wednesday differential",
+              "explanation": "Latest differential includes all changes since full."
+            },
+            {
+              "id": "B05.06-Q03-C",
+              "text": "Wednesday differential alone",
+              "explanation": "Needs the base full backup."
+            },
+            {
+              "id": "B05.06-Q03-D",
+              "text": "Sunday full and Monday differential",
+              "explanation": "Restores only through Monday."
+            }
+          ],
+          "correctOptionId": "B05.06-Q03-B",
+          "rationale": "A differential restore requires the full plus the latest relevant differential.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S04",
+            "S06",
+            "S16",
+            "S22",
+            "S23"
+          ]
+        },
+        {
+          "id": "B05.06-Q04",
+          "lessonId": "B05.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "B05.06-O2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A full backup is followed by sequential incrementals I1, I2 and I3, each recording only changes since the previous backup. All are verified. Restore through I3 requires which chain?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.06-Q04-A",
+              "text": "I1 → I2 → I3",
+              "explanation": "Omits the original full base."
+            },
+            {
+              "id": "B05.06-Q04-B",
+              "text": "Full → I2 → I3",
+              "explanation": "Leaves out changes contained in I1."
+            },
+            {
+              "id": "B05.06-Q04-C",
+              "text": "Full → I1 → I2 → I3",
+              "explanation": "Each increment depends on previous state."
+            },
+            {
+              "id": "B05.06-Q04-D",
+              "text": "Full → I3",
+              "explanation": "Omits intermediate changes."
+            }
+          ],
+          "correctOptionId": "B05.06-Q04-C",
+          "rationale": "All required incremental changes must be restored in chronological order.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S04",
+            "S06",
+            "S16",
+            "S22",
+            "S23"
+          ]
+        },
+        {
+          "id": "B05.06-Q05",
+          "lessonId": "B05.06",
+          "version": "1.0.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "B05.06-O1",
+            "B05.06-O3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A fictional service requires RPO ≤ 30 min, RTO ≤ 60 min, and one tested isolated clean recovery copy. Candidate plans have measured worst-case outcomes as shown."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Plan",
+                "Verified data loss",
+                "Recovery duration",
+                "Isolated clean copy"
+              ],
+              "rows": [
+                [
+                  "P",
+                  "25 min",
+                  "55 min",
+                  "Yes"
+                ],
+                [
+                  "Q",
+                  "20 min",
+                  "70 min",
+                  "Yes"
+                ],
+                [
+                  "R",
+                  "45 min",
+                  "40 min",
+                  "Yes"
+                ],
+                [
+                  "S",
+                  "15 min",
+                  "50 min",
+                  "No"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Which plan meets every requirement?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.06-Q05-A",
+              "text": "Plan Q",
+              "explanation": "Recovery duration exceeds the RTO target."
+            },
+            {
+              "id": "B05.06-Q05-B",
+              "text": "Plan R",
+              "explanation": "Data loss exceeds the RPO target."
+            },
+            {
+              "id": "B05.06-Q05-C",
+              "text": "Plan S",
+              "explanation": "Does not meet the isolated-copy requirement."
+            },
+            {
+              "id": "B05.06-Q05-D",
+              "text": "Plan P",
+              "explanation": "25≤30, 55≤60, and verified isolated copy exists."
+            }
+          ],
+          "correctOptionId": "B05.06-Q05-D",
+          "rationale": "P satisfies all three constraints; each other plan fails at least one.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S04",
+            "S06",
+            "S16",
+            "S22",
+            "S23"
           ]
         }
       ]

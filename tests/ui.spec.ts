@@ -135,7 +135,7 @@ test('learning navigation, explicit start, guided checkpoint, pause and completi
  await page.getByRole('button',{name:'Complete lesson'}).click()
  await expect(page.getByRole('heading',{name:'Pilot lesson completed'}).or(page.getByText(/Previously completed pilot lesson/))).toBeVisible()
  await page.goto('/progress')
- await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText('1 / 24')
+ await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText('1 / 36')
  await expect(page.getByText('Independent answers',{exact:true}).locator('..')).toContainText('0')
  await page.goto('/')
  await expect(page.getByText('Continue studying')).toHaveCount(0)
@@ -147,7 +147,7 @@ test('learning navigation, explicit start, guided checkpoint, pause and completi
 test('pilot practice filters, frozen draft, submit once, skip, pause, results and history',async({page})=>{
  await page.goto('/practice')
  await page.getByLabel('Subject',{exact:true}).selectOption('A')
- await expect(page.getByText('70 unique questions available.')).toBeVisible()
+ await expect(page.getByText('110 unique questions available.')).toBeVisible()
  await page.getByLabel('Lesson',{exact:true}).selectOption('A01.01')
  await expect(page.getByText('5 unique questions available.')).toBeVisible()
  await page.getByLabel('Number of questions').fill('6')
@@ -625,7 +625,7 @@ test('full restore rejects a stale preview after settings changed in another tab
 
 test('expanded curriculum counts, availability switch and lesson filters are correct',async({page})=>{
  await page.goto('/learn')
- await expect(page.getByText('24 pilot lessons and 120 original questions available.',{exact:false})).toBeVisible()
+ await expect(page.getByText('36 pilot lessons and 180 original questions available.',{exact:false})).toBeVisible()
  await expect(page.getByRole('link',{name:/Information systems strategy/})).toHaveCount(0)
  await page.getByLabel('Show modules with available lessons only').uncheck()
  await expect(page.getByRole('link',{name:/Information systems strategy/})).toBeVisible()
@@ -637,16 +637,16 @@ test('expanded curriculum counts, availability switch and lesson filters are cor
  await expect(page.getByLabel('Lesson',{exact:true})).toHaveValue('A09.02')
  await expect(page.getByText('5 unique questions available.')).toBeVisible()
  await page.getByLabel('Subject',{exact:true}).selectOption('B')
- await expect(page.getByText('50 unique questions available.')).toBeVisible()
+ await expect(page.getByText('70 unique questions available.')).toBeVisible()
  await page.getByLabel('Subject',{exact:true}).selectOption('all')
- await expect(page.getByText('120 unique questions available.')).toBeVisible()
+ await expect(page.getByText('180 unique questions available.')).toBeVisible()
  await page.getByLabel('Number of questions').fill('101')
  await expect(page.getByRole('button',{name:'Start pilot practice'})).toBeDisabled()
  await expect(page.getByText('Choose up to 100 questions per session.')).toBeVisible()
  await page.getByLabel('Number of questions').fill('100')
  await expect(page.getByRole('button',{name:'Start pilot practice'})).toBeEnabled()
 })
-test('all twenty-one new lessons render their full guided learning flow offline at phone width',async({page,context})=>{
+test('all thirty-three expansion lessons render their full guided learning flow offline at phone width',async({page,context})=>{
  test.setTimeout(240000)
  await page.setViewportSize({width:320,height:844})
  await page.goto('/settings')
@@ -654,7 +654,7 @@ test('all twenty-one new lessons render their full guided learning flow offline 
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true)
  await context.setOffline(true)
  try{
-  for(const id of ['A01.05','A02.02','A09.02','A10.02','A11.01','A14.03','B02.03','B02.04','B03.02','A01.02','A03.01','A03.03','A05.01','A10.04','A19.01','A22.05','B01.04','B02.05','B02.06','B03.03','B05.03']){
+  for(const id of ['A01.05','A02.02','A09.02','A10.02','A11.01','A14.03','B02.03','B02.04','B03.02','A01.02','A03.01','A03.03','A05.01','A10.04','A19.01','A22.05','B01.04','B02.05','B02.06','B03.03','B05.03','A01.06','A04.05','A09.06','A10.06','A11.04','A12.06','A15.03','A22.06','B02.07','B03.04','B03.06','B05.06']){
    await page.goto('/learn/lesson/'+id)
    await page.getByRole('button',{name:'Start pilot lesson'}).click()
    await expect(page.getByRole('progressbar',{name:'Lesson section'})).toBeVisible()
@@ -675,7 +675,7 @@ test('all twenty-one new lessons render their full guided learning flow offline 
    await expect(page.getByRole('heading',{name:'Pilot lesson completed'}).or(page.getByText(/Previously completed pilot lesson/))).toBeVisible()
   }
   await page.goto('/progress')
-  await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText('21 / 24')
+  await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText('33 / 36')
   await expect(page.getByText('Independent answers',{exact:true}).locator('..')).toContainText('0')
  }finally{await context.setOffline(false)}
 })
