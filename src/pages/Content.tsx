@@ -48,5 +48,5 @@ export function LessonPage(){
  const {lessonId=''}=useParams();const entry=plannedLessonById(lessonId);const p=pilotById(lessonId)
  if(!entry)return <ContentError/>
  return <><Link className="text-link" to={'/learn/module/'+entry.module.id}><ArrowLeft size={18}/> {entry.module.title}</Link><PageHeading title={entry.lesson.title} description={entry.lesson.id+' · '+difficultyLabels[entry.lesson.difficulty]}/>
- {p?<><StudyWarning/><BookmarkButton target={{type:'lesson',targetId:p.id,version:p.version}}/><Reader key={p.id} pilot={p}/></>:<Panel><EmptyState icon={LockKeyhole} title="Lesson planned" description={entry.lesson.objective}/><p>Learning material is not yet available for this lesson.</p></Panel>}</>
+ {p?<><StudyWarning/><div className="button-row"><BookmarkButton target={{type:'lesson',targetId:p.id,version:p.version}}/>{(p.id==='A01.01'||p.id==='B02.01')&&<Link className="button secondary small" to={'/lab?tool='+(p.id==='A01.01'?'number':'trace')}>Open interactive lab</Link>}</div><Reader key={p.id} pilot={p}/></>:<Panel><EmptyState icon={LockKeyhole} title="Lesson planned" description={entry.lesson.objective}/><p>Learning material is not yet available for this lesson.</p></Panel>}</>
 }

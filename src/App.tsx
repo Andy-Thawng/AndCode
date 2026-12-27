@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { LabProvider } from './storage/LabContext'
+import { Lab } from './pages/Lab'
 import { BookmarkProvider } from './storage/BookmarkContext'
 import { Review } from './pages/Review'
 import { StudyProvider } from './storage/StudyContext'
@@ -6,15 +8,15 @@ import { ProfileProvider } from './storage/ProfileContext'
 import { PwaProvider } from './pwa/PwaContext'
 import { Shell } from './components/Shell'
 import { Home } from './pages/Home'
-import { Learn,Exams,Progress,Lab } from './pages/Learning'
+import { Learn,Exams,Progress } from './pages/Learning'
 import { Practice, PracticeSessionPage } from './pages/Practice'
 import { ModulePage, LessonPage } from './pages/Content'
 import { Settings } from './pages/Settings'
 import { Panel, EmptyState } from './components/UI'
 import { Compass } from 'lucide-react'
 export default function App(){
- return <ProfileProvider><StudyProvider><BookmarkProvider><PwaProvider><BrowserRouter><Shell><Routes>
+ return <ProfileProvider><StudyProvider><BookmarkProvider><LabProvider><PwaProvider><BrowserRouter><Shell><Routes>
   <Route path="/" element={<Home/>}/><Route path="/learn" element={<Learn/>}/><Route path="/learn/module/:moduleId" element={<ModulePage/>}/><Route path="/learn/lesson/:lessonId" element={<LessonPage/>}/><Route path="/practice" element={<Practice/>}/><Route path="/practice/session/:sessionId" element={<PracticeSessionPage/>}/><Route path="/review" element={<Review/>}/><Route path="/review/session/:sessionId" element={<PracticeSessionPage/>}/><Route path="/exams" element={<Exams/>}/><Route path="/lab" element={<Lab/>}/><Route path="/progress" element={<Progress/>}/><Route path="/settings" element={<Settings/>}/>
   <Route path="*" element={<Panel><EmptyState icon={Compass} title="Page not found" description="This page is unavailable." action={<Link className="button primary" to="/">Return home</Link>}/></Panel>}/>
- </Routes></Shell></BrowserRouter></PwaProvider></BookmarkProvider></StudyProvider></ProfileProvider>
+ </Routes></Shell></BrowserRouter></PwaProvider></LabProvider></BookmarkProvider></StudyProvider></ProfileProvider>
 }

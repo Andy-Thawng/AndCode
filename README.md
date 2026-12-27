@@ -1,15 +1,15 @@
-# AndCode v1.3.0 — Phase 3.4 Review and Mistake Tracking Engine
+# AndCode v1.4.0 — Phase 3.5 Interactive Lab
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
-This milestone builds on v1.2.0. It adds a mistake notebook, due review, spaced repetition, persistent versioned bookmarks, a custom review queue, resumable review sessions, and review progress. The 28-module/181-lesson plan and 3 author-checked pilot lessons/15 original questions are unchanged; no reviewed exam-preparation content has been released. Review activity remains pilot-only.
+This milestone builds on v1.3.0. It adds two local interactive lab tools: integer conversion between binary/octal/decimal/hexadecimal (0–255), and bounded scalar pseudocode tracing with the original planned example, swap and value-copy fixtures. Learners can record completed guided exercises separately from independent study scores. The curriculum and pilot-only practice content remain unchanged (28 planned modules, 181 planned lessons, 3 author-checked pilots, 15 questions). No reviewed exam-preparation content has been released.
 
 ## Update the existing hosted app (no local installation)
 
-1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the new review domain, bookmark storage and review pages, tests, package files and docs.
+1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the new lab domain, activity storage and lab page, tests, package files and docs.
 2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary.
 3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
-4. If the previous PWA remains open, use the application update banner when ready; pause active study sessions first. Reload; About AndCode should report 1.3.0.
+4. If the previous PWA remains open, use the application update banner when ready; pause active study sessions first. Reload; About AndCode should report 1.4.0.
 
 No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. The build does not add cloud services or fees; provider quotas and billing rules remain those of your existing account.
 
@@ -35,13 +35,15 @@ The package uses React, TypeScript, Vite, React Router, Tailwind CSS, Dexie, Zod
 
 ## Local storage and data safety
 
-IndexedDB database andcode-local is upgraded additively to schema v3; the new bookmarks store is additive. The original profiles store, identity, preferences and checksum-protected settings backup remain compatible. The existing sessions store contains frozen question/option snapshots, lesson checkpoints, status, immutable submitted slot answers, day keys (Asia/Yangon), and session revisions. All state changes use compare-and-set transactions; duplicate submissions and stale tabs are rejected. No incomplete question counts until explicit submission; skipped questions count toward total session denominator but not answered-only accuracy. Discard abandons the session while preserving submitted answers.
+IndexedDB database andcode-local is upgraded additively to schema v4; the new labActivities store is additive, preserving the v3 bookmarks store. The original profiles store, identity, preferences and checksum-protected settings backup remain compatible. The existing sessions store contains frozen question/option snapshots, lesson checkpoints, status, immutable submitted slot answers, day keys (Asia/Yangon), and session revisions. All state changes use compare-and-set transactions; duplicate submissions and stale tabs are rejected. No incomplete question counts until explicit submission; skipped questions count toward total session denominator but not answered-only accuracy. Discard abandons the session while preserving submitted answers.
 
 All activity is local and classified pilot. The existing independent-question goal is unchanged; the separately displayed pilot goal counts distinct question IDs per Yangon study day. First/latest accuracy uses distinct question versions. Reading completion does not imply mastery. Resume shows only active/paused sessions; one practice or review session can be unfinished at a time. New practice sessions freeze item and choice order; one answer per slot. Lesson navigation saves each section, hint and solution. Resume restores the latest committed state.
 
 Review scheduling is derived from immutable submitted answers (including v1.2.0 history), per question/version and Yangon calendar date. Initial submissions and incorrect answers schedule one day later; correct review submissions on or after the due date advance the 1, 3, 7, 14-day intervals, capped at 14. Early correct answers do not accelerate the schedule and ordinary practice does not advance an existing interval. Skips never create mistakes or advance scheduling. Mistake history includes ever-incorrect versions; the open queue includes current versions whose latest answer is wrong. Corrected items remain visible through the history filter. Bookmarking a lesson includes that version's current related questions; bookmarking a question or lesson creates one versioned record, and union filters de-duplicate by question version. Historical bookmarks can be removed but unavailable content versions are excluded from new sessions.
 
-The existing settings backup still contains settings only. Full study backup/restore and sync are deferred. Clearing site data or browser eviction can destroy pilot study history and bookmarks; do not clear browser data to update. The production app shell and bundled pilot content are precached; first online preload is needed. Updates are explicit; active sessions must be paused before applying an update. The app uses no new dependencies, Firebase SDK, paid API or server code runner.
+The Lab is available from Learn, Practice and the desktop sidebar, with topic-specific links in the two related pilot lessons. The converter validates base digits and values, displays all four representations, a weighted 8-bit view, positional sums and repeated division remainders. Leading zeroes are accepted; prefixes, signed values and fractions are not. Pseudocode uses only three predefined scalar programs with two editable integer inputs (0–99), an optional prediction, Previous/Next/Reset, current variable snapshots and trace table. Output is revealed only at the final instruction. No eval, remote execution, arbitrary source editor or new dependencies. Explicit Record completed exercise saves a validated per-run lab descriptor and timestamp idempotently, while guided lab minutes/accuracy are not inferred. A lab result or in-progress trace is temporary until explicitly recorded; the history stores completion, not live state for resume. No independent question, review, mistake or mastery metrics change.
+
+The existing settings backup still contains settings only. Full study backup/restore and sync are deferred. Clearing site data or browser eviction can destroy pilot study history, bookmarks and lab activity; do not clear browser data to update. The production app shell and bundled pilot content are precached; first online preload is needed. Updates are explicit; active sessions must be paused before applying an update. The app uses no new dependencies, Firebase SDK, paid API or server code runner.
 
 ## Theme behaviour
 
@@ -60,4 +62,4 @@ The E2E suite starts a production preview and uses Chromium. If a compatible loc
 
 ## Next
 
-Complete independent review of the pilot material before released scoring. Phase 3.5 is intended for the Interactive Lab. Exam, full study backup/restore, configurable intervals, mastery and sync remain later milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.
+Complete independent review of the pilot material before released scoring. The next milestone is the Exam Engine. Advanced Lab expansions (truth tables, sorting, stacks/queues, trees/graphs, subnetting), full study backup/restore, configurable intervals, mastery and sync remain later milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.

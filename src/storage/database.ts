@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
+import type { LabActivity } from '../domain/lab'
 import type { Bookmark } from '../domain/review'
 import type { StudySession } from '../domain/study'
 import { DEFAULT_PREFERENCES, preferenceSchema, type Preferences } from '../domain/preferences'
@@ -16,11 +17,13 @@ export class AndCodeDB extends Dexie {
   profiles!: Table<LocalProfile, 'personal'>
   sessions!: Table<StudySession, string>
   bookmarks!: Table<Bookmark,string>
+  labActivities!: Table<LabActivity,string>
   constructor(name='andcode-local') {
     super(name)
     this.version(1).stores({profiles:'id, profileId'})
     this.version(2).stores({profiles:'id, profileId',sessions:'id, profileId, kind, status, updatedAt'})
     this.version(3).stores({profiles:'id, profileId',sessions:'id, profileId, kind, status, updatedAt',bookmarks:'id,profileId,type,targetId'})
+    this.version(4).stores({profiles:'id, profileId',sessions:'id, profileId, kind, status, updatedAt',bookmarks:'id,profileId,type,targetId',labActivities:'id,profileId,completedAt'})
   }
 }
 export const db = new AndCodeDB()
