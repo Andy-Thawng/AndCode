@@ -112,6 +112,6 @@ export function Settings(){
   {pwa.installSupported&&!pwa.standalone?<button className="button primary" onClick={()=>void pwa.install()}>Install AndCode</button>:!pwa.standalone&&<p className="helper-text">On iPhone, open in Safari, tap Share, then Add to Home Screen. On desktop, use the browser install option if offered.</p>}
   <p className="helper-text">First load needs internet. Offline readiness means the foundation shell is cached; future content will have its own download status.</p>
  </Panel>
- <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.7.0 · Curriculum Expansion (Phase 4.1)</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">Cloud synchronization remains a later milestone; full backups are manual and local.</p></Panel>
+ <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.8.0 · Curriculum Expansion (Phase 4.2)</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">Cloud synchronization remains a later milestone; full backups are manual and local.</p></Panel>
  </>
 }

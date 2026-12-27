@@ -170,3 +170,19 @@ it('restores Phase 3.7 format with original lesson/question snapshots under the 
  expect(restored.find(s=>s.id===lesson.id)).toMatchObject({kind:'learn',pilot:lesson.pilot})
  expect(restored.find(s=>s.id===p.id)).toMatchObject({kind:'practice',slots:p.slots})
 })
+
+it('restores a v1.7.0 Phase 4.1 backup with an older pilot and its frozen question',async()=>{
+ const l=await startLearning('A09.02',source)
+ let p=await startPractice({...defaultFilters,lesson:'B02.03'},1,source)
+ p=await act(p.id,p.revision,{type:'select',optionId:p.slots[0].question.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.7.0',contentRelease:'andcode-1.7.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(l.pilot.id).toBe('A09.02')
+ expect(restored.appVersion).toBe('1.8.0')
+})

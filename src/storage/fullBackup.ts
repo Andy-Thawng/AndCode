@@ -77,7 +77,7 @@ async function readSnapshot(database:AndCodeDB){
 }
 export async function createFullBackup(database=db):Promise<FullBackup>{
  const c=await readSnapshot(database)
- const payload=payloadSchema.parse({...collection.parse({profile:c.profile,sessions:c.sessions,bookmarks:c.bookmarks,labActivities:c.labActivities}),format:'andcode-study-backup',formatVersion:1,schemaVersion:4,appVersion:'1.7.0',contentRelease:catalog?.releaseId??'unavailable',exportedAt:new Date().toISOString()})
+ const payload=payloadSchema.parse({...collection.parse({profile:c.profile,sessions:c.sessions,bookmarks:c.bookmarks,labActivities:c.labActivities}),format:'andcode-study-backup',formatVersion:1,schemaVersion:4,appVersion:'1.8.0',contentRelease:catalog?.releaseId??'unavailable',exportedAt:new Date().toISOString()})
  sizeCheck(json({...payload,checksum:'0'.repeat(64)}))
  return {...payload,checksum:await digest(payload)}
 }

@@ -1,15 +1,15 @@
-# AndCode v1.7.0 — Phase 4.1 Curriculum Expansion
+# AndCode v1.8.0 — Phase 4.2 Curriculum Expansion
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
-This milestone builds on v1.6.0 and adds 9 original author-checked lessons and 45 original questions, reaching 12 pilot lessons and 60 questions (Subject A 7/35, Subject B 5/25). The original 3 lessons and 15 questions remain unchanged as stored snapshots. The full plan remains 28 modules, 181 lessons, and 1,000 original practice items. Independent reviewer approval and learner trial remain pending; no independently released curriculum or full official mock exams have been added.
+This milestone builds on v1.7.0 and adds 12 original author-checked lessons and 60 original questions, reaching 24 pilot lessons and 120 questions (Subject A 14/70, Subject B 10/50). All previous 12 lessons and 60 questions remain unchanged as stored snapshots. The full plan remains 28 modules, 181 lessons, and 1,000 original practice items. Independent reviewer approval and learner trial remain pending; no independently released curriculum or full official mock exams have been added.
 
 ## Update the existing hosted app (no local installation)
 
 1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the expanded catalog, feedback helper, tests/fixtures, package files and docs.
-2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary.
+2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary. Export a full study backup before updating if possible.
 3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
-4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.7.0.
+4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.8.0.
 
 No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. The build does not add cloud services or fees; provider quotas and billing rules remain those of your existing account.
 
@@ -31,11 +31,11 @@ If a developer already has Node installed, use npm ci, npm test, npm run build a
 - docs — milestone audit and future scope
 - dist — static production build (publish only to a properly configured root HTTPS origin)
 
-The package uses React, TypeScript, Vite, React Router, Tailwind CSS, Dexie, Zod, Workbox and Lucide. Dependencies are locked in package-lock.json. No Firebase SDK, account, paid API, arbitrary code runner, textbook, actual exam paper is bundled; the twelve clearly labelled original author-checked pilot drafts are included. Do not copy config/credentials from Andō.
+The package uses React, TypeScript, Vite, React Router, Tailwind CSS, Dexie, Zod, Workbox and Lucide. Dependencies are locked in package-lock.json. No Firebase SDK, account, paid API, arbitrary code runner, textbook, actual exam paper is bundled; the twenty-four clearly labelled original author-checked pilot drafts are included. Do not copy config/credentials from Andō.
 
 ## Curriculum navigation
 
-Learn opens with modules containing authored pilot lessons first; toggle “Show modules with available lessons only” off to browse the full plan. Modules list available lessons first and show read counts. Home, Progress and Practice derive counts from the installed catalog. Practice supports the expanded 60-item pool and topic/difficulty filters; timed mini-test presets remain short pilot practice. Historical version 0.2.0 records are byte-equivalent as structured snapshots; their feedback is rendered with letter-free correct reasoning and option explanations so shuffled choices do not conflict with legacy author labels.
+Learn opens with modules containing authored pilot lessons first; toggle “Show modules with available lessons only” off to browse the full plan. Modules list available lessons first and show read counts. Home, Progress and Practice derive counts from the installed catalog. Practice supports the expanded 120-item pool and topic/difficulty filters, with a maximum of 100 questions in one practice or review session; timed mini-test presets remain short pilot practice. All Phase 4.1 records are byte-equivalent as structured snapshots; legacy 0.2.0 feedback is rendered with letter-free correct reasoning and option explanations so shuffled choices do not conflict with legacy author labels.
 
 ## Local storage and data safety
 
@@ -68,4 +68,4 @@ The E2E suite starts a production preview and uses Chromium. If a compatible loc
 
 ## Next
 
-Complete independent subject-matter review and learner trials of the 12 lessons and 60 items before released scoring or declaring the MVP content gate passed. Next: staged curriculum expansion, prioritizing remaining core technology and strategy, arrays and applied algorithms, and the wider security scenario bank. Full Subject A/B/combined mocks and verified official past-paper import remain gated on sufficient reviewed content and source verification. Advanced Lab expansions (truth tables, sorting, stacks/queues, trees/graphs, subnetting), configurable intervals, mastery and sync remain later milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.
+Complete independent subject-matter review and learner trials of the 24 lessons and 120 items before released scoring or declaring the MVP content gate passed. Next: staged curriculum expansion, prioritizing remaining core technology, management and strategy, applied algorithms and security scenarios. Full Subject A/B/combined mocks and verified official past-paper import remain gated on sufficient reviewed content and source verification. Advanced Lab expansions (truth tables, sorting, stacks/queues, trees/graphs, subnetting), configurable intervals, mastery and sync remain later milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.
