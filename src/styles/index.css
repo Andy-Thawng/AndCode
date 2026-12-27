@@ -196,3 +196,32 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;text-align:right;overflow-wrap
 @media(max-width:359px){.main{padding:17px 12px 20px}.topbar{padding:8px 12px}.goal-card{padding:15px}.goal-ring{width:87px;height:87px}.goal-ring span{font-size:9px}.hero-button{padding:9px 10px;font-size:12px}.goal-numbers strong{font-size:42px}.review-card .feature-icon{width:37px;height:37px}.review-card .text-link{font-size:12px}.tab-item{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 :root[data-reduce-motion="true"] *, :root[data-reduce-motion="true"] *::before,:root[data-reduce-motion="true"] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+/* Phase 3.2 content navigation and reader; palette semantic tokens remain authoritative. */
+.lesson-list{display:grid;gap:6px}
+.lesson-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 12px;border:1px solid var(--line);border-radius:12px;min-height:60px}
+.lesson-row:hover{background:var(--soft);border-color:var(--control-line)}
+.lesson-row>div{min-width:0;flex:1;display:grid;gap:4px}
+.lesson-row strong{font-weight:650;line-height:1.35}
+.lesson-row-end{display:flex;align-items:center;gap:8px;flex:none;color:var(--accent)}
+.lesson-row-end .status-tag{white-space:nowrap}
+.search-result{display:block;margin:6px 0 8px 16px;color:var(--accent);font-size:14px;padding:12px;min-height:44px;border-left:2px solid var(--line)}
+.reader-panel{width:100%;max-width:880px;align-self:center;gap:14px}
+.reader-panel p,.content-blocks p{font-size:16px;color:var(--ink);line-height:1.65;overflow-wrap:anywhere}
+.content-blocks{display:grid;gap:12px;min-width:0}
+.lesson-bullets{padding-left:23px;list-style:disc;display:grid;gap:7px;line-height:1.55}
+.lesson-code{padding:15px;background:var(--raised);border:1px solid var(--line);border-radius:10px;overflow:auto;max-width:100%;font:14px/1.6 ui-monospace,monospace;color:var(--ink)}
+.lesson-table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px}
+.lesson-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+.lesson-table th,.lesson-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;min-width:72px}
+.lesson-table thead th{background:var(--raised)}
+.lesson-table tbody th{font-weight:600}
+.preview-question{display:grid;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.preview-question fieldset{min-width:0;border:0;padding:0;display:grid;gap:12px}
+.preview-question legend{font-weight:700;margin-bottom:10px}
+.choice-list{display:grid;gap:8px}
+.choice-row{display:flex;align-items:flex-start;gap:11px;min-height:44px;border:1px solid var(--control-line);border-radius:10px;padding:12px;cursor:pointer;font-weight:500;line-height:1.5}
+.choice-row input{margin-top:4px;flex:none;accent-color:var(--brand);width:18px;height:18px}
+.choice-row.chosen{background:var(--soft);border:2px solid var(--focus);padding:11px}
+.lesson-feedback{display:grid;gap:8px;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:14px}
+.lesson-feedback p{font-size:14px}
+@media(max-width:599px){.lesson-row{align-items:flex-start;padding:12px 9px;gap:6px}.lesson-row-end{flex-direction:column;align-items:flex-end;gap:4px}.lesson-row-end .status-tag{font-size:10px;padding:5px 6px}.lesson-row strong{font-size:14px}.lesson-row p{font-size:12px}.reader-panel p,.content-blocks p{font-size:15px}}

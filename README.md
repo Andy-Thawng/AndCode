@@ -1,35 +1,27 @@
-# AndCode v1.0.0 — Phase 3.1 Foundation
+# AndCode v1.1.0 — Phase 3.2 Content Engine
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
-This is the first runnable foundation, not the complete ITPEC FE learning product. The Phase 0–2 documents guide this implementation. There are zero released lessons and questions. The planned 28 modules / 181 lessons / 1,000 original questions are not available content, and all scores are empty. Three pilot lessons in the Phase 0.2 document are unapproved and intentionally not shipped.
+This milestone adds the complete planned catalog (28 modules, 181 lesson entries), a versioned content pack, a validated lesson renderer and three author-checked pilot previews with 15 original questions. The other 178 lessons are planning entries, not finished learning material. Zero lessons and questions are released for scored study pending independent review.
 
-## Run locally (Windows / Lenovo / VS Code)
+## Update the existing hosted app (no local installation)
 
-Use a supported Node.js version (Node 22.13.1 or newer recommended; the release was built with Node 24.24.0). From the extracted project folder containing package.json:
+1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include the new src/content files, changed source, tests, package files and docs.
+2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary.
+3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
+4. If the previous PWA remains open, look in Settings for an update and apply it when ready. Reload; About AndCode should report 1.1.0.
 
-```powershell
-npm ci
-npm run dev
-```
+No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. The build does not add cloud services or fees; provider quotas and billing rules remain those of your existing account.
 
-Open the local URL printed by Vite (normally http://localhost:5173). Dev mode is for coding; the service worker is disabled in dev.
+## Optional developer commands
 
-For the built, installable PWA shell and offline testing:
-
-```powershell
-npm run build
-npm run preview
-```
-
-Open http://localhost:4173 in Chromium/Chrome/Edge. Visit Settings and wait for Offline shell: Ready. You can then disconnect the network in DevTools, reload, and test local settings. There is a precompiled dist/ directory included; npm run preview serves it if dependencies are installed and you have not rebuilt.
-
-The browser may provide an install button. On iPhone use Safari > Share > Add to Home Screen **after HTTPS hosting is configured**. A laptop LAN HTTP address is not normally a secure origin; do not assume PWA features work over plain HTTP on a phone. localhost is a browser secure-context exception.
+If a developer already has Node installed, use npm ci, npm test, npm run build and npm run preview. The user does not need these locally; GitHub Actions performs the build and tests online.
 
 ## Project structure
 
 - src/components — shared shell, navigation, accessible UI components
-- src/pages — eight route screens, functional Settings and catalog-track navigation
+- src/pages — eight top-level route screens plus module/lesson routes and pilot reader
+- src/content — versioned JSON content pack, strict Zod schemas and validated repository
 - src/domain — typed planning metadata, preferences and study-day logic
 - src/storage — Dexie database, profile repository, runtime validation, transactional settings backup
 - src/pwa — connectivity, installation and service-worker state with explicit apply-update
@@ -39,21 +31,7 @@ The browser may provide an install button. On iPhone use Safari > Share > Add to
 - docs — milestone audit and future scope
 - dist — static production build (publish only to a properly configured root HTTPS origin)
 
-The package uses React, TypeScript, Vite, React Router, Tailwind CSS, Dexie, Zod, Workbox and Lucide. Dependencies are locked in package-lock.json. No Firebase SDK, account, paid API, arbitrary code runner, textbook, actual exam paper or draft question is bundled. Do not copy config/credentials from Andō.
-
-## Hosting (not performed)
-
-Root deployment is designed for Firebase Hosting with SPA rewrites in firebase.json. Create a separate project if you decide to deploy AndCode. Review quotas and hosting requirements before deployment. With Firebase CLI installed, sign in and explicitly select the new project, then build and deploy hosting only:
-
-```text
-firebase login
-firebase use --add
-npm ci
-npm run build
-firebase deploy --only hosting
-```
-
-Do not select Andō's project. The repo has no project alias or credentials. Static shell files are not private even if learner records stay local. GitHub Pages repo subpaths are not configured in this version; switching hosts requires base-path and routing changes. No live publishing has been done.
+The package uses React, TypeScript, Vite, React Router, Tailwind CSS, Dexie, Zod, Workbox and Lucide. Dependencies are locked in package-lock.json. No Firebase SDK, account, paid API, arbitrary code runner, textbook, actual exam paper is bundled; the three clearly labelled original pilot drafts are included. Do not copy config/credentials from Andō.
 
 ## Local storage and data safety
 
@@ -61,7 +39,7 @@ IndexedDB database andcode-local, schema v1, stores one personal profile, stable
 
 Export/import is deliberately foundation-specific, format and schema version 1, settings only. A SHA-256 checksum detects accidental changes, not malicious authenticity or encryption. Import validates structure, checks size and checksum, shows preview, requires Replace settings, and rejects stale revisions. Download completion is controlled by browser; timestamp records a download request, not proof of a file saved. Do not edit the backup JSON by hand. Future full study backup formats need version-aware migration.
 
-Only compiled app shell resources are precached. First online preload and storage availability are required; local data may be evicted or cleared. No background-sync dependency. Apply update is an explicit action. Safe in-progress learning-session update handling must be added before content sessions exist. Browser install and storage persistence are browser-controlled.
+The production app shell and bundled catalog/pilot content are precached. First online preload and storage availability are required; local data may be evicted or cleared. No background-sync dependency. Apply update is an explicit action. Pilot answers, hints and reader state are ephemeral and reset on reload/navigation; saved assessed sessions and safe in-progress update handling are later milestones. Browser install and storage persistence are browser-controlled.
 
 ## Theme behaviour
 
@@ -80,4 +58,4 @@ The E2E suite starts a production preview and uses Chromium. If a compatible loc
 
 ## Next
 
-Phase 3.2: versioned content manifest, approved content schemas, catalog module/lesson/reader and integrity validation. Do not release author-checked pilot drafts until independent validation gates are met. Learning, Practice, Review, Lab, Exam and mastery engines will follow in planned milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.
+Complete independent review of the pilot previews before releasing them. Phase 3.3 will integrate scored learning and practice workflows according to the planning documents. Learning, Practice, Review, Lab, Exam and mastery engines will follow in planned milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.

@@ -4,12 +4,13 @@ import { PwaProvider } from './pwa/PwaContext'
 import { Shell } from './components/Shell'
 import { Home } from './pages/Home'
 import { Learn,Practice,Review,Exams,Progress,Lab } from './pages/Learning'
+import { ModulePage, LessonPage } from './pages/Content'
 import { Settings } from './pages/Settings'
 import { Panel, EmptyState } from './components/UI'
 import { Compass } from 'lucide-react'
 export default function App(){
  return <ProfileProvider><PwaProvider><BrowserRouter><Shell><Routes>
-  <Route path="/" element={<Home/>}/><Route path="/learn" element={<Learn/>}/><Route path="/practice" element={<Practice/>}/><Route path="/review" element={<Review/>}/><Route path="/exams" element={<Exams/>}/><Route path="/lab" element={<Lab/>}/><Route path="/progress" element={<Progress/>}/><Route path="/settings" element={<Settings/>}/>
+  <Route path="/" element={<Home/>}/><Route path="/learn" element={<Learn/>}/><Route path="/learn/module/:moduleId" element={<ModulePage/>}/><Route path="/learn/lesson/:lessonId" element={<LessonPage/>}/><Route path="/practice" element={<Practice/>}/><Route path="/review" element={<Review/>}/><Route path="/exams" element={<Exams/>}/><Route path="/lab" element={<Lab/>}/><Route path="/progress" element={<Progress/>}/><Route path="/settings" element={<Settings/>}/>
   <Route path="*" element={<Panel><EmptyState icon={Compass} title="Page not found" description="This page is unavailable." action={<Link className="button primary" to="/">Return home</Link>}/></Panel>}/>
  </Routes></Shell></BrowserRouter></PwaProvider></ProfileProvider>
 }

@@ -30,7 +30,7 @@ export function Home(){
   </div>
   <SectionHeading title="Quick access"/>
   <div className="quick-grid">{actions.map(a=><Link className="quick-card" key={a.to} to={a.to}><a.icon size={21}/><div><strong>{a.title}</strong><span>{a.description}</span></div><ArrowRight size={17} className="quick-arrow"/></Link>)}</div>
-  <Panel className="foundation-panel"><div className="feature-icon"><ShieldCheck size={22}/></div><div><h2>Curriculum preparation</h2><p>{planned.lessons} lessons are planned. No lessons have been released yet; learning content will be added after validation.</p></div><Link className="text-link" to="/learn">View plan <ArrowRight size={16}/></Link></Panel>
+  <Panel className="foundation-panel"><div className="feature-icon"><ShieldCheck size={22}/></div><div><h2>Curriculum and pilot previews</h2><p>{planned.lessons} lessons are planned. Three pilot lessons are available to preview. Released learning content is pending independent review.</p></div><Link className="text-link" to="/learn">Browse lessons <ArrowRight size={16}/></Link></Panel>
   {days!==null&&<Panel className="foundation-panel"><CalendarDays size={24}/><div><h2>Exam date</h2><p>{days>0?days+' days remaining':days===0?'Exam day':'Exam date has passed'}</p></div><TextLink to="/settings">Edit date</TextLink></Panel>}
  </>
 }

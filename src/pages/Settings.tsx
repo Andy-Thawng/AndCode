@@ -95,7 +95,7 @@ export function Settings(){
   <p className="storage-info">{storageInfo}</p><p className="helper-text">Clearing site data or browser eviction can remove local records. Back up your settings regularly.</p>
   <div className="button-row"><button className="button secondary" onClick={()=>void requestPersistence()}>Request persistent storage</button><button aria-label="Refresh storage status" className="icon-button" onClick={()=>void inspectStorage()}><RefreshCw size={18}/></button></div>
   <div className="divider"/>
-  <h3>Settings backup</h3><p className="helper-text">Foundation backups contain settings only. No curriculum or learning history exists yet.</p>
+  <h3>Settings backup</h3><p className="helper-text">Foundation backups contain settings only. Pilot previews do not create learning history.</p>
   <p className="helper-text">Last export requested: {lastExport?new Date(lastExport).toLocaleString('en-GB',{timeZone:'Asia/Yangon'}):'Never'}</p>
   <div className="button-row"><button className="button primary" disabled={busy} onClick={()=>void exportSettings()}><Download size={18}/> Export JSON</button>
   <button className="button secondary" disabled={busy} onClick={()=>fileRef.current?.click()}><Upload size={18}/> Import JSON</button>
@@ -109,6 +109,6 @@ export function Settings(){
   {pwa.installSupported&&!pwa.standalone?<button className="button primary" onClick={()=>void pwa.install()}>Install AndCode</button>:!pwa.standalone&&<p className="helper-text">On iPhone, open in Safari, tap Share, then Add to Home Screen. On desktop, use the browser install option if offered.</p>}
   <p className="helper-text">First load needs internet. Offline readiness means the foundation shell is cached; future content will have its own download status.</p>
  </Panel>
- <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.0.0 · Foundation (Phase 3.1)</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">Cloud synchronization will be added in a later phase.</p></Panel>
+ <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.1.0 · Content Engine (Phase 3.2)</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">Cloud synchronization will be added in a later phase.</p></Panel>
  </>
 }

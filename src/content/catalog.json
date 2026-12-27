@@ -1,0 +1,2765 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "andcode-1.1.0-pilot",
+  "sources": [
+    {
+      "id": "R02",
+      "title": "ITPEC outline effective April 2024",
+      "url": "https://itpec.org/about/Outline_of_ITPEC_Common_Examination-fromApril2024.pdf",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "R03",
+      "title": "IPA FE English syllabus v4.0, 2016",
+      "url": "https://www.ipa.go.jp/en/it-examinations/nph2g600000007uh-att/000009637.pdf",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "R04",
+      "title": "IPA FE Japanese syllabus v1.9.2",
+      "url": "https://www.ipa.go.jp/shiken/syllabus/dbu78f0000005ve1-att/syllabus_fe_ver1_9_2.pdf",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "R05",
+      "title": "ITPEC Subject B sample (2023-05-15)",
+      "url": "https://www.itpec.org/about/FE-B-SampleQuestions.pdf",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S01",
+      "title": "Harvard CS50x",
+      "url": "https://cs50.harvard.edu/x/",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S02",
+      "title": "OpenDSA",
+      "url": "https://opendsa.org/",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S03",
+      "title": "Cisco Networking Basics",
+      "url": "https://www.netacad.com/courses/networking-basics/how-routers-work?courseLang=en-US",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S04",
+      "title": "Cisco Introduction to Cybersecurity",
+      "url": "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S05",
+      "title": "PostgreSQL tutorial",
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S06",
+      "title": "NIST glossary",
+      "url": "https://csrc.nist.gov/glossary",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S07",
+      "title": "OpenStax business statistics",
+      "url": "https://openstax.org/books/introductory-business-statistics/pages/preface",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S08",
+      "title": "OpenStax business",
+      "url": "https://openstax.org/books/introduction-business/pages/preface",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S09",
+      "title": "OpenStax management",
+      "url": "https://openstax.org/books/principles-management/pages/preface",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    },
+    {
+      "id": "S10",
+      "title": "OpenStax managerial accounting",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/preface",
+      "rights": "Reference only; original explanations, no reproduction of source questions or textbook material."
+    }
+  ],
+  "modules": [
+    {
+      "id": "A01",
+      "title": "Mathematics and information theory",
+      "subject": "A",
+      "track": "technology",
+      "scope": "2–7",
+      "prerequisites": "None",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S07"
+      ],
+      "lessons": [
+        {
+          "id": "A01.01",
+          "title": "Number systems",
+          "difficulty": "F",
+          "objective": "Convert values between decimal, binary, octal and hexadecimal including binary fractions."
+        },
+        {
+          "id": "A01.02",
+          "title": "Signed and fixed-point numbers",
+          "difficulty": "F",
+          "objective": "Decode sign, complement, fixed-point and representable ranges."
+        },
+        {
+          "id": "A01.03",
+          "title": "Floating-point precision",
+          "difficulty": "I",
+          "objective": "Interpret exponent and significand; identify rounding, overflow and cancellation."
+        },
+        {
+          "id": "A01.04",
+          "title": "Arithmetic and bit shifts",
+          "difficulty": "I",
+          "objective": "Calculate binary arithmetic, shifts and BCD representations."
+        },
+        {
+          "id": "A01.05",
+          "title": "Sets and Boolean algebra",
+          "difficulty": "F",
+          "objective": "Evaluate set operations, truth tables and De Morgan transformations."
+        },
+        {
+          "id": "A01.06",
+          "title": "Combinatorics and probability",
+          "difficulty": "I",
+          "objective": "Calculate permutations, combinations, conditional probability and expected values."
+        },
+        {
+          "id": "A01.07",
+          "title": "Statistics and numerical methods",
+          "difficulty": "I",
+          "objective": "Calculate descriptive statistics, interpret distributions and follow an approximate numerical calculation."
+        },
+        {
+          "id": "A01.08",
+          "title": "Information representation",
+          "difficulty": "I",
+          "objective": "Distinguish character encoding, entropy, compression and error-detection codes."
+        },
+        {
+          "id": "A01.09",
+          "title": "Signal and communication theory",
+          "difficulty": "I",
+          "objective": "Relate frequency, sampling, modulation, bandwidth and transmission rate."
+        },
+        {
+          "id": "A01.10",
+          "title": "Measurement and control",
+          "difficulty": "I",
+          "objective": "Distinguish open/closed loop, feedback, sensors, and basic control behavior."
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "title": "Algorithms and language concepts",
+      "subject": "A",
+      "track": "technology",
+      "scope": "8–19",
+      "prerequisites": "A01 basic logic; B02 for pseudocode",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S01",
+        "S02"
+      ],
+      "lessons": [
+        {
+          "id": "A02.01",
+          "title": "Algorithm representations",
+          "difficulty": "F",
+          "objective": "Read flowcharts and trace steps for a given input."
+        },
+        {
+          "id": "A02.02",
+          "title": "Data structures and abstract types",
+          "difficulty": "F",
+          "objective": "Select arrays, lists, stacks, queues, trees or graphs for a stated need."
+        },
+        {
+          "id": "A02.03",
+          "title": "Search and sort families",
+          "difficulty": "I",
+          "objective": "Compare linear/binary search and common sorting methods by properties."
+        },
+        {
+          "id": "A02.04",
+          "title": "Complexity and scalability",
+          "difficulty": "I",
+          "objective": "Compare time and space growth from operation counts and Big-O notation."
+        },
+        {
+          "id": "A02.05",
+          "title": "Programming paradigms",
+          "difficulty": "F",
+          "objective": "Distinguish procedural, structured, object-oriented and functional concepts."
+        },
+        {
+          "id": "A02.06",
+          "title": "Language and translation concepts",
+          "difficulty": "F",
+          "objective": "Distinguish source, object, machine code, compilers, interpreters and assemblers."
+        },
+        {
+          "id": "A02.07",
+          "title": "Markup and other languages",
+          "difficulty": "F",
+          "objective": "Recognize HTML, XML, query and specification languages by purpose."
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "Computer architecture",
+      "subject": "A",
+      "track": "technology",
+      "scope": "20–25",
+      "prerequisites": "A01",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S01"
+      ],
+      "lessons": [
+        {
+          "id": "A03.01",
+          "title": "CPU and instruction cycle",
+          "difficulty": "F",
+          "objective": "Identify CPU components and explain fetch, decode and execute."
+        },
+        {
+          "id": "A03.02",
+          "title": "CPU performance",
+          "difficulty": "I",
+          "objective": "Calculate execution time using clock rate, CPI and instruction count; identify pipelining effects."
+        },
+        {
+          "id": "A03.03",
+          "title": "Memory hierarchy",
+          "difficulty": "F",
+          "objective": "Compare registers, cache, RAM, ROM and secondary storage."
+        },
+        {
+          "id": "A03.04",
+          "title": "Cache and memory performance",
+          "difficulty": "I",
+          "objective": "Compute hit ratios and mean access times; distinguish allocation and locality."
+        },
+        {
+          "id": "A03.05",
+          "title": "Buses and interfaces",
+          "difficulty": "F",
+          "objective": "Compare buses, serial/parallel interfaces, DMA and interrupts."
+        },
+        {
+          "id": "A03.06",
+          "title": "Storage and input/output",
+          "difficulty": "I",
+          "objective": "Compare disk, SSD and peripherals; compute capacity and transfer time."
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "title": "System architecture and evaluation",
+      "subject": "A",
+      "track": "technology",
+      "scope": "26–28",
+      "prerequisites": "A03",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S01"
+      ],
+      "lessons": [
+        {
+          "id": "A04.01",
+          "title": "System configurations",
+          "difficulty": "F",
+          "objective": "Distinguish centralized, client-server, distributed and peer-to-peer designs."
+        },
+        {
+          "id": "A04.02",
+          "title": "Virtualization and cloud",
+          "difficulty": "F",
+          "objective": "Compare virtual machines, containers and cloud service models."
+        },
+        {
+          "id": "A04.03",
+          "title": "Redundancy and RAID",
+          "difficulty": "I",
+          "objective": "Identify redundancy trade-offs and usable capacity for common RAID types."
+        },
+        {
+          "id": "A04.04",
+          "title": "Performance indicators",
+          "difficulty": "I",
+          "objective": "Calculate throughput, response time and utilization; identify bottlenecks."
+        },
+        {
+          "id": "A04.05",
+          "title": "Reliability and availability",
+          "difficulty": "I",
+          "objective": "Calculate MTBF/MTTR availability and independent series/parallel reliability."
+        },
+        {
+          "id": "A04.06",
+          "title": "System sizing and cost",
+          "difficulty": "I",
+          "objective": "Compare capacity, scalability and lifecycle cost using a scenario."
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "title": "System software",
+      "subject": "A",
+      "track": "technology",
+      "scope": "29–34",
+      "prerequisites": "A03",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S01"
+      ],
+      "lessons": [
+        {
+          "id": "A05.01",
+          "title": "Operating system roles",
+          "difficulty": "F",
+          "objective": "Explain kernel, processes, system calls and resource management."
+        },
+        {
+          "id": "A05.02",
+          "title": "Processes, threads and scheduling",
+          "difficulty": "I",
+          "objective": "Trace scheduling timelines and compute relevant waiting/turnaround times."
+        },
+        {
+          "id": "A05.03",
+          "title": "Concurrency and deadlocks",
+          "difficulty": "I",
+          "objective": "Identify race conditions, mutual exclusion and deadlock conditions."
+        },
+        {
+          "id": "A05.04",
+          "title": "Memory management",
+          "difficulty": "I",
+          "objective": "Compare paging, segmentation, virtual memory, page faults and replacement."
+        },
+        {
+          "id": "A05.05",
+          "title": "File and storage systems",
+          "difficulty": "F",
+          "objective": "Explain directories, file permissions, allocation and access methods."
+        },
+        {
+          "id": "A05.06",
+          "title": "Middleware and runtime",
+          "difficulty": "F",
+          "objective": "Distinguish middleware, runtime, message broker and application server roles."
+        },
+        {
+          "id": "A05.07",
+          "title": "Development tools and open source",
+          "difficulty": "F",
+          "objective": "Identify IDE, debugger, build tool, libraries, and OSS license concepts."
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "title": "Hardware and embedded systems",
+      "subject": "A",
+      "track": "technology",
+      "scope": "35",
+      "prerequisites": "A01,A03",
+      "sourceIds": [
+        "R03",
+        "R04"
+      ],
+      "lessons": [
+        {
+          "id": "A06.01",
+          "title": "Logic gates and circuits",
+          "difficulty": "F",
+          "objective": "Evaluate simple combinational circuits and identify NAND, NOR and XOR."
+        },
+        {
+          "id": "A06.02",
+          "title": "Sequential circuits",
+          "difficulty": "I",
+          "objective": "Trace flip-flop and register state changes from a timing diagram."
+        },
+        {
+          "id": "A06.03",
+          "title": "Embedded devices",
+          "difficulty": "F",
+          "objective": "Identify microcontrollers, sensors, actuators and real-time constraints."
+        },
+        {
+          "id": "A06.04",
+          "title": "Hardware selection and power",
+          "difficulty": "I",
+          "objective": "Compare components by performance, energy use, constraints and reliability."
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "title": "Human–computer interaction",
+      "subject": "A",
+      "track": "technology",
+      "scope": "36–37",
+      "prerequisites": "None",
+      "sourceIds": [
+        "R03",
+        "R04"
+      ],
+      "lessons": [
+        {
+          "id": "A07.01",
+          "title": "Interaction and interface styles",
+          "difficulty": "F",
+          "objective": "Distinguish common input methods, GUI, accessibility and interaction models."
+        },
+        {
+          "id": "A07.02",
+          "title": "Usability and human factors",
+          "difficulty": "F",
+          "objective": "Identify usability defects and select suitable design improvements."
+        },
+        {
+          "id": "A07.03",
+          "title": "Interface evaluation and accessibility",
+          "difficulty": "I",
+          "objective": "Match evaluation methods and accessibility techniques to user needs."
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "title": "Multimedia",
+      "subject": "A",
+      "track": "technology",
+      "scope": "38–39",
+      "prerequisites": "A01",
+      "sourceIds": [
+        "R03",
+        "R04"
+      ],
+      "lessons": [
+        {
+          "id": "A08.01",
+          "title": "Digital image and color",
+          "difficulty": "F",
+          "objective": "Calculate pixel count, color depth and uncompressed image size."
+        },
+        {
+          "id": "A08.02",
+          "title": "Audio and video data",
+          "difficulty": "I",
+          "objective": "Calculate sampling-based data size and compare frame rate/bitrate trade-offs."
+        },
+        {
+          "id": "A08.03",
+          "title": "Compression formats",
+          "difficulty": "F",
+          "objective": "Distinguish lossless/lossy compression and common file/media formats."
+        },
+        {
+          "id": "A08.04",
+          "title": "Graphics and multimedia applications",
+          "difficulty": "I",
+          "objective": "Distinguish raster/vector, rendering, and media delivery applications."
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "title": "Databases",
+      "subject": "A",
+      "track": "technology",
+      "scope": "40–44",
+      "prerequisites": "A01 basic sets",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S05"
+      ],
+      "lessons": [
+        {
+          "id": "A09.01",
+          "title": "Database models and DBMS",
+          "difficulty": "F",
+          "objective": "Compare relational, hierarchical, document and other data models."
+        },
+        {
+          "id": "A09.02",
+          "title": "Tables, keys and relationships",
+          "difficulty": "F",
+          "objective": "Identify primary/foreign keys and cardinality from a data model."
+        },
+        {
+          "id": "A09.03",
+          "title": "ER diagrams and constraints",
+          "difficulty": "I",
+          "objective": "Translate requirements to entities, attributes, keys and integrity rules."
+        },
+        {
+          "id": "A09.04",
+          "title": "Normalization",
+          "difficulty": "I",
+          "objective": "Find update anomalies and convert a relation through 1NF, 2NF and 3NF."
+        },
+        {
+          "id": "A09.05",
+          "title": "Relational algebra",
+          "difficulty": "I",
+          "objective": "Evaluate selection, projection, joins and set operations on small relations."
+        },
+        {
+          "id": "A09.06",
+          "title": "SQL selection and grouping",
+          "difficulty": "I",
+          "objective": "Predict output of SELECT, WHERE, GROUP BY, HAVING and aggregation."
+        },
+        {
+          "id": "A09.07",
+          "title": "SQL joins and subqueries",
+          "difficulty": "I",
+          "objective": "Predict joins, NULL behavior and nested query results."
+        },
+        {
+          "id": "A09.08",
+          "title": "SQL modification and views",
+          "difficulty": "I",
+          "objective": "Select correct insert/update/delete operations and view behavior."
+        },
+        {
+          "id": "A09.09",
+          "title": "Transactions and concurrency",
+          "difficulty": "I",
+          "objective": "Explain ACID; identify locking/isolation and deadlock scenarios."
+        },
+        {
+          "id": "A09.10",
+          "title": "Indexes and recovery",
+          "difficulty": "I",
+          "objective": "Select index, backup, log and recovery approaches for a given workload."
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "Networking",
+      "subject": "A",
+      "track": "technology",
+      "scope": "45–50",
+      "prerequisites": "A01,A03",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S03"
+      ],
+      "lessons": [
+        {
+          "id": "A10.01",
+          "title": "Network types and topologies",
+          "difficulty": "F",
+          "objective": "Classify LAN/WAN, wired/wireless and common topologies."
+        },
+        {
+          "id": "A10.02",
+          "title": "OSI and TCP/IP",
+          "difficulty": "F",
+          "objective": "Assign networking functions and protocols to appropriate layers."
+        },
+        {
+          "id": "A10.03",
+          "title": "Media, data link and Ethernet",
+          "difficulty": "F",
+          "objective": "Compare media, frames, MAC addressing and switch operation."
+        },
+        {
+          "id": "A10.04",
+          "title": "Transmission calculations",
+          "difficulty": "I",
+          "objective": "Compute data transfer time, bandwidth, efficiency and latency."
+        },
+        {
+          "id": "A10.05",
+          "title": "IPv4 and IPv6",
+          "difficulty": "F",
+          "objective": "Identify address structure, public/private addressing and IPv6 concepts."
+        },
+        {
+          "id": "A10.06",
+          "title": "Subnetting and CIDR",
+          "difficulty": "I",
+          "objective": "Determine network, broadcast, host range and subnet size for IPv4."
+        },
+        {
+          "id": "A10.07",
+          "title": "Routing and switching",
+          "difficulty": "I",
+          "objective": "Trace network paths and explain routing table, VLAN and NAT behavior."
+        },
+        {
+          "id": "A10.08",
+          "title": "Transport protocols",
+          "difficulty": "F",
+          "objective": "Compare TCP, UDP, port numbers and reliability mechanisms."
+        },
+        {
+          "id": "A10.09",
+          "title": "Network services",
+          "difficulty": "F",
+          "objective": "Explain DNS, DHCP, HTTP(S), SMTP and related application protocols."
+        },
+        {
+          "id": "A10.10",
+          "title": "Wireless and network operations",
+          "difficulty": "I",
+          "objective": "Compare wireless security concepts, monitoring, SNMP and troubleshooting."
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "Information security foundations",
+      "subject": "A",
+      "track": "technology",
+      "scope": "51–58",
+      "prerequisites": "A09,A10",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S04",
+        "S06"
+      ],
+      "lessons": [
+        {
+          "id": "A11.01",
+          "title": "Security objectives and assets",
+          "difficulty": "F",
+          "objective": "Classify confidentiality, integrity and availability effects."
+        },
+        {
+          "id": "A11.02",
+          "title": "Threats and vulnerabilities",
+          "difficulty": "F",
+          "objective": "Recognize malware, phishing, social engineering and common attack categories."
+        },
+        {
+          "id": "A11.03",
+          "title": "Risk management and ISMS",
+          "difficulty": "I",
+          "objective": "Assess qualitative risk, select treatments and identify policy/PDCA elements."
+        },
+        {
+          "id": "A11.04",
+          "title": "Authentication and authorization",
+          "difficulty": "F",
+          "objective": "Compare passwords, MFA, certificates, access models and least privilege."
+        },
+        {
+          "id": "A11.05",
+          "title": "Cryptography fundamentals",
+          "difficulty": "I",
+          "objective": "Select symmetric or asymmetric encryption for stated requirements."
+        },
+        {
+          "id": "A11.06",
+          "title": "Hashes and signatures",
+          "difficulty": "I",
+          "objective": "Differentiate hash, MAC, digital signature, PKI and certificate roles."
+        },
+        {
+          "id": "A11.07",
+          "title": "Network and endpoint defenses",
+          "difficulty": "I",
+          "objective": "Choose firewall, IDS/IPS, segmentation, VPN and endpoint controls."
+        },
+        {
+          "id": "A11.08",
+          "title": "Secure applications",
+          "difficulty": "I",
+          "objective": "Recognize injection, XSS, CSRF and suitable conceptual prevention."
+        },
+        {
+          "id": "A11.09",
+          "title": "Operational security and resilience",
+          "difficulty": "I",
+          "objective": "Select patching, monitoring, incident response, backups and recovery controls."
+        },
+        {
+          "id": "A11.10",
+          "title": "Security standards and evaluation",
+          "difficulty": "F",
+          "objective": "Distinguish security evaluation, assurance, governance and relevant standard roles."
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "title": "Systems development and testing",
+      "subject": "A",
+      "track": "technology",
+      "scope": "59–74",
+      "prerequisites": "A02,A07,A09",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S01"
+      ],
+      "lessons": [
+        {
+          "id": "A12.01",
+          "title": "Requirements engineering",
+          "difficulty": "F",
+          "objective": "Distinguish stakeholder, functional and non-functional requirements."
+        },
+        {
+          "id": "A12.02",
+          "title": "System architecture design",
+          "difficulty": "I",
+          "objective": "Match architectural patterns, interfaces and quality attributes to requirements."
+        },
+        {
+          "id": "A12.03",
+          "title": "Software modeling",
+          "difficulty": "I",
+          "objective": "Interpret UML, data flow and state diagrams."
+        },
+        {
+          "id": "A12.04",
+          "title": "Modular and detailed design",
+          "difficulty": "I",
+          "objective": "Evaluate cohesion, coupling, interfaces and design responsibilities."
+        },
+        {
+          "id": "A12.05",
+          "title": "Construction and code quality",
+          "difficulty": "I",
+          "objective": "Select implementation, review and debugging practices for maintainable code."
+        },
+        {
+          "id": "A12.06",
+          "title": "Test design techniques",
+          "difficulty": "I",
+          "objective": "Derive boundary, equivalence, decision-table and coverage-based test cases."
+        },
+        {
+          "id": "A12.07",
+          "title": "Integration and system tests",
+          "difficulty": "I",
+          "objective": "Distinguish unit, integration, system, regression and performance testing."
+        },
+        {
+          "id": "A12.08",
+          "title": "Installation and acceptance",
+          "difficulty": "F",
+          "objective": "Choose deployment, migration, acceptance and transition approaches."
+        },
+        {
+          "id": "A12.09",
+          "title": "Maintenance and retirement",
+          "difficulty": "F",
+          "objective": "Distinguish corrective, adaptive, perfective and preventive maintenance and retirement."
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "title": "Software development management",
+      "subject": "A",
+      "track": "technology",
+      "scope": "75–79",
+      "prerequisites": "A12",
+      "sourceIds": [
+        "R03",
+        "R04"
+      ],
+      "lessons": [
+        {
+          "id": "A13.01",
+          "title": "Development lifecycle models",
+          "difficulty": "F",
+          "objective": "Compare waterfall, iterative, spiral and prototyping approaches."
+        },
+        {
+          "id": "A13.02",
+          "title": "Agile and iterative delivery",
+          "difficulty": "F",
+          "objective": "Explain incremental delivery, backlog, review and feedback practices."
+        },
+        {
+          "id": "A13.03",
+          "title": "Development environment and intellectual property",
+          "difficulty": "I",
+          "objective": "Select appropriate tooling, reuse rules and license safeguards."
+        },
+        {
+          "id": "A13.04",
+          "title": "Configuration and change control",
+          "difficulty": "I",
+          "objective": "Trace versioning, baselines, change requests and release approvals."
+        },
+        {
+          "id": "A13.05",
+          "title": "Quality, automation and process improvement",
+          "difficulty": "I",
+          "objective": "Distinguish process metrics, reviews, automation and continuous improvement techniques."
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "title": "Project management",
+      "subject": "A",
+      "track": "management",
+      "scope": "80–87",
+      "prerequisites": "None",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S09"
+      ],
+      "lessons": [
+        {
+          "id": "A14.01",
+          "title": "Project organization and integration",
+          "difficulty": "F",
+          "objective": "Distinguish projects and operations; identify governance and stakeholders."
+        },
+        {
+          "id": "A14.02",
+          "title": "Scope and WBS",
+          "difficulty": "I",
+          "objective": "Break work into deliverables and identify scope change impacts."
+        },
+        {
+          "id": "A14.03",
+          "title": "Schedule and critical path",
+          "difficulty": "I",
+          "objective": "Compute network dependencies, duration, float and critical path."
+        },
+        {
+          "id": "A14.04",
+          "title": "Resources and estimates",
+          "difficulty": "I",
+          "objective": "Calculate effort or duration from resource assumptions."
+        },
+        {
+          "id": "A14.05",
+          "title": "Cost and earned value",
+          "difficulty": "I",
+          "objective": "Compute cost/schedule variance and performance indices."
+        },
+        {
+          "id": "A14.06",
+          "title": "Project risk and quality",
+          "difficulty": "I",
+          "objective": "Choose risk responses, quality assurance/control and measurement."
+        },
+        {
+          "id": "A14.07",
+          "title": "Procurement and communications",
+          "difficulty": "F",
+          "objective": "Distinguish contract, procurement, reporting and stakeholder communication approaches."
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "title": "IT service management",
+      "subject": "A",
+      "track": "management",
+      "scope": "88–93",
+      "prerequisites": "A04,A11",
+      "sourceIds": [
+        "R03",
+        "R04"
+      ],
+      "lessons": [
+        {
+          "id": "A15.01",
+          "title": "Service management and SLA",
+          "difficulty": "F",
+          "objective": "Distinguish service, SLA, metrics and service value."
+        },
+        {
+          "id": "A15.02",
+          "title": "Service design and transition",
+          "difficulty": "F",
+          "objective": "Select release, change and configuration practices for service introduction."
+        },
+        {
+          "id": "A15.03",
+          "title": "Incident and problem management",
+          "difficulty": "I",
+          "objective": "Classify issues and choose restoration versus root-cause actions."
+        },
+        {
+          "id": "A15.04",
+          "title": "Capacity, availability and continuity",
+          "difficulty": "I",
+          "objective": "Choose monitoring, resilience and recovery plans based on service targets."
+        },
+        {
+          "id": "A15.05",
+          "title": "Operations and facilities",
+          "difficulty": "F",
+          "objective": "Explain service desk, job operations, power, cooling and physical protection."
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "title": "System audit and internal control",
+      "subject": "A",
+      "track": "management",
+      "scope": "94–96",
+      "prerequisites": "A11,A15",
+      "sourceIds": [
+        "R03",
+        "R04"
+      ],
+      "lessons": [
+        {
+          "id": "A16.01",
+          "title": "Audit purpose and independence",
+          "difficulty": "F",
+          "objective": "Distinguish audit objectives, responsibilities and independence."
+        },
+        {
+          "id": "A16.02",
+          "title": "Audit evidence and procedures",
+          "difficulty": "I",
+          "objective": "Select appropriate evidence, checks, documentation and follow-up."
+        },
+        {
+          "id": "A16.03",
+          "title": "Internal controls",
+          "difficulty": "I",
+          "objective": "Classify preventive/detective/corrective and general/application controls, including role separation."
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "title": "Information systems strategy",
+      "subject": "A",
+      "track": "strategy",
+      "scope": "97–102",
+      "prerequisites": "None",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S08"
+      ],
+      "lessons": [
+        {
+          "id": "A17.01",
+          "title": "IT and business alignment",
+          "difficulty": "F",
+          "objective": "Identify links between business objectives and information systems choices."
+        },
+        {
+          "id": "A17.02",
+          "title": "Business process modeling",
+          "difficulty": "I",
+          "objective": "Interpret workflow diagrams and identify bottlenecks or improvement opportunities."
+        },
+        {
+          "id": "A17.03",
+          "title": "Enterprise architecture and solutions",
+          "difficulty": "F",
+          "objective": "Distinguish architecture viewpoints, shared platforms and solution services."
+        },
+        {
+          "id": "A17.04",
+          "title": "System adoption and evaluation",
+          "difficulty": "I",
+          "objective": "Select KPIs, benefits measurement and adoption actions."
+        }
+      ]
+    },
+    {
+      "id": "A18",
+      "title": "Systems planning and procurement",
+      "subject": "A",
+      "track": "strategy",
+      "scope": "103–105",
+      "prerequisites": "A17",
+      "sourceIds": [
+        "R03",
+        "R04"
+      ],
+      "lessons": [
+        {
+          "id": "A18.01",
+          "title": "Systems planning and feasibility",
+          "difficulty": "F",
+          "objective": "Compare technical, operational, economic and schedule feasibility."
+        },
+        {
+          "id": "A18.02",
+          "title": "Business requirements definition",
+          "difficulty": "I",
+          "objective": "Translate business needs into initial scope, constraints and required capabilities."
+        },
+        {
+          "id": "A18.03",
+          "title": "Procurement and vendor selection",
+          "difficulty": "F",
+          "objective": "Distinguish RFI/RFP, proposal assessment and selection criteria."
+        },
+        {
+          "id": "A18.04",
+          "title": "Investment evaluation",
+          "difficulty": "I",
+          "objective": "Compare alternatives using quantified benefits, costs and simple payback."
+        }
+      ]
+    },
+    {
+      "id": "A19",
+      "title": "Business strategy",
+      "subject": "A",
+      "track": "strategy",
+      "scope": "106–109",
+      "prerequisites": "None",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S08",
+        "S09"
+      ],
+      "lessons": [
+        {
+          "id": "A19.01",
+          "title": "Competitive strategy",
+          "difficulty": "F",
+          "objective": "Interpret SWOT, PEST and competitive positioning tools."
+        },
+        {
+          "id": "A19.02",
+          "title": "Portfolio and growth choices",
+          "difficulty": "I",
+          "objective": "Identify product-market growth and portfolio analysis choices."
+        },
+        {
+          "id": "A19.03",
+          "title": "Marketing",
+          "difficulty": "F",
+          "objective": "Classify segmentation, targeting, positioning and marketing mix."
+        },
+        {
+          "id": "A19.04",
+          "title": "Business goals and evaluation",
+          "difficulty": "I",
+          "objective": "Connect strategic objectives, KPIs and balanced scorecard perspectives."
+        },
+        {
+          "id": "A19.05",
+          "title": "Business management systems",
+          "difficulty": "F",
+          "objective": "Explain knowledge management, organizational performance and business planning tools."
+        }
+      ]
+    },
+    {
+      "id": "A20",
+      "title": "Technology strategy",
+      "subject": "A",
+      "track": "strategy",
+      "scope": "110–111",
+      "prerequisites": "A19",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S08"
+      ],
+      "lessons": [
+        {
+          "id": "A20.01",
+          "title": "Innovation and R&D",
+          "difficulty": "F",
+          "objective": "Distinguish technology research, development and commercialization."
+        },
+        {
+          "id": "A20.02",
+          "title": "Technology roadmaps",
+          "difficulty": "I",
+          "objective": "Sequence technology investments, dependencies and milestones."
+        },
+        {
+          "id": "A20.03",
+          "title": "Technology planning and evaluation",
+          "difficulty": "I",
+          "objective": "Compare make/buy, feasibility, maturity and lifecycle considerations."
+        }
+      ]
+    },
+    {
+      "id": "A21",
+      "title": "Business and industrial applications",
+      "subject": "A",
+      "track": "strategy",
+      "scope": "112–116",
+      "prerequisites": "A17",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S08"
+      ],
+      "lessons": [
+        {
+          "id": "A21.01",
+          "title": "Enterprise systems",
+          "difficulty": "F",
+          "objective": "Match ERP, CRM, SCM and related systems to business use cases."
+        },
+        {
+          "id": "A21.02",
+          "title": "Engineering and manufacturing systems",
+          "difficulty": "F",
+          "objective": "Differentiate CAD/CAM, production planning and industrial information systems."
+        },
+        {
+          "id": "A21.03",
+          "title": "E-business",
+          "difficulty": "F",
+          "objective": "Distinguish electronic commerce types, transactions and business models."
+        },
+        {
+          "id": "A21.04",
+          "title": "Consumer and industrial devices",
+          "difficulty": "F",
+          "objective": "Recognize embedded/IoT roles in appliances, industrial automation and services."
+        }
+      ]
+    },
+    {
+      "id": "A22",
+      "title": "Corporate activities and finance",
+      "subject": "A",
+      "track": "strategy",
+      "scope": "117–122",
+      "prerequisites": "A01 basic mathematics",
+      "sourceIds": [
+        "R03",
+        "R04",
+        "S07",
+        "S10"
+      ],
+      "lessons": [
+        {
+          "id": "A22.01",
+          "title": "Organization and management",
+          "difficulty": "F",
+          "objective": "Distinguish structures, roles, decision-making and governance."
+        },
+        {
+          "id": "A22.02",
+          "title": "Operations research",
+          "difficulty": "I",
+          "objective": "Interpret optimization, inventory and basic queueing models."
+        },
+        {
+          "id": "A22.03",
+          "title": "Industrial engineering and quality tools",
+          "difficulty": "I",
+          "objective": "Interpret Pareto charts, control charts, work analysis and improvement measures."
+        },
+        {
+          "id": "A22.04",
+          "title": "Business data analysis",
+          "difficulty": "I",
+          "objective": "Read tables and trend charts; compute ratios and evaluate decisions."
+        },
+        {
+          "id": "A22.05",
+          "title": "Accounting basics",
+          "difficulty": "F",
+          "objective": "Classify assets, liabilities, equity, revenue and expenses in financial statements."
+        },
+        {
+          "id": "A22.06",
+          "title": "Costs, margins and break-even",
+          "difficulty": "I",
+          "objective": "Calculate fixed/variable costs, contribution and break-even quantity."
+        },
+        {
+          "id": "A22.07",
+          "title": "Financial evaluation",
+          "difficulty": "I",
+          "objective": "Compute ROI, simple ratios, depreciation and discounted cash flow in illustrative scenarios."
+        }
+      ]
+    },
+    {
+      "id": "A23",
+      "title": "Legal affairs, ethics and standards",
+      "subject": "A",
+      "track": "strategy",
+      "scope": "123–131",
+      "prerequisites": "A11",
+      "sourceIds": [
+        "R03",
+        "R04"
+      ],
+      "lessons": [
+        {
+          "id": "A23.01",
+          "title": "Intellectual property",
+          "difficulty": "F",
+          "objective": "Distinguish copyright, patents, trademarks, trade secrets and licenses."
+        },
+        {
+          "id": "A23.02",
+          "title": "Privacy and security obligations",
+          "difficulty": "F",
+          "objective": "Identify consent, data protection, confidentiality and responsible handling in generic scenarios."
+        },
+        {
+          "id": "A23.03",
+          "title": "Employment, transactions and contracts",
+          "difficulty": "F",
+          "objective": "Distinguish essential contract, outsourcing and employment compliance concepts."
+        },
+        {
+          "id": "A23.04",
+          "title": "Ethics and professional conduct",
+          "difficulty": "F",
+          "objective": "Identify conflicts of interest, responsible disclosure and ethical choices."
+        },
+        {
+          "id": "A23.05",
+          "title": "Standards and compliance",
+          "difficulty": "F",
+          "objective": "Distinguish relevant standard bodies, standardization, certification and audit concepts."
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "title": "Program comprehension, testing and debugging",
+      "subject": "B",
+      "track": "applied",
+      "scope": "R02 group 1",
+      "prerequisites": "B02",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S01"
+      ],
+      "lessons": [
+        {
+          "id": "B01.01",
+          "title": "Reading program specifications",
+          "difficulty": "F",
+          "objective": "Extract inputs, outputs, constraints and required behavior."
+        },
+        {
+          "id": "B01.02",
+          "title": "Trace tables",
+          "difficulty": "I",
+          "objective": "Track variables and outputs step-by-step for a complete program."
+        },
+        {
+          "id": "B01.03",
+          "title": "Fill missing statements",
+          "difficulty": "I",
+          "objective": "Select a valid statement or condition satisfying a specification."
+        },
+        {
+          "id": "B01.04",
+          "title": "Boundary and edge-case reasoning",
+          "difficulty": "I",
+          "objective": "Identify counterexamples using empty, single-element and limit inputs."
+        },
+        {
+          "id": "B01.05",
+          "title": "Debugging logic",
+          "difficulty": "I",
+          "objective": "Locate off-by-one, nontermination and incorrect updates and propose a correction."
+        },
+        {
+          "id": "B01.06",
+          "title": "Multi-step program scenarios",
+          "difficulty": "A",
+          "objective": "Follow nested procedures and changing data; select a defensible result under time constraints."
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "title": "Official pseudocode essentials",
+      "subject": "B",
+      "track": "applied",
+      "scope": "R02 group 2; R05 pp2–3",
+      "prerequisites": "A01 basic logic; none for first lesson",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S01"
+      ],
+      "lessons": [
+        {
+          "id": "B02.01",
+          "title": "Notation and assignment",
+          "difficulty": "F",
+          "objective": "Read typed variables and assignment in ITPEC notation without treating it as equality."
+        },
+        {
+          "id": "B02.02",
+          "title": "Arithmetic and precedence",
+          "difficulty": "F",
+          "objective": "Evaluate arithmetic, remainder, comparison and logical expressions using the stated precedence."
+        },
+        {
+          "id": "B02.03",
+          "title": "Selection",
+          "difficulty": "F",
+          "objective": "Trace if, elseif and else branches."
+        },
+        {
+          "id": "B02.04",
+          "title": "Iteration",
+          "difficulty": "F",
+          "objective": "Trace for, while and post-test loops including termination conditions."
+        },
+        {
+          "id": "B02.05",
+          "title": "Counters, accumulators and nested loops",
+          "difficulty": "I",
+          "objective": "Trace loop counters and totals; identify number of iterations."
+        },
+        {
+          "id": "B02.06",
+          "title": "Arrays and indexing",
+          "difficulty": "F",
+          "objective": "Read, update and count array elements using the index convention specified in the question."
+        },
+        {
+          "id": "B02.07",
+          "title": "Two-dimensional and nested arrays",
+          "difficulty": "I",
+          "objective": "Trace row/column and jagged-array access."
+        },
+        {
+          "id": "B02.08",
+          "title": "Procedures and functions",
+          "difficulty": "F",
+          "objective": "Distinguish arguments, return types, procedure calls and output."
+        },
+        {
+          "id": "B02.09",
+          "title": "References, objects and undefined values",
+          "difficulty": "I",
+          "objective": "Trace member access, reference updates and undefined states where specified."
+        },
+        {
+          "id": "B02.10",
+          "title": "Mixed pseudocode fluency",
+          "difficulty": "I",
+          "objective": "Predict output combining branching, loops, arrays and function calls."
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "title": "Algorithms and data structures",
+      "subject": "B",
+      "track": "applied",
+      "scope": "R02 group 3",
+      "prerequisites": "B02,B01,A02 concepts",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S02"
+      ],
+      "lessons": [
+        {
+          "id": "B03.01",
+          "title": "Recursion and call stacks",
+          "difficulty": "I",
+          "objective": "Trace recursive calls, base cases and return values."
+        },
+        {
+          "id": "B03.02",
+          "title": "Linear search",
+          "difficulty": "I",
+          "objective": "Trace search steps and handle unsuccessful matches."
+        },
+        {
+          "id": "B03.03",
+          "title": "Binary search",
+          "difficulty": "I",
+          "objective": "Trace bounds/midpoint changes and detect termination defects."
+        },
+        {
+          "id": "B03.04",
+          "title": "Simple sorting",
+          "difficulty": "I",
+          "objective": "Trace selection, insertion and bubble sorts."
+        },
+        {
+          "id": "B03.05",
+          "title": "Efficient sorting and merging",
+          "difficulty": "A",
+          "objective": "Trace merge, quick, heap or bin/counting-style operations and check assumptions."
+        },
+        {
+          "id": "B03.06",
+          "title": "Stacks",
+          "difficulty": "I",
+          "objective": "Trace push/pop and stack-based processing."
+        },
+        {
+          "id": "B03.07",
+          "title": "Queues and priority queues",
+          "difficulty": "I",
+          "objective": "Trace enqueue/dequeue and priority rules."
+        },
+        {
+          "id": "B03.08",
+          "title": "Linked lists",
+          "difficulty": "I",
+          "objective": "Trace traversal, insertion and deletion of nodes."
+        },
+        {
+          "id": "B03.09",
+          "title": "Tree representations and traversal",
+          "difficulty": "I",
+          "objective": "Follow tree navigation, traversal order and recursive visits."
+        },
+        {
+          "id": "B03.10",
+          "title": "Graphs and graph traversal",
+          "difficulty": "A",
+          "objective": "Trace breadth/depth traversals and basic path algorithms."
+        },
+        {
+          "id": "B03.11",
+          "title": "String and array transformations",
+          "difficulty": "A",
+          "objective": "Trace matching, similarity, aggregation and array updates."
+        },
+        {
+          "id": "B03.12",
+          "title": "Algorithm selection and mixed practice",
+          "difficulty": "A",
+          "objective": "Compare algorithm correctness, complexity and trade-offs from a scenario."
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "title": "Mathematical, data and AI applications",
+      "subject": "B",
+      "track": "applied",
+      "scope": "R02 group 4",
+      "prerequisites": "A01,B02,B01,B03 trees",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S07"
+      ],
+      "lessons": [
+        {
+          "id": "B04.01",
+          "title": "Mathematical formulas in programs",
+          "difficulty": "I",
+          "objective": "Trace arithmetic functions, powers and geometry computations."
+        },
+        {
+          "id": "B04.02",
+          "title": "Integer algorithms",
+          "difficulty": "I",
+          "objective": "Trace divisibility, GCD and repeated arithmetic approaches."
+        },
+        {
+          "id": "B04.03",
+          "title": "Bitwise algorithms",
+          "difficulty": "I",
+          "objective": "Trace masks, shifts and bit transformations when operators are specified."
+        },
+        {
+          "id": "B04.04",
+          "title": "Data summarization",
+          "difficulty": "I",
+          "objective": "Trace totals, averages, ranks and descriptive statistics."
+        },
+        {
+          "id": "B04.05",
+          "title": "AI search and decision trees",
+          "difficulty": "A",
+          "objective": "Evaluate simple state-tree decisions and minimax-style rules given in a problem."
+        },
+        {
+          "id": "B04.06",
+          "title": "Character encoding algorithms",
+          "difficulty": "A",
+          "objective": "Trace code point to byte transformations from stated encoding rules."
+        },
+        {
+          "id": "B04.07",
+          "title": "Mixed data scenarios",
+          "difficulty": "A",
+          "objective": "Derive output from data-science or AI-style pseudocode without assuming specialized APIs."
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "title": "Applied information security",
+      "subject": "B",
+      "track": "applied",
+      "scope": "R02 group 5",
+      "prerequisites": "A11,A10,A15 recommended",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S04",
+        "S06"
+      ],
+      "lessons": [
+        {
+          "id": "B05.01",
+          "title": "Physical and environmental security",
+          "difficulty": "I",
+          "objective": "Choose access, facility and environmental safeguards for a scenario."
+        },
+        {
+          "id": "B05.02",
+          "title": "Shared responsibilities and vulnerabilities",
+          "difficulty": "I",
+          "objective": "Map cloud/outsourcing responsibilities and vulnerability remediation to actors."
+        },
+        {
+          "id": "B05.03",
+          "title": "Endpoint and malware protection",
+          "difficulty": "I",
+          "objective": "Select remote work, phishing and device security measures against risks."
+        },
+        {
+          "id": "B05.04",
+          "title": "User roles and access management",
+          "difficulty": "I",
+          "objective": "Derive a least-privilege role/permission matrix from requirements."
+        },
+        {
+          "id": "B05.05",
+          "title": "Logging, supervision and separation of duties",
+          "difficulty": "I",
+          "objective": "Choose independent checking, log review and approval controls."
+        },
+        {
+          "id": "B05.06",
+          "title": "Backup and disaster recovery",
+          "difficulty": "I",
+          "objective": "Select restore, backup and recovery actions given RPO/RTO requirements."
+        },
+        {
+          "id": "B05.07",
+          "title": "Secure information transfer",
+          "difficulty": "I",
+          "objective": "Choose authentication, encryption and integrity protection for a communication scenario."
+        },
+        {
+          "id": "B05.08",
+          "title": "Integrated security case studies",
+          "difficulty": "A",
+          "objective": "Evaluate scenario evidence and choose controls that address explicit constraints."
+        }
+      ]
+    }
+  ],
+  "pilots": [
+    {
+      "id": "A01.01",
+      "title": "Number systems",
+      "version": "0.2.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 0.2 author checked; independent review pending",
+      "sourceIds": [
+        "R03"
+      ],
+      "scope": "R03 printed p2; discrete mathematics/radix.",
+      "minutes": [
+        20,
+        30
+      ],
+      "prerequisites": "Basic addition, multiplication, division and simple fractions",
+      "objectives": [
+        {
+          "id": "M1",
+          "text": "Convert whole numbers among bases 2, 8, 10 and 16."
+        },
+        {
+          "id": "M2",
+          "text": "Evaluate binary fractions."
+        },
+        {
+          "id": "M3",
+          "text": "Use grouping with appropriate padding for binary, octal and hexadecimal."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concept",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A base (radix) determines the available digits and positional weights. The base 10 we use in daily life uses 0–9; base 2 uses 0–1; base 8 uses 0–7; base 16 uses 0–9 and A–F (values 10–15). A digit in position k has weight base^k. Positions to the right of a radix point have negative exponents. Subscripts indicate base; they are not digits. A bit is one binary digit. In common 8-bit byte notation, a byte can be represented by two hexadecimal digits. Signed values and finite precision are later lessons."
+            }
+          ]
+        },
+        {
+          "title": "Worked example 1 — Binary to decimal",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Convert (101101)₂. Each column is one bit:"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Weight",
+                "32",
+                "16",
+                "8",
+                "4",
+                "2",
+                "1"
+              ],
+              "rows": [
+                [
+                  "Bit",
+                  "1",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                [
+                  "Contribution",
+                  "32",
+                  "0",
+                  "8",
+                  "4",
+                  "0",
+                  "1"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Sum = 32 + 8 + 4 + 1 = 45. Therefore (101101)₂ = (45)₁₀."
+            }
+          ]
+        },
+        {
+          "title": "Worked example 2 — Decimal to binary and other bases",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Convert (26)₁₀ using repeated division by 2:"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Dividend",
+                "Quotient",
+                "Remainder"
+              ],
+              "rows": [
+                [
+                  "26",
+                  "13",
+                  "0"
+                ],
+                [
+                  "13",
+                  "6",
+                  "1"
+                ],
+                [
+                  "6",
+                  "3",
+                  "0"
+                ],
+                [
+                  "3",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "1"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Read remainders bottom to top: 11010₂. For octal, group from the right in threes (011 010) → 32₈. For hex, group from the right in fours (0001 1010) → 1A₁₆. Verify: 3×8+2 = 1×16+10 = 26. For integer conversions from decimal directly to base 8 or 16, divide repeatedly by the target base; interpret remainders as digits."
+            }
+          ]
+        },
+        {
+          "title": "Worked example 3 — Binary fractions",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "(10.101)₂ = 1×2¹ + 0×2⁰ + 1×2⁻¹ + 0×2⁻² + 1×2⁻³ = 2 + 0.5 + 0.125 = 2.625₁₀. To convert a finite decimal fraction such as 0.375 to binary, repeatedly double the fractional remainder, taking the integer parts: 0.75 → 0; 1.5 → 1 (remainder 0.5); 1.0 → 1 (remainder 0). Result .011₂. Some decimal fractions are not finite in binary; representation/rounding will be covered separately."
+            },
+            {
+              "type": "text",
+              "text": "Common errors: reading integer division remainders top-to-bottom; grouping a whole number from the left instead of the right; treating A as 1 or as a decimal digit; interpreting .101₂ as 0.101₁₀. For fractions, grouping begins at the radix point and pads to the right, if needed."
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "M-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "Convert 110111₂ to hexadecimal."
+          }
+        ],
+        "hints": [
+          "group in four bits from the right.",
+          "left-pad with two zeros."
+        ],
+        "solution": "0011 0111 → 37₁₆, or 3×16+7 = 55 = 32+16+4+2+1."
+      },
+      "summary": "read positional weights; divide by target base for integers, multiply by base for fractions; group bits from point using 3 for octal or 4 for hexadecimal. Next: A01.02 signed and fixed-point numbers.",
+      "questions": [
+        {
+          "id": "A01.01-Q01",
+          "lessonId": "A01.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "M1"
+          ],
+          "duration": "45–60 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Convert 10110₂ to decimal."
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.01-Q01-A",
+              "text": "18",
+              "explanation": "Omits the 4 contribution."
+            },
+            {
+              "id": "A01.01-Q01-B",
+              "text": "22",
+              "explanation": "16 + 4 + 2 = 22."
+            },
+            {
+              "id": "A01.01-Q01-C",
+              "text": "26",
+              "explanation": "Adds an absent 8 while omitting 4."
+            },
+            {
+              "id": "A01.01-Q01-D",
+              "text": "11",
+              "explanation": "Drops the trailing zero, a right shift."
+            }
+          ],
+          "correctOptionId": "A01.01-Q01-B",
+          "rationale": "16+4+2=22. A omits the 4; C adds an absent 8 while missing the 4; D is the result of dropping the trailing zero (right shift). Recheck positional weights.",
+          "sourceIds": [
+            "R03"
+          ]
+        },
+        {
+          "id": "A01.01-Q02",
+          "lessonId": "A01.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "M1"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which binary representation equals 19₁₀?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.01-Q02-A",
+              "text": "10011",
+              "explanation": "16 + 2 + 1 = 19."
+            },
+            {
+              "id": "A01.01-Q02-B",
+              "text": "11001",
+              "explanation": "Equals 25, the reversed digits of 10011."
+            },
+            {
+              "id": "A01.01-Q02-C",
+              "text": "10101",
+              "explanation": "Equals 21; uses the 4 instead of 2."
+            },
+            {
+              "id": "A01.01-Q02-D",
+              "text": "10001",
+              "explanation": "Equals 17; omits 2."
+            }
+          ],
+          "correctOptionId": "A01.01-Q02-A",
+          "rationale": "16+2+1=19. B=25 (reversed digits of the answer); C=21 (uses the 4 instead of 2); D=17 (omits 2).",
+          "sourceIds": [
+            "R03"
+          ]
+        },
+        {
+          "id": "A01.01-Q03",
+          "lessonId": "A01.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "M3"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Convert 1110101₂ to hexadecimal."
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.01-Q03-A",
+              "text": "57",
+              "explanation": "Reverses the hexadecimal digits."
+            },
+            {
+              "id": "A01.01-Q03-B",
+              "text": "7A",
+              "explanation": "The second group is 5, not 10."
+            },
+            {
+              "id": "A01.01-Q03-C",
+              "text": "75",
+              "explanation": "Pad to 0111 0101, yielding 7 and 5."
+            },
+            {
+              "id": "A01.01-Q03-D",
+              "text": "E5",
+              "explanation": "The first group is 7, not 14."
+            }
+          ],
+          "correctOptionId": "A01.01-Q03-C",
+          "rationale": "Pad to 0111 0101, then 7 and 5. A reverses the digit order; B gives the second group as 10 rather than 5; D treats the first digit as 14 instead of 7.",
+          "sourceIds": [
+            "R03"
+          ]
+        },
+        {
+          "id": "A01.01-Q04",
+          "lessonId": "A01.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "M2"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is 101.011₂ in decimal?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.01-Q04-A",
+              "text": "5.125",
+              "explanation": "Ignores the quarter."
+            },
+            {
+              "id": "A01.01-Q04-B",
+              "text": "5.011",
+              "explanation": "Interprets binary fractional digits as decimal."
+            },
+            {
+              "id": "A01.01-Q04-C",
+              "text": "5.75",
+              "explanation": "Incorrectly uses half and quarter weights."
+            },
+            {
+              "id": "A01.01-Q04-D",
+              "text": "5.375",
+              "explanation": "5 + 1/4 + 1/8 = 5.375."
+            }
+          ],
+          "correctOptionId": "A01.01-Q04-D",
+          "rationale": "Integer part 5, fraction 0×1/2 + 1×1/4 + 1×1/8 = 0.375. A ignores the quarter; B reads the fractional digits as if they were decimal; C incorrectly uses half and quarter weights.",
+          "sourceIds": [
+            "R03"
+          ]
+        },
+        {
+          "id": "A01.01-Q05",
+          "lessonId": "A01.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "M1",
+            "M3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Which octal representation equals 3B₁₆?"
+            }
+          ],
+          "options": [
+            {
+              "id": "A01.01-Q05-A",
+              "text": "73",
+              "explanation": "3B₁₆ = 59 = 7×8+3."
+            },
+            {
+              "id": "A01.01-Q05-B",
+              "text": "71",
+              "explanation": "71₈ = 57, missing 2."
+            },
+            {
+              "id": "A01.01-Q05-C",
+              "text": "67",
+              "explanation": "67₈ = 55, missing 4."
+            },
+            {
+              "id": "A01.01-Q05-D",
+              "text": "63",
+              "explanation": "63₈ = 51, missing 8."
+            }
+          ],
+          "correctOptionId": "A01.01-Q05-A",
+          "rationale": "3B₁₆ = 0011 1011₂; regroup as 000 111 011 → 73₈. B=57 (drops a value of 2); C=55 (drops 4); D=51 (drops 8). Decimal check: 3×16+11=59=7×8+3.",
+          "sourceIds": [
+            "R03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B02.01",
+      "title": "Notation and assignment",
+      "version": "0.2.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 0.2 author checked; independent review pending",
+      "sourceIds": [
+        "R02",
+        "R05"
+      ],
+      "scope": "R02 group 2; R05 pp2–3.",
+      "minutes": [
+        15,
+        25
+      ],
+      "prerequisites": "Basic arithmetic; no programming language required",
+      "objectives": [
+        {
+          "id": "P1",
+          "text": "Read declarations and assignment arrows."
+        },
+        {
+          "id": "P2",
+          "text": "Track each variable’s current value sequentially."
+        },
+        {
+          "id": "P3",
+          "text": "Use temporary storage and distinguish actual output from intended behavior."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concept",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A variable is a named location holding a value. A type indicates the kind of value, e.g. integer for whole numbers. In the official pseudocode notation an assignment arrow points toward the variable receiving the evaluated expression. It is an action, not an assertion of mathematical equality. Instructions here run top-to-bottom. Updating one variable does not update another integer variable that was previously assigned its value. For the simple integer programs shown, all variables are initialized before being read. The output instruction displays the stated value(s). We use comma-separated outputs when more than one value is requested. Later lessons cover precedence, branches, loops, arrays, and reference-type objects."
+            }
+          ]
+        },
+        {
+          "title": "Worked example 1 — Overwriting a value",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "integer: score ← 8\ninteger: bonus ← 3\nscore ← score + bonus\nbonus ← score + 2\noutput score, bonus"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "After statement",
+                "score",
+                "bonus"
+              ],
+              "rows": [
+                [
+                  "Initialize score",
+                  "8",
+                  "not declared"
+                ],
+                [
+                  "Initialize bonus",
+                  "8",
+                  "3"
+                ],
+                [
+                  "Update score",
+                  "11",
+                  "3"
+                ],
+                [
+                  "Update bonus",
+                  "11",
+                  "13"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Output: 11, 13. The old bonus was used to update score; the later bonus change is not retroactive."
+            }
+          ]
+        },
+        {
+          "title": "Worked example 2 — Swap using temporary storage",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "integer: left ← 9\ninteger: right ← 2\ninteger: saved ← left\nleft ← right\nright ← saved\noutput left, right"
+            },
+            {
+              "type": "text",
+              "text": "saved holds 9, left becomes 2, right receives 9. Output: 2, 9. Without saved, copying right into left would lose the original left value."
+            },
+            {
+              "type": "text",
+              "text": "Common mistakes: evaluating each statement with initial values only; interpreting an arrow as an equation; assuming a prior copy of an integer is a live alias; confusing the variable name and its value."
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "P-G1",
+        "prompt": [
+          {
+            "type": "code",
+            "text": "integer: a ← 4\ninteger: b ← a\na ← a + 3\nb ← b + 2\noutput a, b"
+          }
+        ],
+        "hints": [
+          "write a separate column for each variable.",
+          "b copies 4 before a changes."
+        ],
+        "solution": "a=7, b=6. Output 7, 6."
+      },
+      "summary": "trace assignments in order, evaluate the right-hand side using current values, keep independent columns for integer variables, and preserve overwritten values explicitly. Next: B02.02 arithmetic and precedence.",
+      "questions": [
+        {
+          "id": "B02.01-Q01",
+          "lessonId": "B02.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "P1",
+            "P2"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the output of the following pseudocode?"
+            },
+            {
+              "type": "code",
+              "text": "integer: n ← 6\nn ← n + 4\noutput n"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.01-Q01-A",
+              "text": "4",
+              "explanation": "Outputs only the increment."
+            },
+            {
+              "id": "B02.01-Q01-B",
+              "text": "6",
+              "explanation": "Ignores the assignment."
+            },
+            {
+              "id": "B02.01-Q01-C",
+              "text": "10",
+              "explanation": "n becomes 6 + 4 = 10."
+            },
+            {
+              "id": "B02.01-Q01-D",
+              "text": "24",
+              "explanation": "Multiplies instead of adding."
+            }
+          ],
+          "correctOptionId": "B02.01-Q01-C",
+          "rationale": "Read n=6 then update to 10. A uses only the increment; B ignores the assignment; D multiplies instead of adding.",
+          "sourceIds": [
+            "R02",
+            "R05"
+          ]
+        },
+        {
+          "id": "B02.01-Q02",
+          "lessonId": "B02.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "P2"
+          ],
+          "duration": "60–90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the output of the following pseudocode?"
+            },
+            {
+              "type": "code",
+              "text": "integer: p ← 12\ninteger: q ← p\np ← p - 5\noutput q"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.01-Q02-A",
+              "text": "7",
+              "explanation": "Confuses p (7) with q (12)."
+            },
+            {
+              "id": "B02.01-Q02-B",
+              "text": "12",
+              "explanation": "q copied 12 before p changed."
+            },
+            {
+              "id": "B02.01-Q02-C",
+              "text": "5",
+              "explanation": "Outputs only the subtraction amount."
+            },
+            {
+              "id": "B02.01-Q02-D",
+              "text": "17",
+              "explanation": "Adds 5 to the original value."
+            }
+          ],
+          "correctOptionId": "B02.01-Q02-B",
+          "rationale": "q copied 12; changing p to 7 does not alter q. A confuses p and q; C outputs only the subtraction amount; D incorrectly adds 5 to the starting value.",
+          "sourceIds": [
+            "R02",
+            "R05"
+          ]
+        },
+        {
+          "id": "B02.01-Q03",
+          "lessonId": "B02.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "P2"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the output of the following pseudocode?"
+            },
+            {
+              "type": "code",
+              "text": "integer: u ← 5\ninteger: v ← 2\nu ← u + v\nv ← u + v\noutput u, v"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.01-Q03-A",
+              "text": "7, 7",
+              "explanation": "Uses old u when updating v."
+            },
+            {
+              "id": "B02.01-Q03-B",
+              "text": "9, 7",
+              "explanation": "Reverses the output order."
+            },
+            {
+              "id": "B02.01-Q03-C",
+              "text": "5, 2",
+              "explanation": "Ignores both updates."
+            },
+            {
+              "id": "B02.01-Q03-D",
+              "text": "7, 9",
+              "explanation": "u becomes 7; v becomes 7+2=9."
+            }
+          ],
+          "correctOptionId": "B02.01-Q03-D",
+          "rationale": "u becomes 7, then v becomes 7+2=9. A uses the old u when updating v; B reverses output order; C ignores both updates.",
+          "sourceIds": [
+            "R02",
+            "R05"
+          ]
+        },
+        {
+          "id": "B02.01-Q04",
+          "lessonId": "B02.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "P3"
+          ],
+          "duration": "90–120 s",
+          "stem": [
+            {
+              "type": "code",
+              "text": "integer: red ← 14\ninteger: blue ← 3\ninteger: temp ← red\nred ← blue\nblue ← ______\noutput red, blue"
+            },
+            {
+              "type": "text",
+              "text": "Which expression fills the blank to swap the initial values?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.01-Q04-A",
+              "text": "temp",
+              "explanation": "temp retains 14, so the result is 3, 14."
+            },
+            {
+              "id": "B02.01-Q04-B",
+              "text": "blue",
+              "explanation": "blue currently equals 3."
+            },
+            {
+              "id": "B02.01-Q04-C",
+              "text": "red",
+              "explanation": "red currently equals 3."
+            },
+            {
+              "id": "B02.01-Q04-D",
+              "text": "red + blue",
+              "explanation": "red + blue currently equals 6."
+            }
+          ],
+          "correctOptionId": "B02.01-Q04-A",
+          "rationale": "temp=14; red and blue are both 3 before the last assignment. A produces 3,14. B leaves blue as 3; C copies red=3; D assigns 6. None of B–D restores 14.",
+          "sourceIds": [
+            "R02",
+            "R05"
+          ]
+        },
+        {
+          "id": "B02.01-Q05",
+          "lessonId": "B02.01",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I/stretch",
+          "objectiveIds": [
+            "P2",
+            "P3"
+          ],
+          "duration": "120–150 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "What is the output of the following pseudocode?"
+            },
+            {
+              "type": "code",
+              "text": "integer: x ← 6\ninteger: y ← 4\ninteger: old ← x\nx ← x + y\ny ← old - y\nold ← x + y\noutput old"
+            }
+          ],
+          "options": [
+            {
+              "id": "B02.01-Q05-A",
+              "text": "6",
+              "explanation": "Keeps old unchanged."
+            },
+            {
+              "id": "B02.01-Q05-B",
+              "text": "10",
+              "explanation": "Outputs x only."
+            },
+            {
+              "id": "B02.01-Q05-C",
+              "text": "8",
+              "explanation": "Uses original x plus final y."
+            },
+            {
+              "id": "B02.01-Q05-D",
+              "text": "12",
+              "explanation": "x=10; y=2; old=12."
+            },
+            {
+              "id": "B02.01-Q05-E",
+              "text": "16",
+              "explanation": "Adds original old to final x."
+            }
+          ],
+          "correctOptionId": "B02.01-Q05-D",
+          "rationale": "old=6 initially; x=10; y=6−4=2; old=10+2=12. A keeps old unchanged; B outputs x only; C uses original x plus final y; E adds original old to final x. A fifth option demonstrates variable answer-group size without requiring advanced syntax.",
+          "sourceIds": [
+            "R02",
+            "R05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B05.04",
+      "title": "User roles and access management",
+      "version": "0.2.0",
+      "status": "author-checked",
+      "origin": "original",
+      "authorReview": "Phase 0.2 author checked; independent review pending",
+      "sourceIds": [
+        "R02",
+        "R05",
+        "S06"
+      ],
+      "scope": "R02 group 5; NIST glossary; R05 scenario style.",
+      "minutes": [
+        25,
+        35
+      ],
+      "prerequisites": "A11.04 authentication and authorization; B05.01–03 recommended",
+      "objectives": [
+        {
+          "id": "S1",
+          "text": "Distinguish authentication, authorization and least privilege."
+        },
+        {
+          "id": "S2",
+          "text": "Derive a role-to-permission matrix from tasks."
+        },
+        {
+          "id": "S3",
+          "text": "Select controls for conflicting responsibilities and changed duties."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Core concepts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Authentication establishes the claimed identity; authorization determines what that identity is permitted to do. Least privilege limits access to the resources/actions needed for assigned duties. Role-based access control (RBAC) maps permissions to jobs and assigns people suitable roles. Separation of duties ensures conflicting operations need independent participants; simply logging an unauthorized activity does not prevent it. Deny by default means permissions not explicitly granted are unavailable. A change in job duties should trigger removal of permissions that are no longer needed. Audit logs provide evidence and support detection; they do not alone enforce authorization. NIST uses least privilege and separation of duty in these senses; ITPEC B scope includes user access management."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Procurement workflow (fictional)",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Requirements:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Requester may create and view their own draft purchase requests, but may not approve them.",
+                "Approver may view submitted requests and approve them; must not create requests or approve their own.",
+                "Payment clerk may view approved requests and record payment; may not change request details or approve.",
+                "Auditor may read all request/payment records and audit logs, but may not create, approve or pay.",
+                "Deny all unlisted actions; all roles are held by separate named users in this example."
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Permission",
+                "Requester",
+                "Approver",
+                "Payment clerk",
+                "Auditor"
+              ],
+              "rows": [
+                [
+                  "Create own draft",
+                  "Allow",
+                  "Deny",
+                  "Deny",
+                  "Deny"
+                ],
+                [
+                  "View draft records",
+                  "Allow (own only)",
+                  "Deny",
+                  "Deny",
+                  "Allow (all)"
+                ],
+                [
+                  "View submitted request for approval",
+                  "Deny",
+                  "Allow",
+                  "Deny",
+                  "Allow"
+                ],
+                [
+                  "Approve submitted request",
+                  "Deny",
+                  "Allow (not own)",
+                  "Deny",
+                  "Deny"
+                ],
+                [
+                  "View approved request",
+                  "Deny",
+                  "Deny",
+                  "Allow",
+                  "Allow"
+                ],
+                [
+                  "Record payment against approved request",
+                  "Deny",
+                  "Deny",
+                  "Allow",
+                  "Deny"
+                ],
+                [
+                  "View all request/payment records and logs",
+                  "Deny",
+                  "Deny",
+                  "Deny",
+                  "Allow"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Why this works: each role gets the actions and only the record scopes needed. Approver cannot create and requester cannot approve. Auditor is read-only. The organization must enforce these checks on the trusted system when actions are attempted, rather than merely hiding a UI control. Admin access is out of scope; not inferred from this table. Auditor's comprehensive read grant includes all request records (including drafts); the narrower view rows describe workflow-specific access."
+            }
+          ]
+        },
+        {
+          "title": "Worked example — Changed assignment",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A payment clerk becomes an auditor and no longer needs to record payment. The access process removes the payment role, assigns the auditor role, and verifies that payment recording is denied. Adding audit access while retaining payment rights would violate least privilege. Account authentication can stay intact, but authorization changes; review retained sessions/permissions according to policy."
+            },
+            {
+              "type": "text",
+              "text": "Common errors: treating MFA as an authorization rule; granting all roles to simplify work; assuming read-only audit means no need for record access; trusting client-only UI controls; keeping previous role grants after a transfer."
+            }
+          ]
+        }
+      ],
+      "guided": {
+        "id": "S-G1",
+        "prompt": [
+          {
+            "type": "text",
+            "text": "An employee enters inventory counts and another verifies them. The verifier should not edit counts, and the counter cannot verify."
+          }
+        ],
+        "hints": [
+          "two distinct actions;",
+          "give each role only its duties and keep review evidence."
+        ],
+        "solution": "Counter: enter/view assigned counts; verifier: read submitted counts and mark verification, no editing; neither has both actions, and the counter cannot mark verification. Log verification and unique identity; deny other grants."
+      },
+      "summary": "establish roles from tasks, scope access to needed records/actions, deny the remainder, separate incompatible responsibilities, update assignments when duties change. Next: B05.05 logging, supervision and separation of duties.",
+      "questions": [
+        {
+          "id": "B05.04-Q01",
+          "lessonId": "B05.04",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "F",
+          "objectiveIds": [
+            "S1"
+          ],
+          "duration": "90 s",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Staff member has signed in. The application must decide whether that member can approve a purchase request. What directly answers this decision?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.04-Q01-A",
+              "text": "Encryption of storage",
+              "explanation": "Protects confidentiality, not permission."
+            },
+            {
+              "id": "B05.04-Q01-B",
+              "text": "Authorization check",
+              "explanation": "Authorization checks requested actions against grants."
+            },
+            {
+              "id": "B05.04-Q01-C",
+              "text": "Backup retention",
+              "explanation": "Supports recovery, not action permission."
+            },
+            {
+              "id": "B05.04-Q01-D",
+              "text": "Authentication alone",
+              "explanation": "Authentication alone establishes identity, not approval permission."
+            }
+          ],
+          "correctOptionId": "B05.04-Q01-B",
+          "rationale": "Authorization checks the requested action against granted access. A protects storage confidentiality, not permission; C supports recovery; D proves identity but does not establish approval permission.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S06"
+          ]
+        },
+        {
+          "id": "B05.04-Q02",
+          "lessonId": "B05.04",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "S2"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "The procurement policy allows payment clerks to view approved requests and record payment, but prohibits editing or approving requests. A payment clerk asks for the ability to edit approved request quantities to match supplier invoices. Existing requirements must remain unchanged. Which response satisfies them?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.04-Q02-A",
+              "text": "Grant edit and approve permissions",
+              "explanation": "Grants two prohibited actions."
+            },
+            {
+              "id": "B05.04-Q02-B",
+              "text": "Grant edit access only",
+              "explanation": "Still grants prohibited edit access."
+            },
+            {
+              "id": "B05.04-Q02-C",
+              "text": "Grant auditor and payment roles together",
+              "explanation": "Adds unnecessary broad read rights and does not address authorized corrections."
+            },
+            {
+              "id": "B05.04-Q02-D",
+              "text": "Deny edit; use the request correction workflow or escalate to authorized staff",
+              "explanation": "Payment clerk can view approved requests and record payment, not edit."
+            }
+          ],
+          "correctOptionId": "B05.04-Q02-D",
+          "rationale": "Payment clerk may view approved requests and record payment without modifying the request. A grants two prohibited actions; B still grants prohibited edits; C gives unnecessary broad reading rights and does not address correction under policy.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S06"
+          ]
+        },
+        {
+          "id": "B05.04-Q03",
+          "lessonId": "B05.04",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "S2",
+            "S3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "Two different named employees must perform request submission and approval; no user may hold both roles, and an approval must refer to a submitted request. Which policy satisfies both rules?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.04-Q03-A",
+              "text": "Separate roles; reject conflicting assignments; verify submitted state at approval time",
+              "explanation": "Separate roles and enforce submitted state."
+            },
+            {
+              "id": "B05.04-Q03-B",
+              "text": "Give both roles to each employee but keep a log",
+              "explanation": "Logging does not prevent conflicting assignments."
+            },
+            {
+              "id": "B05.04-Q03-C",
+              "text": "Assign roles separately but allow approval of unsubmitted drafts",
+              "explanation": "Violates the submitted-state requirement."
+            },
+            {
+              "id": "B05.04-Q03-D",
+              "text": "Give approval to submitters with MFA",
+              "explanation": "MFA does not resolve conflicting duties."
+            }
+          ],
+          "correctOptionId": "B05.04-Q03-A",
+          "rationale": "It enforces separation as well as required workflow state. B violates the role conflict regardless of logging; C violates submitted-state requirement; D grants both duties; MFA does not solve the conflict.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S06"
+          ]
+        },
+        {
+          "id": "B05.04-Q04",
+          "lessonId": "B05.04",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "I",
+          "objectiveIds": [
+            "S3"
+          ],
+          "duration": "2–3 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A developer moves from application operations to help desk. Under policy, help desk can view tickets and reset a user's password through an approved process, but cannot deploy applications or edit production configuration. The employee has no remaining operations duties. Which access change is best?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.04-Q04-A",
+              "text": "Keep operations permissions and add help desk access",
+              "explanation": "Accumulates unrelated access."
+            },
+            {
+              "id": "B05.04-Q04-B",
+              "text": "Remove all access permanently",
+              "explanation": "Blocks necessary help desk duties."
+            },
+            {
+              "id": "B05.04-Q04-C",
+              "text": "Revoke operations role and grant the specified help desk role; verify effective permissions",
+              "explanation": "Remove old privileges, grant new role, verify permissions."
+            },
+            {
+              "id": "B05.04-Q04-D",
+              "text": "Change password but keep roles unchanged",
+              "explanation": "Password change does not change authorization."
+            }
+          ],
+          "correctOptionId": "B05.04-Q04-C",
+          "rationale": "Role transfer requires removing old privileges and adding only new job permissions. A accumulates unrelated access; B blocks necessary duties; D changes authentication but not authorization.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S06"
+          ]
+        },
+        {
+          "id": "B05.04-Q05",
+          "lessonId": "B05.04",
+          "version": "0.2.0",
+          "status": "author-checked",
+          "origin": "original",
+          "difficulty": "A",
+          "objectiveIds": [
+            "S2",
+            "S3"
+          ],
+          "duration": "4–5 min",
+          "stem": [
+            {
+              "type": "text",
+              "text": "A training-center refund workflow has Clerk (create own request and view it), Reviewer (view submitted requests and approve), Cashier (view approved requests and execute refund), and Auditor (view all requests/refunds/logs only). No user may hold conflicting Clerk, Reviewer or Cashier roles together; the system must reject unapproved refunds. Which configuration satisfies every requirement?"
+            }
+          ],
+          "options": [
+            {
+              "id": "B05.04-Q05-A",
+              "text": "Clerk and Reviewer combined; Cashier separate and limited to approved requests; Auditor read-only.",
+              "explanation": "Combines conflicting duties."
+            },
+            {
+              "id": "B05.04-Q05-B",
+              "text": "Clerk, Reviewer and Cashier assigned separately; approval and refund actions verify request state; Auditor read-only.",
+              "explanation": "Separate roles, state-checked approval/refund and read-only audit satisfy the policy."
+            },
+            {
+              "id": "B05.04-Q05-C",
+              "text": "All roles separate; Cashier can execute a refund on any request; Auditor read-only.",
+              "explanation": "Allows unapproved refunds."
+            },
+            {
+              "id": "B05.04-Q05-D",
+              "text": "Roles separate and state enforced, but Auditor can execute refunds to investigate issues.",
+              "explanation": "Grants unauthorized auditor action."
+            },
+            {
+              "id": "B05.04-Q05-E",
+              "text": "All employees granted every role, with alerts on refund operations.",
+              "explanation": "Violates least privilege and separation; alerts alone do not enforce."
+            }
+          ],
+          "correctOptionId": "B05.04-Q05-B",
+          "rationale": "Separate assignments enforce conflicts, submitted state gates approval, approved state gates payment, and independent read-only audit remains intact. A combines conflicting duties; C allows unapproved refunds; D grants an unauthorized auditor action; E violates least privilege and separation, and alerts alone do not prevent violations.",
+          "sourceIds": [
+            "R02",
+            "R05",
+            "S06"
+          ]
+        }
+      ]
+    }
+  ]
+}

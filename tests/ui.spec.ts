@@ -105,3 +105,47 @@ test('axe on all imported palettes and Blue dark at mobile width',async({page})=
   }
  }
 })
+test('pilot navigation, planned lesson, missing route, guided feedback and draft isolation',async({page})=>{
+ await page.goto('/learn')
+ await page.getByRole('button',{name:'Subject B',exact:true}).click()
+ await page.getByLabel('Search study tracks').fill('B02.01')
+ await page.getByRole('link',{name:'Notation and assignment · Pilot preview'}).click()
+ await expect(page.getByRole('heading',{name:'Notation and assignment',exact:true})).toBeVisible()
+ await expect(page.getByText('Pilot preview · Author-checked draft', {exact:false})).toBeVisible()
+ await page.getByRole('button',{name:'Start pilot preview'}).click()
+ await page.getByRole('button',{name:'Show hint 1'}).click()
+ await expect(page.getByText('Hint 1',{exact:true})).toBeVisible()
+ await page.getByRole('button',{name:'Show solution'}).click()
+ await expect(page.getByText('Solution',{exact:true})).toBeVisible()
+ const q=page.locator('.preview-question').first()
+ await expect(q.getByRole('button',{name:'Check answer'})).toBeDisabled()
+ await expect(q.getByRole('status')).toHaveCount(0)
+ await q.getByRole('radio').first().check()
+ await q.getByRole('button',{name:'Check answer'}).click()
+ await expect(q.getByRole('status')).toBeVisible()
+ await q.getByRole('button',{name:'Try again'}).click()
+ await expect(q.getByRole('status')).toHaveCount(0)
+ await page.goto('/progress')
+ await expect(page.getByText('Independent answers',{exact:true}).locator('..')).toContainText('0')
+ await page.goto('/learn/lesson/A01.02')
+ await expect(page.getByText('Lesson planned',{exact:true})).toBeVisible()
+ await page.goto('/learn/lesson/unknown')
+ await expect(page.getByText('Content unavailable',{exact:true})).toBeVisible()
+})
+test('all three pilots load at 320px, offline, with accessible reader',async({page,context})=>{
+ await page.setViewportSize({width:320,height:844})
+ await page.goto('/settings')
+ await expect(page.getByText('Ready',{exact:true})).toBeVisible({timeout:20000})
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true)
+ await context.setOffline(true)
+ try{
+  for(const id of ['A01.01','B02.01','B05.04']){
+   await page.goto('/learn/lesson/'+id)
+   await page.getByRole('button',{name:'Start pilot preview'}).click()
+   await expect(page.locator('.preview-question')).toHaveCount(5)
+   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
+   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
+   expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),id).toEqual([])
+  }
+ }finally{await context.setOffline(false)}
+})
