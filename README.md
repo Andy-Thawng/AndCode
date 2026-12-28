@@ -1,17 +1,21 @@
-# AndCode v1.16.0 — Phase 4.10 Curriculum Expansion
+# AndCode v1.16.1 — Dependency and Deployment Hotfix
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
-This milestone builds on v1.15.0 and adds 20 original author-checked lessons and 100 original questions, reaching 176 pilot lessons and 880 questions (Subject A 133/665, Subject B 43/215). All 43 planned Subject B topics and all 28 modules now have authored lessons; all 91 technology and all 15 management topics are covered. All previous 156 lessons and 780 questions remain unchanged as stored snapshots. The full plan remains 28 modules, 181 lessons, and 1,000 original practice items. Independent reviewer approval and learner trial remain pending; no independently released curriculum or full official mock exams have been added.
+This hotfix preserves the v1.16.0 Phase 4.10 curriculum and repairs the npm dependency lockfile. The Phase 4.10 milestone builds on v1.15.0 and adds 20 original author-checked lessons and 100 original questions, reaching 176 pilot lessons and 880 questions (Subject A 133/665, Subject B 43/215). All 43 planned Subject B topics and all 28 modules now have authored lessons; all 91 technology and all 15 management topics are covered. All previous 156 lessons and 780 questions remain unchanged as stored snapshots. The full plan remains 28 modules, 181 lessons, and 1,000 original practice items. Independent reviewer approval and learner trial remain pending; no independently released curriculum or full official mock exams have been added.
 
 ## Update the existing hosted app (no local installation)
 
 1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the expanded catalog, new scripts folder, feedback helper, tests/fixtures, package files and docs.
 2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary. Export a full study backup before updating if possible.
 3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
-4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.16.0.
+4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.16.1.
 
 No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. The build does not add cloud services or fees; provider quotas and billing rules remain those of your existing account.
+
+## Hotfix
+
+The unavailable transitive dependency object-inspect@1.16.0 has been corrected to the published 1.14.0 release, satisfying all existing dependency ranges without changing direct dependencies. The curriculum release identifier, database schema, study data and Firebase Hosting configuration remain unchanged. See docs/HOTFIX-1.16.1-REPORT.md.
 
 ## Content packaging
 
