@@ -1,17 +1,21 @@
-# AndCode v1.9.0 — Phase 4.3 Curriculum Expansion
+# AndCode v1.16.0 — Phase 4.10 Curriculum Expansion
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
-This milestone builds on v1.8.0 and adds 12 original author-checked lessons and 60 original questions, reaching 36 pilot lessons and 180 questions (Subject A 22/110, Subject B 14/70). All previous 24 lessons and 120 questions remain unchanged as stored snapshots. The full plan remains 28 modules, 181 lessons, and 1,000 original practice items. Independent reviewer approval and learner trial remain pending; no independently released curriculum or full official mock exams have been added.
+This milestone builds on v1.15.0 and adds 20 original author-checked lessons and 100 original questions, reaching 176 pilot lessons and 880 questions (Subject A 133/665, Subject B 43/215). All 43 planned Subject B topics and all 28 modules now have authored lessons; all 91 technology and all 15 management topics are covered. All previous 156 lessons and 780 questions remain unchanged as stored snapshots. The full plan remains 28 modules, 181 lessons, and 1,000 original practice items. Independent reviewer approval and learner trial remain pending; no independently released curriculum or full official mock exams have been added.
 
 ## Update the existing hosted app (no local installation)
 
-1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the expanded catalog, feedback helper, tests/fixtures, package files and docs.
+1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the expanded catalog, new scripts folder, feedback helper, tests/fixtures, package files and docs.
 2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary. Export a full study backup before updating if possible.
 3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
-4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.9.0.
+4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.16.0.
 
 No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. The build does not add cloud services or fees; provider quotas and billing rules remain those of your existing account.
+
+## Content packaging
+
+The authoring source is src/content/catalog.json. npm prebuild, pretest and predev generate metadata and eight-lesson static JSON packs under src/content/generated; Vite emits bounded, independently content-hashed JavaScript assets. These generated files need not be uploaded. All packs are precached by Workbox on successful first online loading, and eager assembly preserves synchronous practice/review, exact IDs and offline functionality. Existing complete packs stay stable when material is appended. This is static chunking, not lazy fetching; the first load still reads the entire available curriculum, but future deployments can reuse unchanged assets. Never edit generated packs directly.
 
 ## Optional developer commands
 
@@ -31,11 +35,11 @@ If a developer already has Node installed, use npm ci, npm test, npm run build a
 - docs — milestone audit and future scope
 - dist — static production build (publish only to a properly configured root HTTPS origin)
 
-The package uses React, TypeScript, Vite, React Router, Tailwind CSS, Dexie, Zod, Workbox and Lucide. Dependencies are locked in package-lock.json. No Firebase SDK, account, paid API, arbitrary code runner, textbook, actual exam paper is bundled; the thirty-six clearly labelled original author-checked pilot drafts are included. Do not copy config/credentials from Andō.
+The package uses React, TypeScript, Vite, React Router, Tailwind CSS, Dexie, Zod, Workbox and Lucide. Dependencies are locked in package-lock.json. No Firebase SDK, account, paid API, arbitrary code runner, textbook, actual exam paper is bundled; the 176 clearly labelled original author-checked pilot drafts are included. Do not copy config/credentials from Andō.
 
 ## Curriculum navigation
 
-Learn opens with modules containing authored pilot lessons first; toggle “Show modules with available lessons only” off to browse the full plan. Modules list available lessons first and show read counts. Home, Progress and Practice derive counts from the installed catalog. Practice supports the expanded 180-item pool and topic/difficulty filters, with a maximum of 100 questions in one practice or review session; timed mini-test presets remain short pilot practice. All Phase 4.2 records are byte-equivalent as structured snapshots; legacy 0.2.0 feedback is rendered with letter-free correct reasoning and option explanations so shuffled choices do not conflict with legacy author labels.
+Learn opens with modules containing authored pilot lessons first; toggle “Show modules with available lessons only” off to browse the full plan. Modules list available lessons first and show read counts. Home, Progress and Practice derive counts from the installed catalog. Practice supports the expanded 880-item pool and topic/difficulty filters, with a maximum of 100 questions in one practice or review session; timed mini-test presets remain short pilot practice. All Phase 4.9 records are byte-equivalent as structured snapshots; legacy 0.2.0 feedback is rendered with letter-free correct reasoning and option explanations so shuffled choices do not conflict with legacy author labels.
 
 ## Local storage and data safety
 
@@ -68,4 +72,4 @@ The E2E suite starts a production preview and uses Chromium. If a compatible loc
 
 ## Next
 
-Complete independent subject-matter review and learner trials of the 36 lessons and 180 items before released scoring or declaring the MVP content gate passed. Next: staged curriculum expansion, prioritizing remaining core technology, management and strategy, applied algorithms and security scenarios. Full Subject A/B/combined mocks and verified official past-paper import remain gated on sufficient reviewed content and source verification. Advanced Lab expansions (truth tables, sorting, stacks/queues, trees/graphs, subnetting), configurable intervals, mastery and sync remain later milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.
+Complete independent subject-matter review and learner trials of the 176 lessons and 880 items before released scoring or declaring the MVP content gate passed. Next: staged curriculum expansion, prioritizing remaining five Subject A strategy topics; additional distinct practice after topic completion. Full Subject A/B/combined mocks and verified official past-paper import remain gated on sufficient reviewed content and source verification. Advanced Lab expansions (truth tables, sorting, stacks/queues, trees/graphs, subnetting), configurable intervals, mastery and sync remain later milestones. Do not treat placeholder screens or the foundation QA as completed MVP requirements.

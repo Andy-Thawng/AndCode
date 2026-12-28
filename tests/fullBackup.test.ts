@@ -184,7 +184,7 @@ it('restores a v1.7.0 Phase 4.1 backup with an older pilot and its frozen questi
  const restored=await createFullBackup(target)
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(l.pilot.id).toBe('A09.02')
- expect(restored.appVersion).toBe('1.9.0')
+ expect(restored.appVersion).toBe('1.16.0')
 })
 
 it('restores a v1.8.0 Phase 4.2 backup with its previous lesson, answer and bookmark',async()=>{
@@ -203,5 +203,144 @@ it('restores a v1.8.0 Phase 4.2 backup with its previous lesson, answer and book
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A10.04')
- expect(restored.appVersion).toBe('1.9.0')
+ expect(restored.appVersion).toBe('1.16.0')
+})
+
+it('restores a v1.9.0 pre-sharding backup, preserving learning and practice records',async()=>{
+ const l=await startLearning('A09.06',source)
+ let p=await startPractice({...defaultFilters,lesson:'B03.04'},1,source)
+ const q=p.slots[0].question
+ p=await act(p.id,p.revision,{type:'select',optionId:q.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ await setBookmark({type:'question',targetId:q.id,version:q.version},true,source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.9.0',contentRelease:'andcode-1.9.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
+ expect(l.pilot.id).toBe('A09.06')
+ expect(restored.appVersion).toBe('1.16.0')
+})
+
+it('restores a v1.10.0 sharded-curriculum backup with lesson, answer and bookmark intact',async()=>{
+ const l=await startLearning('A03.02',source)
+ let p=await startPractice({...defaultFilters,lesson:'B02.08'},1,source)
+ const q=p.slots[0].question
+ p=await act(p.id,p.revision,{type:'select',optionId:q.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ await setBookmark({type:'question',targetId:q.id,version:q.version},true,source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.10.0',contentRelease:'andcode-1.10.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ expect(missingVersions(preview.backup)).toEqual([])
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
+ expect(l.pilot.id).toBe('A03.02')
+ expect(restored.appVersion).toBe('1.16.0')
+})
+
+it('restores a v1.11.0 Phase 4.5 backup with lesson, answer and bookmark intact',async()=>{
+ const l=await startLearning('A09.09',source)
+ let p=await startPractice({...defaultFilters,lesson:'B03.10'},1,source)
+ const q=p.slots[0].question
+ p=await act(p.id,p.revision,{type:'select',optionId:q.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ await setBookmark({type:'question',targetId:q.id,version:q.version},true,source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.11.0',contentRelease:'andcode-1.11.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ expect(missingVersions(preview.backup)).toEqual([])
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
+ expect(l.pilot.id).toBe('A09.09')
+ expect(restored.appVersion).toBe('1.16.0')
+})
+
+it('restores a v1.12.0 Phase 4.6 backup with lesson, answer and bookmark intact',async()=>{
+ const l=await startLearning('A18.01',source)
+ let p=await startPractice({...defaultFilters,lesson:'B03.11'},1,source)
+ const q=p.slots[0].question
+ p=await act(p.id,p.revision,{type:'select',optionId:q.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ await setBookmark({type:'question',targetId:q.id,version:q.version},true,source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.12.0',contentRelease:'andcode-1.12.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ expect(missingVersions(preview.backup)).toEqual([])
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
+ expect(l.pilot.id).toBe('A18.01')
+ expect(restored.appVersion).toBe('1.16.0')
+})
+
+it('restores a v1.13.0 Phase 4.7 backup with lesson, answer and bookmark intact',async()=>{
+ const l=await startLearning('A17.01',source)
+ let p=await startPractice({...defaultFilters,lesson:'B04.05'},1,source)
+ const q=p.slots[0].question
+ p=await act(p.id,p.revision,{type:'select',optionId:q.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ await setBookmark({type:'question',targetId:q.id,version:q.version},true,source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.13.0',contentRelease:'andcode-1.13.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ expect(missingVersions(preview.backup)).toEqual([])
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
+ expect(l.pilot.id).toBe('A17.01')
+ expect(restored.appVersion).toBe('1.16.0')
+})
+
+it('restores a v1.14.0 Phase 4.8 backup with lesson, answer and bookmark intact',async()=>{
+ const l=await startLearning('A01.09',source)
+ let p=await startPractice({...defaultFilters,lesson:'A11.08'},1,source)
+ const q=p.slots[0].question
+ p=await act(p.id,p.revision,{type:'select',optionId:q.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ await setBookmark({type:'question',targetId:q.id,version:q.version},true,source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.14.0',contentRelease:'andcode-1.14.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ expect(missingVersions(preview.backup)).toEqual([])
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
+ expect(l.pilot.id).toBe('A01.09')
+ expect(restored.appVersion).toBe('1.16.0')
+})
+
+it('restores a v1.15.0 Phase 4.9 backup with lesson, answer and bookmark intact',async()=>{
+ const l=await startLearning('A09.10',source)
+ let p=await startPractice({...defaultFilters,lesson:'A15.05'},1,source)
+ const q=p.slots[0].question
+ p=await act(p.id,p.revision,{type:'select',optionId:q.correctOptionId},source) as PracticeSession
+ p=await act(p.id,p.revision,{type:'submit'},source) as PracticeSession
+ await act(p.id,p.revision,{type:'next'},source)
+ await setBookmark({type:'question',targetId:q.id,version:q.version},true,source)
+ const b=await createFullBackup(source)
+ const old={...b,appVersion:'1.15.0',contentRelease:'andcode-1.15.0-curriculum-preview'}
+ const preview=await previewFullRestore(await signed(old),target)
+ expect(missingVersions(preview.backup)).toEqual([])
+ await restoreFullBackup(preview.backup,preview.currentKey,target)
+ const restored=await createFullBackup(target)
+ expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
+ expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
+ expect(l.pilot.id).toBe('A09.10')
+ expect(restored.appVersion).toBe('1.16.0')
 })

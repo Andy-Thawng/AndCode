@@ -135,11 +135,11 @@ test('learning navigation, explicit start, guided checkpoint, pause and completi
  await page.getByRole('button',{name:'Complete lesson'}).click()
  await expect(page.getByRole('heading',{name:'Pilot lesson completed'}).or(page.getByText(/Previously completed pilot lesson/))).toBeVisible()
  await page.goto('/progress')
- await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText('1 / 36')
+ await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText('1 / 176')
  await expect(page.getByText('Independent answers',{exact:true}).locator('..')).toContainText('0')
  await page.goto('/')
  await expect(page.getByText('Continue studying')).toHaveCount(0)
- await page.goto('/learn/lesson/A01.03')
+ await page.goto('/learn/lesson/A22.04')
  await expect(page.getByText('Lesson planned',{exact:true})).toBeVisible()
  await page.goto('/learn/lesson/unknown')
  await expect(page.getByText('Content unavailable',{exact:true})).toBeVisible()
@@ -147,7 +147,7 @@ test('learning navigation, explicit start, guided checkpoint, pause and completi
 test('pilot practice filters, frozen draft, submit once, skip, pause, results and history',async({page})=>{
  await page.goto('/practice')
  await page.getByLabel('Subject',{exact:true}).selectOption('A')
- await expect(page.getByText('110 unique questions available.')).toBeVisible()
+ await expect(page.getByText('665 unique questions available.')).toBeVisible()
  await page.getByLabel('Lesson',{exact:true}).selectOption('A01.01')
  await expect(page.getByText('5 unique questions available.')).toBeVisible()
  await page.getByLabel('Number of questions').fill('6')
@@ -625,8 +625,8 @@ test('full restore rejects a stale preview after settings changed in another tab
 
 test('expanded curriculum counts, availability switch and lesson filters are correct',async({page})=>{
  await page.goto('/learn')
- await expect(page.getByText('36 pilot lessons and 180 original questions available.',{exact:false})).toBeVisible()
- await expect(page.getByRole('link',{name:/Information systems strategy/})).toHaveCount(0)
+ await expect(page.getByText('176 pilot lessons and 880 original questions available.',{exact:false})).toBeVisible()
+ await expect(page.getByRole('link',{name:/Information systems strategy/})).toBeVisible()
  await page.getByLabel('Show modules with available lessons only').uncheck()
  await expect(page.getByRole('link',{name:/Information systems strategy/})).toBeVisible()
  await page.getByLabel('Show modules with available lessons only').check()
@@ -637,24 +637,25 @@ test('expanded curriculum counts, availability switch and lesson filters are cor
  await expect(page.getByLabel('Lesson',{exact:true})).toHaveValue('A09.02')
  await expect(page.getByText('5 unique questions available.')).toBeVisible()
  await page.getByLabel('Subject',{exact:true}).selectOption('B')
- await expect(page.getByText('70 unique questions available.')).toBeVisible()
+ await expect(page.getByText('215 unique questions available.')).toBeVisible()
  await page.getByLabel('Subject',{exact:true}).selectOption('all')
- await expect(page.getByText('180 unique questions available.')).toBeVisible()
+ await expect(page.getByText('880 unique questions available.')).toBeVisible()
  await page.getByLabel('Number of questions').fill('101')
  await expect(page.getByRole('button',{name:'Start pilot practice'})).toBeDisabled()
  await expect(page.getByText('Choose up to 100 questions per session.')).toBeVisible()
  await page.getByLabel('Number of questions').fill('100')
  await expect(page.getByRole('button',{name:'Start pilot practice'})).toBeEnabled()
 })
-test('all thirty-three expansion lessons render their full guided learning flow offline at phone width',async({page,context})=>{
- test.setTimeout(240000)
+const expansionBatches: string[][] = [["A01.05", "A02.02", "A09.02", "A10.02", "A11.01", "A14.03", "B02.03", "B02.04", "B03.02", "A01.02", "A03.01", "A03.03", "A05.01", "A10.04", "A19.01", "A22.05", "B01.04", "B02.05", "B02.06", "B03.03", "B05.03", "A01.06", "A04.05", "A09.06", "A10.06", "A11.04"], ["A12.06", "A15.03", "A22.06", "B02.07", "B03.04", "B03.06", "B05.06", "A01.04", "A01.07", "A02.04", "A03.02", "A04.03", "A05.02", "A06.01", "A09.04", "A09.07", "A10.08", "A11.05", "A14.05", "A21.01", "B02.02", "B02.08", "B03.01", "B03.07", "B03.09", "B04.04"], ["B05.07", "A01.03", "A03.04", "A04.02", "A05.03", "A09.03", "A09.09", "A10.07", "A11.06", "A12.01", "A14.02", "A15.01", "A19.02", "A22.02", "B01.02", "B01.05", "B03.05", "B03.08", "B03.10", "B04.02", "B05.05", "A02.03", "A05.04", "A07.02", "A08.01", "A09.01"], ["A10.05", "A11.02", "A12.07", "A13.02", "A14.06", "A16.01", "A18.01", "A19.03", "B01.01", "B01.03", "B02.09", "B03.11", "B04.03", "B04.06", "B05.01", "A17.01", "A20.01", "A23.01", "A01.08", "A02.06", "A03.06", "A04.04", "A09.05", "A10.09", "A11.07", "A14.04"], ["A16.03", "B01.06", "B02.10", "B03.12", "B04.01", "B04.05", "B04.07", "B05.02", "B05.08", "A01.09", "A01.10", "A02.01", "A02.05", "A03.05", "A04.01", "A05.05", "A06.02", "A08.02", "A09.08", "A10.01", "A11.08", "A14.01", "A15.02", "A16.02", "A17.02", "A18.02"], ["A19.04", "A22.01", "A23.04", "A02.07", "A04.06", "A05.06", "A05.07", "A06.03", "A06.04", "A07.01", "A07.03", "A08.03", "A08.04", "A09.10", "A10.03", "A10.10", "A14.07", "A15.04", "A15.05", "A17.03", "A17.04", "A18.03", "A20.02"], ["A11.03", "A11.09", "A11.10", "A12.02", "A12.03", "A12.04", "A12.05", "A12.08", "A12.09", "A13.01", "A13.03", "A13.04", "A13.05", "A18.04", "A19.05", "A20.03", "A21.02", "A21.03", "A21.04", "A22.03"]]
+for(const [batch,ids] of expansionBatches.entries())test('expansion lesson flows offline at phone width — batch '+(batch+1),async({page,context})=>{
+ test.setTimeout(540000)
  await page.setViewportSize({width:320,height:844})
  await page.goto('/settings')
  await expect(page.getByText('Ready',{exact:true})).toBeVisible({timeout:20000})
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true)
  await context.setOffline(true)
  try{
-  for(const id of ['A01.05','A02.02','A09.02','A10.02','A11.01','A14.03','B02.03','B02.04','B03.02','A01.02','A03.01','A03.03','A05.01','A10.04','A19.01','A22.05','B01.04','B02.05','B02.06','B03.03','B05.03','A01.06','A04.05','A09.06','A10.06','A11.04','A12.06','A15.03','A22.06','B02.07','B03.04','B03.06','B05.06']){
+  for(const id of ids){
    await page.goto('/learn/lesson/'+id)
    await page.getByRole('button',{name:'Start pilot lesson'}).click()
    await expect(page.getByRole('progressbar',{name:'Lesson section'})).toBeVisible()
@@ -675,7 +676,25 @@ test('all thirty-three expansion lessons render their full guided learning flow 
    await expect(page.getByRole('heading',{name:'Pilot lesson completed'}).or(page.getByText(/Previously completed pilot lesson/))).toBeVisible()
   }
   await page.goto('/progress')
-  await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText('33 / 36')
+  await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText(ids.length+' / 176')
   await expect(page.getByText('Independent answers',{exact:true}).locator('..')).toContainText('0')
  }finally{await context.setOffline(false)}
+})
+
+test('submitted code question retains keyboard-accessible scroll region while answer controls are locked',async({page})=>{
+ await page.setViewportSize({width:320,height:844})
+ await page.goto('/practice')
+ await page.getByLabel('Lesson',{exact:true}).selectOption('B02.08')
+ await page.getByLabel('Number of questions').fill('1')
+ await page.getByRole('button',{name:'Start pilot practice'}).click()
+ await expect(page.locator('pre.lesson-code').first()).toBeVisible()
+ await page.getByRole('radio').first().click()
+ await page.getByRole('button',{name:'Submit answer'}).click()
+ await expect(page.getByText('Correct answer:',{exact:false})).toBeVisible()
+ for(const radio of await page.getByRole('radio').all())await expect(radio).toBeDisabled()
+ const pre=page.locator('pre.lesson-code').first()
+ await pre.focus()
+ await expect(pre).toBeFocused()
+ const r=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
+ expect(r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([])
 })

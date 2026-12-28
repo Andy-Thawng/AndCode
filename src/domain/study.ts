@@ -1,6 +1,6 @@
 import {z} from 'zod'
 import {pilotSchema,questionSchema,type Question} from '../content/schema'
-import {catalog} from '../content/repository'
+import {catalog,questionCandidates} from '../content/repository'
 import {miniPlan} from './examPlan'
 import {dayKey} from './preferences'
 const time=z.iso.datetime()
@@ -50,7 +50,7 @@ export type ExamSession=Extract<StudySession,{kind:'exam'}>
 export const unfinished=(s:StudySession)=>s.status==='active'||s.status==='paused'
 export const resumeUrl=(s:StudySession)=>s.kind==='learn'?'/learn/lesson/'+s.pilot.id:s.kind==='exam'?'/exams/session/'+s.id:(s.mode==='review'?'/review/session/':'/practice/session/')+s.id
 export function eligible(f:Filters):Question[]{
- return (catalog?.pilots??[]).flatMap(p=>p.questions).filter(q=>(f.subject==='all'||q.lessonId[0]===f.subject)&&(f.module==='all'||q.lessonId.split('.')[0]===f.module)&&(f.lesson==='all'||q.lessonId===f.lesson)&&(f.difficulty==='all'||q.difficulty===f.difficulty))
+ return questionCandidates(f.subject,f.module,f.lesson).filter(q=>(f.subject==='all'||q.lessonId[0]===f.subject)&&(f.module==='all'||q.lessonId.split('.')[0]===f.module)&&(f.lesson==='all'||q.lessonId===f.lesson)&&(f.difficulty==='all'||q.difficulty===f.difficulty))
 }
 export function shuffle<T>(items:T[]):T[]{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 export function results(s:PracticeSession|ExamSession){

@@ -4,14 +4,14 @@ import {displayRationale} from '../src/content/feedback'
 import {eligible,defaultFilters} from '../src/domain/study'
 const correct=(id:string)=>{const q=pilotById(id.split('-Q')[0])!.questions.find(q=>q.id===id)!;return q.options.find(o=>o.id===q.correctOptionId)!.text}
 const verify=(lesson:string,answers:(string|number)[])=>answers.forEach((answer,i)=>expect(correct(lesson+'-Q'+String(i+1).padStart(2,'0')),lesson+' Q'+(i+1)).toBe(String(answer)))
-describe('Phase 4.1–4.3 content quality checks (author QA, not independent review)',()=>{
- it('covers the intended subjects and all 165 new items without changing released counts',()=>{
-  expect(previewCounts).toEqual({lessons:36,questions:180})
+describe('Phase 4.1–4.10 content quality checks (author QA, not independent review)',()=>{
+ it('covers the intended subjects and all 865 expansion items without changing released counts',()=>{
+  expect(previewCounts).toEqual({lessons:176,questions:880})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
-  expect(eligible({...defaultFilters,subject:'A'})).toHaveLength(110)
-  expect(eligible({...defaultFilters,subject:'B'})).toHaveLength(70)
+  expect(eligible({...defaultFilters,subject:'A'})).toHaveLength(665)
+  expect(eligible({...defaultFilters,subject:'B'})).toHaveLength(215)
   const authored=catalog!.pilots.filter(p=>p.version==='1.0.0')
-  expect(authored).toHaveLength(33)
+  expect(authored).toHaveLength(173)
   const stems=new Set<string>()
   for(const p of catalog!.pilots)for(const q of p.questions){
    const stem=JSON.stringify(q.stem);expect(stems.has(stem),q.id).toBe(false);stems.add(stem)
