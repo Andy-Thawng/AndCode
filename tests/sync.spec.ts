@@ -6,8 +6,8 @@ test.describe('Firebase emulator',()=>{
  test.skip(process.env.ANDCODE_EMULATORS!=='1','Needs local Auth and Firestore emulators with test.rules and a placeholder account.')
  test.describe.configure({mode:'serial'})
  test.setTimeout(150000)
- test('two independent devices can merge, hand off a paused lesson, reconnect and sign out',async({browser})=>{
-  let commits=0
+ test('two independent devices can merge, hand off a paused lesson, reconnect and sign out',async({browser,baseURL})=>{
+  let commits=0,reads=0
   async function route(context:BrowserContext){
    await context.route('**/*',async r=>{
     const req=r.request(),u=new URL(req.url())
@@ -18,6 +18,7 @@ test.describe('Firebase emulator',()=>{
     const url=store?'http://127.0.0.1:8080'+u.pathname.replace('andcode-39537','demo-andcode')+u.search:
       'http://127.0.0.1:9099/'+u.hostname+u.pathname+u.search
     if(store&&u.pathname.endsWith(':commit'))commits++
+    if(store&&req.method()==='GET')reads++
     const response=await r.fetch({url,headers:{...req.headers(),host:store?'127.0.0.1:8080':'127.0.0.1:9099'},postData:req.postData()?.replaceAll('andcode-39537','demo-andcode')??undefined})
     const body=(await response.text()).replaceAll('demo-andcode','andcode-39537')
     if(!response.ok()&&response.status()!==404)console.info('Test server response',u.hostname,u.pathname,response.status(),body.slice(0,200))
@@ -26,7 +27,7 @@ test.describe('Firebase emulator',()=>{
   }
   const mobileKit=process.env.ANDCODE_WEBKIT_PHONE==='1'?await webkit.launch({headless:true,args:[],executablePath:webkit.executablePath()}):undefined
   const desktop=await browser.newContext({serviceWorkers:'block'})
-  const phone=await (mobileKit??browser).newContext({...(mobileKit?devices['iPhone 13']:{}),serviceWorkers:'block',viewport:{width:320,height:820},baseURL:'http://localhost:4173'})
+  const phone=await (mobileKit??browser).newContext({...(mobileKit?devices['iPhone 13']:{}),serviceWorkers:'block',viewport:{width:320,height:820},baseURL})
   try{
    await route(desktop);await route(phone)
    const a=await desktop.newPage(),b=await phone.newPage()
@@ -64,16 +65,30 @@ test.describe('Firebase emulator',()=>{
    await expect(b.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','2')
    await b.getByRole('button',{name:'Next section'}).click()
    await expect(b.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','3')
-   await b.getByRole('link',{name:/Device sync/}).click()
-   await b.getByRole('button',{name:'Pause all and sync'}).click()
+   await b.getByRole('button',{name:'Pause and exit'}).click()
    await expect.poll(()=>commits,{timeout:10000}).toBe(2)
-   await expect(b.getByRole('heading',{name:'Synced',exact:true})).toBeVisible()
-   await a.reload()
-   await a.getByRole('button',{name:'Sync now'}).click()
-   await expect(a.getByRole('heading',{name:'Synced',exact:true})).toBeVisible()
+   await expect(b.getByRole('link',{name:/Device sync · Synced/})).toBeVisible({timeout:15000})
+   await b.goto('/learn/lesson/B02.01')
+   await expect(b.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','3')
+   // Cold start directly on the lesson: no visit to Device sync.
    await a.goto('/learn/lesson/B02.01')
+   await expect(a.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','3',{timeout:20000})
    await a.getByRole('button',{name:'Resume lesson'}).click()
    await expect(a.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','3')
+   await a.getByRole('button',{name:'Next section'}).click()
+   await a.getByRole('button',{name:'Pause and exit'}).click()
+   await expect.poll(()=>commits,{timeout:15000}).toBe(3)
+   // Existing receiving page refreshes its mounted reader on foreground events.
+   await b.evaluate(()=>{window.dispatchEvent(new Event('pageshow'));window.dispatchEvent(new Event('focus'));document.dispatchEvent(new Event('visibilitychange'))})
+   await expect(b.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','4',{timeout:20000})
+   await expect(b.getByRole('link',{name:/Device sync · Synced/})).toBeVisible({timeout:15000})
+   const beforeReads=reads
+   await b.evaluate(()=>{window.dispatchEvent(new Event('focus'));window.dispatchEvent(new Event('pageshow'));document.dispatchEvent(new Event('visibilitychange'))})
+   await expect.poll(()=>reads,{timeout:10000}).toBeGreaterThan(beforeReads)
+   await expect(b.getByRole('link',{name:/Device sync · Synced/})).toBeVisible()
+   expect(commits).toBe(3)
+   await a.goto('/settings')
+   await expect(a.getByLabel('Daily question goal')).toHaveValue('37')
    await b.goto('/settings')
    await expect(b.getByRole('link',{name:/Device sync · Synced/})).toBeVisible({timeout:20000})
    await phone.setOffline(true)
@@ -81,11 +96,14 @@ test.describe('Firebase emulator',()=>{
    await b.getByRole('button',{name:'Save preferences'}).click()
    await expect(b.getByRole('status')).toContainText('Settings saved')
    await expect(b.getByRole('link',{name:/Device sync · Offline/})).toBeVisible()
-   expect(commits).toBe(2)
+   expect(commits).toBe(3)
    await phone.setOffline(false)
-   await expect.poll(()=>commits,{timeout:20000}).toBe(3)
+   await expect.poll(()=>commits,{timeout:20000}).toBe(4)
    await b.getByRole('link',{name:/Device sync ·/}).click()
    await expect(b.getByRole('heading',{name:'Synced',exact:true})).toBeVisible({timeout:15000})
+   // Already-open desktop receives the reconnect upload via foreground polling.
+   await expect(a.getByLabel('Daily question goal')).toHaveValue('41',{timeout:40000})
+   expect(commits).toBe(4)
    await phone.setOffline(true)
    await b.getByRole('button',{name:'Turn off and sign out'}).click()
    await phone.setOffline(false)

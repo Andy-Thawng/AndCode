@@ -10,6 +10,20 @@ async function capture(d:AndCodeDB){
  return {state,link,key:JSON.stringify([state,link?.revision])}
 }
 const readLocal=(d:AndCodeDB)=>d.transaction('r',tables(d),()=>capture(d))
+// Observe the authoritative stores together, not delayed React session state.
+// The normalized wire comparison ignores local-only settings and sync metadata.
+export async function syncReadiness(d=db){
+ return d.transaction('r',tables(d),async()=>{
+  const link=await d.syncLinks.get('personal')
+  if(!link?.enabled)return {linked:false,active:false,dirty:false}
+  const p=await d.profiles.get('personal')
+  if(link.profileId!==p?.profileId)return {linked:false,active:false,dirty:false}
+  // Do not serialize large active exam/study drafts on every answer.
+  if(await d.sessions.where('status').equals('active').count())return {linked:true,active:true,dirty:true}
+  const state=await snapshot(d)
+  return {linked:true,active:false,dirty:encode(state)!==link.baseline}
+ })
+}
 export async function previewSync(channel:Channel,d=db){
  const local=await readLocal(d)
  const {state,link}=local

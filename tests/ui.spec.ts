@@ -90,6 +90,8 @@ test('axe on home and settings in default palette',async({page})=>{
  }
 })
 test('axe on all imported palettes and Blue dark at mobile width',async({page})=>{
+ // Audit settled palette colours, not a 150ms appearance transition.
+ await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:390,height:844})
  for(const palette of ['Ember','Burgundy Bloom','Cherry Bloom','Blue']){
   await page.goto('/settings')
@@ -249,6 +251,7 @@ test('mistake notebook, bookmarked question, resumable review and corrected hist
  await page.getByRole('button',{name:'Pause and exit'}).click()
  await page.getByRole('link',{name:/Pilot review.*Resume/}).click()
  await page.getByRole('button',{name:'Resume review'}).click()
+ await expect(page.getByRole('radio').first()).toBeVisible()
  const order=await page.locator('.choice-row').allTextContents()
  const correctIndex=order.findIndex(t=>t.slice(3).trim()===q.options.find(o=>o.id===q.correctOptionId)!.text)
  expect(correctIndex).toBeGreaterThanOrEqual(0)
@@ -716,6 +719,8 @@ test('supplement bank is available offline with combined question counts, bookma
   await page.getByRole('button',{name:'Start pilot practice'}).click()
   const ids=new Set<string>()
   for(let i=0;i<6;i++){
+   // Wait for the next persisted checkpoint before recording its question ID.
+   await expect(page.getByRole('progressbar',{name:'Question'})).toHaveAttribute('value',String(i+1))
    const radios=page.getByRole('radio')
    await expect(radios.first()).toBeVisible()
    ids.add((await radios.first().getAttribute('name'))!)
@@ -741,7 +746,7 @@ test('supplement bank is available offline with combined question counts, bookma
 test('Phase 5.1 revision-only practice and clarified notation operate offline',async({page,context})=>{
  await page.setViewportSize({width:320,height:844})
  await page.goto('/settings')
- await expect(page.getByText('Version 1.20.0',{exact:false})).toBeVisible()
+ await expect(page.getByText('Version 1.20.1',{exact:false})).toBeVisible()
  await expect(page.getByText('Ready',{exact:true})).toBeVisible({timeout:20000})
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true)
  await context.setOffline(true)
@@ -756,6 +761,8 @@ test('Phase 5.1 revision-only practice and clarified notation operate offline',a
   await page.getByLabel('Number of questions').fill('6')
   await page.getByRole('button',{name:'Start pilot practice'}).click()
   for(let i=0;i<6;i++){
+   // Wait for the next persisted checkpoint before recording its question ID.
+   await expect(page.getByRole('progressbar',{name:'Question'})).toHaveAttribute('value',String(i+1))
    const radios=page.getByRole('radio');await expect(radios.first()).toBeVisible()
    expect(await radios.first().getAttribute('name')).toMatch(/^B02\.07-Q0[1-6]$/)
    await radios.first().click()

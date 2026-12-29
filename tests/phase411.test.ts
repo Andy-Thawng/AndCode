@@ -162,7 +162,7 @@ describe('Phase 4.11 content completion — author QA, independent review pendin
    expect(metrics(await listSessions(db)).distinct).toBe(6)
    expect(reviewStats(await listSessions(db)).current).toHaveLength(6)
    const backup=await createFullBackup(db)
-   expect(backup.contentRelease).toBe('andcode-1.18.0-curriculum-qa-preview');expect(backup.appVersion).toBe('1.20.0')
+   expect(backup.contentRelease).toBe('andcode-1.18.0-curriculum-qa-preview');expect(backup.appVersion).toBe('1.20.1')
    const preview=await previewFullRestore(JSON.stringify(backup),target)
    expect(missingVersions(preview.backup)).toEqual([])
    await restoreFullBackup(preview.backup,preview.currentKey,target)

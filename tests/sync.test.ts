@@ -11,7 +11,7 @@ import {completeLab,listLabActivities} from '../src/storage/labRepository'
 import {defaultFilters,metrics,type PracticeSession} from '../src/domain/study'
 import {reviewStats} from '../src/domain/review'
 import {decode,encode,changed,mergeData,empty} from '../src/sync/model'
-import {previewSync,commitSync,pauseForHandoff,recoveryCopies,disconnect} from '../src/sync/repository'
+import {previewSync,commitSync,pauseForHandoff,recoveryCopies,disconnect,syncReadiness} from '../src/sync/repository'
 import {compress,unpack,type Channel,type Remote} from '../src/sync/transport'
 
 class TestChannel implements Channel {
@@ -62,6 +62,23 @@ describe('device sync',()=>{
   expect(c.remote!.text).not.toContain(p.profileId);expect(c.remote!.text).not.toContain(q.profileId)
   expect(c.remote!.text).not.toContain('cherry');expect(c.remote!.text).not.toContain('ember')
   await sync(b);await sync(a);expect(c.writes).toBe(2)
+ })
+ it('detects only syncable dirtiness, pauses and incoming merges without an upload echo',async()=>{
+  expect(await syncReadiness(a)).toEqual({linked:false,active:false,dirty:false})
+  await sync(a);await sync(b)
+  expect(await syncReadiness(a)).toEqual({linked:true,active:false,dirty:false})
+  await updatePreferences({palette:'ember',reducedMotion:true},a)
+  expect((await syncReadiness(a)).dirty).toBe(false)
+  const s=await startLearning('B02.01',a)
+  expect(await syncReadiness(a)).toEqual({linked:true,active:true,dirty:true})
+  await act(s.id,s.revision,{type:'pause'},a)
+  expect(await syncReadiness(a)).toEqual({linked:true,active:false,dirty:true})
+  await sync(a);await sync(b)
+  expect((await syncReadiness(a)).dirty).toBe(false)
+  expect((await syncReadiness(b)).dirty).toBe(false)
+  expect(c.writes).toBe(2)
+  await disconnect(b)
+  expect((await syncReadiness(b)).linked).toBe(false)
  })
  it('preserves paused lesson checkpoints, solution state and a draft answer with exact option order, then syncs completed history once',async()=>{
   let lesson=await startLearning('B02.07',a)

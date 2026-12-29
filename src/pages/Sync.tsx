@@ -61,7 +61,7 @@ export function SyncPage(){
    </form>
    <p className="helper-text">Use your personal device. Your study data stays here after signing out. The account is created in Firebase Authentication.</p>
   </>}
-  {s.enabled&&!s.preview&&<p>Sync runs after saved changes, when AndCode returns to the foreground and periodically while open. Wait for a successful sync before switching devices.</p>}
+  {s.enabled&&!s.preview&&<p>Pause and exit saves and automatically syncs your checkpoint. Opening AndCode or returning to it retrieves updates automatically. Wait for Synced before switching devices. Sync now is available as a fallback.</p>}
   {(linked||s.account)&&!s.preview&&<div className="button-row">
    {(s.enabled||s.account&&s.account!=='Sign-out incomplete')&&<button className="button primary" disabled={s.busy||!s.online||s.active} onClick={()=>void s.syncNow()}><RefreshCw size={17}/>{s.enabled?'Sync now':'Retry preview'}</button>}
    <button className="button secondary" disabled={s.busy} onClick={()=>void s.signOut()}><LogOut size={17}/>Turn off and sign out</button>

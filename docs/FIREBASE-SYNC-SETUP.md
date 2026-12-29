@@ -1,6 +1,8 @@
-# AndCode v1.20.0 · Connect your PC and iPhone
+# AndCode v1.20.1 · Connect your PC and iPhone
 
 This guide uses the Firebase console, your existing GitHub repository and the installed AndCode app. You can keep studying locally if you leave sync off. No local development tools are needed.
+
+Already linked in v1.20.0? Keep your existing Firebase project, account and rules. Export backups, then follow step 4 only. The update keeps the same sync metadata and signed-in account.
 
 ## 1. Save a separate backup from each device
 
@@ -29,18 +31,18 @@ This guide uses the Firebase console, your existing GitHub repository and the in
 
 1. Upload the **contents** of the extracted AndCode folder to the root of your existing GitHub repository. Include the new src/sync files, updated pages, other source, scripts, tests and both package files. Preserve directories and check that the upload includes every file. If GitHub limits the upload, use smaller groups and keep the source paths intact. The included dist folder is a reference build, and your workflow rebuilds it.
 2. Keep the existing deployment workflow in .github/workflows and its secrets. Commit the update as usual and check **Actions** until the build and Hosting deployment succeed. Hosting deployment does not publish the Firestore rules.
-3. Open [AndCode](https://andcode-39537.web.app) on both devices and accept the update banner. Confirm **Settings → About AndCode** shows **1.20.0**. Close old tabs if the database upgrade is waiting.
+3. Open [AndCode](https://andcode-39537.web.app) on both devices and accept the update banner. Confirm **Settings → About AndCode** shows **1.20.1**. Close old tabs if the database upgrade is waiting.
 
 ## 5. Connect one device at a time
 
 1. Start with the device holding your most complete history. Open **Settings → Device sync → Manage device sync** or the cloud icon. If prompted, pause active study. Choose **Sign in and preview** with the personal login you created.
 2. Compare the **Device** and **Cloud** counts. An empty cloud is expected on the first setup. Choose **Enable sync and merge** and wait for **Synced**.
 3. Open the second device and sign in with the same login. Review both columns. Independent records are combined and matching attempts are counted once. For conflicts, save the device and cloud copies before choosing a preferred version. This choice applies to all listed conflicts. Confirm and wait for **Synced**.
-4. On the first device select **Sync now** to receive any contributions from the second device. Verify a goal, bookmark, saved lesson or result you recognize.
+4. Return to the first device; it automatically checks for contributions from the second device. Verify a goal, bookmark, saved lesson or result you recognize.
 
 ## When you change devices
 
-On the device you are leaving, open the cloud icon and choose **Pause all and sync**, or use **Sync now** if already paused. Wait for **Synced** before closing the app. On the other device choose **Sync now**, wait for **Synced**, then resume. Use one device at a time. When disconnected, keep working on the same device until it reconnects and finishes syncing. Closing a browser can stop a pending transfer.
+On the device you are leaving, use the normal **Pause and exit** button (or **Pause all and sync** if several sessions are active). Wait for **Synced** before closing. Open or return to the other device; it checks for updates automatically. Wait for **Synced** before resuming. **Sync now** is a fallback, not a required step. Use one device at a time. When disconnected, keep working on the same device until it reconnects and finishes syncing. Closing a browser can stop a pending transfer.
 
 Running timed tests stay on their original device. Submit there, or reopen the original app after the deadline so it can finalize the result. Unrecorded Lab work and appearance preferences stay local. Full backups remain useful because the cloud holds the current merged copy. A full restore replaces local data and turns off automatic sync. Reconnecting will offer a new merge with the existing cloud copy.
 
@@ -54,7 +56,7 @@ Running timed tests stay on their original device. Submit there, or reopen the o
 | Waiting for exam or Pause to sync | Finish the test or pause active sessions on this device. |
 | Data changed during sync | Stop editing on the other device, select Sync now and review the latest copies. |
 | Missing or invalid cloud copy | Export a full backup on each device first. Check the project, rules and app version. Avoid deleting any cloud or browser data. |
-| Offline or changes pending | Keep the app open in the foreground, restore connectivity and select Sync now. Check the last successful sync time. |
+| Offline or changes pending | Keep the app open in the foreground, restore connectivity; sync retries automatically while open. Use Sync now if needed. Check the last successful sync time. |
 
 **Turn off and sign out** stops that device and retains its local records and last merge checkpoint. It leaves the cloud copy for your other device. This personal app is suitable for your own trusted browser profiles. Keep regular private backups.
 
