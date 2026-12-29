@@ -66,6 +66,16 @@ export type Side='device'|'cloud'
 export type Conflict={label:string,device:string,cloud:string}
 const describe=(s:StudySession)=>s.kind==='learn'?s.pilot.title+' · '+s.status+' · step '+(s.position+1):
  (s.kind==='exam'?'Timed exam':s.mode==='review'?'Review':'Practice')+' · '+s.status+' · '+s.slots.filter(x=>x.answer).length+'/'+s.slots.length+' answered'
+// Pausing/resuming alone changes local concurrency metadata, not study progress.
+// Compare only paused untimed copies this way; all answers, positions, item order,
+// content snapshots, timestamps of submitted answers, and terminal state still matter.
+function sameSession(a:StudySession,b:StudySession|undefined){
+ if(!b)return false
+ if(a.kind==='exam'||b.kind==='exam'||a.status!=='paused'||b.status!=='paused')return same(a,b)
+ const {revision:ar,updatedAt:at,...left}=a
+ const {revision:br,updatedAt:bt,...right}=b
+ return same(left,right)
+}
 export function mergeData(base:Collection|undefined,device:Collection,cloud:Collection|undefined,choice?:Side){
  const problems:Conflict[]=[]
  const left=bind(device),right=cloud??empty(),initial=base??empty()
@@ -81,7 +91,15 @@ export function mergeData(base:Collection|undefined,device:Collection,cloud:Coll
  const sessions=items(left.sessions),old=items(initial.sessions)
  for(const s of right.sessions){
   const local=sessions.get(s.id)
-  sessions.set(s.id,local?resolve(local,s,old.get(s.id),describe,'Same session edited on both devices'):s)
+  if(!local){sessions.set(s.id,s);continue}
+  const prior=old.get(s.id)
+  // Prefer the already-published metadata for equivalent paused checkpoints.
+  if(sameSession(local,s)||sameSession(local,prior))sessions.set(s.id,s)
+  else if(sameSession(s,prior))sessions.set(s.id,local)
+  else {
+   problems.push({label:'Same session edited on both devices',device:describe(local),cloud:describe(s)})
+   sessions.set(s.id,choice==='cloud'?s:local)
+  }
  }
  // Different paused sessions competing for the same resume slot need a choice.
  // Preserve the losing session's submitted answers as abandoned history.

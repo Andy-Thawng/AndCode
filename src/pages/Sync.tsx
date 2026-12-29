@@ -51,7 +51,7 @@ export function SyncPage(){
   {s.account&&<p>{s.account}</p>}{last&&<p>Last successful sync · {new Date(last).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})} Yangon</p>}</div></div>
   {s.issue&&<div className="error-banner" role="alert">{s.issue}</div>}
   {!s.online&&<Notice>Offline. Keep studying here and reconnect before switching devices.</Notice>}
-  {s.timed?<Notice>Finish the timed test on this device. Its result will sync after submission.</Notice>:s.active&&<><Notice>Pause active study before switching devices. Your place and draft answers are saved.</Notice><div><button className="button secondary" disabled={s.busy} onClick={()=>void s.pause()}>{s.enabled?'Pause all and sync':'Pause active study'}</button></div></>}
+  {s.timed?<Notice>Finish the timed test on this device. Its result will sync after submission.</Notice>:s.active&&<><Notice>Your place and draft answers are saved automatically. Leaving AndCode pauses untimed study; you can also pause manually.</Notice><div><button className="button secondary" disabled={s.busy} onClick={()=>void s.pause()}>{s.enabled?'Pause all and sync':'Pause active study'}</button></div></>}
   {!linked&&!s.account&&<>
    <p>Sign in with the same AndCode Firebase account on both devices. You can review both copies before enabling automatic sync.</p>
    <form className="sync-form settings-form" onSubmit={e=>{e.preventDefault();const secret=password;setPassword('');void s.signIn(email,secret)}}>
@@ -61,7 +61,7 @@ export function SyncPage(){
    </form>
    <p className="helper-text">Use your personal device. Your study data stays here after signing out. The account is created in Firebase Authentication.</p>
   </>}
-  {s.enabled&&!s.preview&&<p>Pause and exit saves and automatically syncs your checkpoint. Opening AndCode or returning to it retrieves updates automatically. Wait for Synced before switching devices. Sync now is available as a fallback.</p>}
+  {s.enabled&&!s.preview&&<p>Untimed study checkpoints sync automatically while you study. Switching away pauses your session. Open AndCode on your other device to resume the latest synced checkpoint. Sync now is available as a fallback.</p>}
   {(linked||s.account)&&!s.preview&&<div className="button-row">
    {(s.enabled||s.account&&s.account!=='Sign-out incomplete')&&<button className="button primary" disabled={s.busy||!s.online||s.active} onClick={()=>void s.syncNow()}><RefreshCw size={17}/>{s.enabled?'Sync now':'Retry preview'}</button>}
    <button className="button secondary" disabled={s.busy} onClick={()=>void s.signOut()}><LogOut size={17}/>Turn off and sign out</button>

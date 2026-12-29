@@ -1,8 +1,8 @@
-# AndCode v1.20.1 · Connect your PC and iPhone
+# AndCode v1.20.2 · Connect your PC and iPhone
 
 This guide uses the Firebase console, your existing GitHub repository and the installed AndCode app. You can keep studying locally if you leave sync off. No local development tools are needed.
 
-Already linked in v1.20.0? Keep your existing Firebase project, account and rules. Export backups, then follow step 4 only. The update keeps the same sync metadata and signed-in account.
+Already linked in v1.20.0 or v1.20.1? Keep your existing Firebase project, account and rules. Export backups, then follow step 4 only. The update keeps the same sync metadata and signed-in account.
 
 ## 1. Save a separate backup from each device
 
@@ -31,7 +31,7 @@ Already linked in v1.20.0? Keep your existing Firebase project, account and rule
 
 1. Upload the **contents** of the extracted AndCode folder to the root of your existing GitHub repository. Include the new src/sync files, updated pages, other source, scripts, tests and both package files. Preserve directories and check that the upload includes every file. If GitHub limits the upload, use smaller groups and keep the source paths intact. The included dist folder is a reference build, and your workflow rebuilds it.
 2. Keep the existing deployment workflow in .github/workflows and its secrets. Commit the update as usual and check **Actions** until the build and Hosting deployment succeed. Hosting deployment does not publish the Firestore rules.
-3. Open [AndCode](https://andcode-39537.web.app) on both devices and accept the update banner. Confirm **Settings → About AndCode** shows **1.20.1**. Close old tabs if the database upgrade is waiting.
+3. Open [AndCode](https://andcode-39537.web.app) on both devices and accept the update banner. Confirm **Settings → About AndCode** shows **1.20.2**. Close old tabs if the database upgrade is waiting.
 
 ## 5. Connect one device at a time
 
@@ -42,7 +42,7 @@ Already linked in v1.20.0? Keep your existing Firebase project, account and rule
 
 ## When you change devices
 
-On the device you are leaving, use the normal **Pause and exit** button (or **Pause all and sync** if several sessions are active). Wait for **Synced** before closing. Open or return to the other device; it checks for updates automatically. Wait for **Synced** before resuming. **Sync now** is a fallback, not a required step. Use one device at a time. When disconnected, keep working on the same device until it reconnects and finishes syncing. Closing a browser can stop a pending transfer.
+Once linked, study lessons, practice and review normally. AndCode saves local changes and uploads a resumable paused checkpoint while you study. Switching away automatically pauses untimed sessions and attempts to upload remaining progress. Open or return to the other device; it checks for updates automatically. Resume the latest synced session. **Pause and exit** and **Sync now** are optional fallbacks. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. Use one device at a time. When disconnected, keep working on the same device until it reconnects and finishes syncing. iOS can suspend a PWA before the final network transfer, so the other device can only retrieve the last successfully uploaded checkpoint.
 
 Running timed tests stay on their original device. Submit there, or reopen the original app after the deadline so it can finalize the result. Unrecorded Lab work and appearance preferences stay local. Full backups remain useful because the cloud holds the current merged copy. A full restore replaces local data and turns off automatic sync. Reconnecting will offer a new merge with the existing cloud copy.
 
@@ -53,7 +53,8 @@ Running timed tests stay on their original device. Submit there, or reopen the o
 | Sign-in fails | Check the user, password and Email/Password provider in the AndCode project. If needed use the console to reset the study account password. |
 | Hosting or Web app message | Check the [public Hosting configuration](https://andcode-39537.web.app/__/firebase/init.json) for projectId, appId and apiKey. Use the existing HTTPS site. Local preview and GitHub Pages do not supply this endpoint. |
 | Access denied | Verify the database is (default), the rules were published and the quoted UID exactly matches the signed-in user. Keep the owner restriction in place. |
-| Waiting for exam or Pause to sync | Finish the test or pause active sessions on this device. |
+| Waiting for exam | Finish the timed test on its original device. |
+| Checkpoint pending | Untimed study is saved locally; wait for the checkmark or use Pause and exit if necessary. |
 | Data changed during sync | Stop editing on the other device, select Sync now and review the latest copies. |
 | Missing or invalid cloud copy | Export a full backup on each device first. Check the project, rules and app version. Avoid deleting any cloud or browser data. |
 | Offline or changes pending | Keep the app open in the foreground, restore connectivity; sync retries automatically while open. Use Sync now if needed. Check the last successful sync time. |
