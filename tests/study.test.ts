@@ -40,8 +40,8 @@ it('saves hints, completion, and rejects early completion and terminal edits',as
  expect((await startLearning(s.pilot.id,db)).id).not.toBe(s.id)
 })
 it('filters unique pilot questions and rejects shortages or concurrent practice creation',async()=>{
- expect(eligible({...defaultFilters,subject:'A'})).toHaveLength(665)
- expect(eligible({...defaultFilters,subject:'B'})).toHaveLength(215)
+ expect(eligible({...defaultFilters,subject:'A'})).toHaveLength(750)
+ expect(eligible({...defaultFilters,subject:'B'})).toHaveLength(250)
  expect(eligible({...defaultFilters,lesson:'B05.04'})).toHaveLength(5)
  await expect(startPractice({...defaultFilters,lesson:'B05.04'},6,db)).rejects.toThrow()
  await expect(startPractice(defaultFilters,101,db)).rejects.toThrow()

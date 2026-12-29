@@ -1,4 +1,4 @@
-import {displayRationale} from '../content/feedback'
+import {displayRationale,revisionNotice} from '../content/feedback'
 import {useState} from 'react'
 import {Link,useNavigate,useParams,useSearchParams,useLocation} from 'react-router-dom'
 import {Panel,PageHeading,Notice,EmptyState} from '../components/UI'
@@ -6,7 +6,7 @@ import {BookOpen} from 'lucide-react'
 import {BookmarkButton} from '../components/BookmarkButton'
 import {availableQuestions} from '../domain/review'
 import {Blocks} from './Content'
-import {catalog} from '../content/repository'
+import {catalog,previewCounts,revisionCounts} from '../content/repository'
 import {defaultFilters,eligible,results,unfinished,type Filters,type PracticeSession} from '../domain/study'
 import {useStudy} from '../storage/StudyContext'
 import {startPractice} from '../storage/studyRepository'
@@ -16,30 +16,32 @@ export function Practice(){
  const initial=params.get('lesson')??'all'
  const [filters,setFilters]=useState<Filters>({...defaultFilters,lesson:(catalog?.pilots.some(p=>p.id===initial)?initial:'all')})
  const [count,setCount]=useState('5'),[busy,setBusy]=useState(false),[problem,setProblem]=useState('')
- const available=eligible(filters).length
+ const [revisedOnly,setRevisedOnly]=useState(params.get('revised')==='1')
+ const available=eligible(filters,revisedOnly).length
  const active=sessions.find(s=>s.kind!=='learn'&&unfinished(s))
  const history=sessions.filter((s):s is PracticeSession=>s.kind==='practice'&&s.mode!=='review'&&s.status==='completed')
  const modules=catalog?.modules.filter(m=>(filters.subject==='all'||m.subject===filters.subject)&&catalog?.pilots.some(p=>p.id.startsWith(m.id+'.')))??[]
  const lessons=catalog?.pilots.filter(p=>(filters.subject==='all'||p.id[0]===filters.subject)&&(filters.module==='all'||p.id.startsWith(filters.module+'.')))??[]
  return <><PageHeading title="Practice" description="Build problem-solving skills with original pilot questions."/><StudyWarning/><SessionList sessions={sessions.filter(s=>s.kind!=='learn')}/>
- <Panel><h2>Set up practice</h2><p>Choose from {catalog?.pilots.reduce((n,p)=>n+p.questions.length,0)??0} pilot questions. No reviewed questions have been released.</p>
+ <Panel><h2>Set up practice</h2><p>Choose from {previewCounts.questions} pilot questions. No reviewed questions have been released.</p>
  <div className="practice-filters"><label>Subject<select aria-label="Subject" value={filters.subject} onChange={e=>setFilters({...filters,subject:e.target.value as Filters['subject'],module:'all',lesson:'all'})}><option value="all">All subjects</option><option value="A">Subject A</option><option value="B">Subject B</option></select></label>
  <label>Module<select aria-label="Module" value={filters.module} onChange={e=>setFilters({...filters,module:e.target.value,lesson:'all'})}><option value="all">All modules</option>{modules.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
  <label>Lesson<select aria-label="Lesson" value={filters.lesson} onChange={e=>setFilters({...filters,lesson:e.target.value})}><option value="all">All lessons</option>{lessons.map(p=><option key={p.id} value={p.id}>{p.title}</option>)}</select></label>
  <label>Difficulty<select aria-label="Difficulty" value={filters.difficulty} onChange={e=>setFilters({...filters,difficulty:e.target.value as Filters['difficulty']})}><option value="all">All levels</option><option value="F">Foundation</option><option value="I">Intermediate</option><option value="I/stretch">Intermediate / stretch</option><option value="A">Advanced</option></select></label>
  <label>Number of questions<input aria-label="Number of questions" type="number" min={1} max={Math.max(1,Math.min(100,available))} value={count} onChange={e=>setCount(e.target.value)}/></label></div>
+ {revisionCounts.questions>0&&<label className="toggle-label"><input type="checkbox" checked={revisedOnly} onChange={e=>setRevisedOnly(e.target.checked)}/> Revised questions only (Phase 5.1)</label>}
  <p role="status">{available} unique questions available.</p>
  {available>100&&<p className="helper-text">Practice supports up to 100 questions per session. Use filters to study a smaller set.</p>}
  {Number(count)>100&&<Notice>Choose up to 100 questions per session.</Notice>}
  {Number(count)>available&&<Notice>Not enough matching questions. Lower the requested number or change your filters.</Notice>}
  {active&&<Notice>Finish or resume your unfinished practice, review or timed session before starting another.</Notice>}{(error||problem)&&<div role="alert" className="error-banner">{error||problem}</div>}
- <button className="button primary" disabled={loading||busy||!!active||!!error||!Number.isInteger(Number(count))||Number(count)<1||(Number(count)>available||Number(count)>100)} onClick={async()=>{setBusy(true);setProblem('');try{const s=await startPractice(filters,Number(count),undefined,profileId);commit(s);navigate('/practice/session/'+s.id)}catch(e){setProblem(e instanceof Error?e.message:'Unable to start practice.')}finally{setBusy(false)}}}>Start pilot practice</button></Panel>
+ <button className="button primary" disabled={loading||busy||!!active||!!error||!Number.isInteger(Number(count))||Number(count)<1||(Number(count)>available||Number(count)>100)} onClick={async()=>{setBusy(true);setProblem('');try{const s=await startPractice(filters,Number(count),undefined,profileId,revisedOnly);commit(s);navigate('/practice/session/'+s.id)}catch(e){setProblem(e instanceof Error?e.message:'Unable to start practice.')}finally{setBusy(false)}}}>Start pilot practice</button></Panel>
  {history.length>0&&<Panel><h2>Past practice sessions</h2><div className="lesson-list">{history.map(s=><Link key={s.id} to={'/practice/session/'+s.id} className="lesson-row"><div><strong>{results(s).correct} / {s.slots.length} correct</strong><p>{new Date(s.updatedAt).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})}</p></div><span className="status-tag">Results</span></Link>)}</div></Panel>}
  <Link className="text-link" to="/lab">Interactive Lab</Link></>
 }
 function Feedback({slot}:{slot:PracticeSession['slots'][number]}){
  const q=slot.question
- return <div className="lesson-feedback"><strong>{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p><ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}. {o.text}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link></div>
+ return <div className="lesson-feedback"><strong>{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p>{revisionNotice(q)&&<p className="helper-text">{revisionNotice(q)}</p>}<ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}. {o.text}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link></div>
 }
 function Results({s}:{s:PracticeSession}){
  const r=results(s),review=s.mode==='review'

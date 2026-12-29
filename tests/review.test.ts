@@ -99,7 +99,7 @@ it('handles a bank larger than 100 with complete bookmarked pool and bounded uni
  for(const p of catalog!.pilots)await setBookmark({type:'lesson',targetId:p.id,version:p.version},true,db)
  const selection={...base,type:'bookmarks' as const}
  const saved=queue([],await listBookmarks(db),selection,'2026-12-28')
- expect(saved).toHaveLength(880)
+ expect(saved).toHaveLength(1000)
  await expect(startReview(selection,101,db)).rejects.toThrow()
  const row=await startReview(selection,100,db)
  expect(new Set(row.slots.map(s=>keyOf(s.question))).size).toBe(100)

@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {readFileSync,readdirSync} from 'node:fs'
-import {catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
+import {baseCatalog,catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
 import raw from '../src/content/catalog.json'
 import prior from './fixtures/phase46-pilots.json'
 import priorPlan from './fixtures/phase46-plan.json'
@@ -12,10 +12,10 @@ function verify(id:string,answers:(number|string)[]){
 describe('Phase 4.7 content author QA (not independent review)',()=>{
  it('preserves all prior curriculum and reaches all 28 modules and every Subject B topic',()=>{
   expect(raw.pilots.slice(0,96)).toEqual(prior)
-  expect(catalog!.pilots.slice(0,96)).toEqual(prior)
+  expect(baseCatalog!.pilots.slice(0,96)).toEqual(prior)
   expect(raw.modules).toEqual(priorPlan.modules)
   expect(raw.sources.slice(0,priorPlan.sources.length)).toEqual(priorPlan.sources)
-  expect(previewCounts).toEqual({lessons:176,questions:880})
+  expect(previewCounts).toEqual({lessons:181,questions:1000})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
   const b=raw.modules.filter(m=>m.subject==='B').flatMap(m=>m.lessons.map(l=>l.id)).sort()
   expect(raw.pilots.filter(p=>p.id.startsWith('B')).map(p=>p.id).sort()).toEqual(b)
@@ -26,7 +26,7 @@ describe('Phase 4.7 content author QA (not independent review)',()=>{
   for(const [d,n] of [['F',20],['I',60],['I/stretch',20]])expect(newItems.filter(q=>q.difficulty===d)).toHaveLength(n)
   const dir='src/content/generated/'
   const names=readdirSync(dir).filter(x=>/^pack-\d{3}\.json$/.test(x)).sort()
-  expect(names).toHaveLength(22)
+  expect(names).toHaveLength(23)
   const packs=names.map(n=>JSON.parse(readFileSync(dir+n,'utf8')))
   expect(packs.slice(0,12).flat()).toEqual(prior)
   expect(packs.flat()).toEqual(raw.pilots)

@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
+import {baseCatalog,catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
 import raw from '../src/content/catalog.json'
 import original from './fixtures/phase44-pilots.json'
 import {readFileSync,readdirSync} from 'node:fs'
@@ -11,17 +11,17 @@ function verify(id:string,answers:(string|number)[]){
 describe('Phase 4.5 author checks',()=>{
  it('preserves every previous snapshot and complete static pack; covers the expanded target exactly',()=>{
   expect(raw.pilots.slice(0,56)).toEqual(original)
-  expect(catalog!.pilots.slice(0,56)).toEqual(original)
+  expect(baseCatalog!.pilots.slice(0,56)).toEqual(original)
   const dir='src/content/generated/'
   const shards=readdirSync(dir).filter(x=>/^pack-\d{3}\.json$/.test(x)).sort()
-  expect(shards).toHaveLength(22)
+  expect(shards).toHaveLength(23)
   const records=shards.map(x=>JSON.parse(readFileSync(dir+x,'utf8')))
   expect(records.slice(0,7).flat()).toEqual(original)
   expect(records.flat()).toEqual(raw.pilots)
-  expect(previewCounts).toEqual({lessons:176,questions:880})
+  expect(previewCounts).toEqual({lessons:181,questions:1000})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
   const moduleTrack=new Map(raw.modules.map(m=>[m.id,m.track]))
-  expect(['technology','management','strategy','applied'].map(t=>raw.pilots.filter(p=>moduleTrack.get(p.id.split('.')[0])===t).length)).toEqual([91,15,27,43])
+  expect(['technology','management','strategy','applied'].map(t=>raw.pilots.filter(p=>moduleTrack.get(p.id.split('.')[0])===t).length)).toEqual([91,15,32,43])
   expect(raw.pilots.slice(56,76).every(p=>p.objectives.length===3&&p.sections.length===4&&p.guided.hints.length===2&&p.questions.length===5)).toBe(true)
  })
  it('checks floating point and cache arithmetic, rounding and replacement',()=>{

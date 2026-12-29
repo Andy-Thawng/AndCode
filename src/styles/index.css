@@ -327,3 +327,27 @@ dt{color:var(--muted)}dd{margin:0;font-weight:650;text-align:right;overflow-wrap
 .backup-counts tbody th{font-weight:500}
 .backup-confirm{align-items:flex-start;line-height:1.5}
 .backup-confirm input{flex-shrink:0;margin-top:3px}
+
+/* Phase 5.2 assessment targets; reuse existing layout and theme. */
+.assessment-blueprint { margin: 1rem 0; }
+.assessment-targets { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .5rem; }
+.assessment-targets > div { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.65rem .8rem; border:1px solid var(--line); border-radius:.75rem; min-width:0; }
+.assessment-targets span { overflow-wrap:anywhere; }
+.assessment-targets strong { flex-shrink:0; font-variant-numeric:tabular-nums; }
+.assessment-nav-body { display:grid; grid-template-columns:minmax(0,1fr); gap:.75rem; width:100%; min-width:0; }
+.assessment-nav-body[hidden] { display:none; }
+.assessment-nav-body .exam-grid { width:100%; min-width:0; }
+
+/* Device sync */
+.sync-card { overflow-wrap:anywhere; min-width:0 }
+.sync-card .settings-title>div,.sync-form label,.sync-form input { min-width:0; width:100% }
+.sync-form { grid-template-columns:repeat(2,minmax(0,1fr)) auto }
+.sync-options { border:0; padding:0; margin:0; min-width:0 }
+.sync-options legend { font-weight:650; margin-bottom:6px }
+.sync-options label { display:flex; align-items:center; gap:10px; min-height:44px }
+.sync-options input { width:18px; height:18px; accent-color:var(--brand) }
+.sync-conflict { background:var(--raised); border-radius:12px; padding:14px; display:grid; gap:6px }
+.sync-card .backup-counts th,.sync-card .backup-counts td { overflow-wrap:anywhere }
+.sync-card .button { white-space:normal; text-align:center }
+@media(max-width:860px){.sync-form {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.topbar-actions {gap:6px}.topbar-actions .connection-label {display:none}}

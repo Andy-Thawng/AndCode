@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {readFileSync,readdirSync} from 'node:fs'
-import {catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
+import {baseCatalog,catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
 import raw from '../src/content/catalog.json'
 import prior from './fixtures/phase49-pilots.json'
 import priorPlan from './fixtures/phase49-plan.json'
@@ -16,24 +16,24 @@ const verify=(id:string,answers:string[])=>{
 describe('Phase 4.10 author QA — independent review pending',()=>{
  it('preserves every prior lesson, question, source and mapping, and completes the technology track',()=>{
   expect(raw.pilots.slice(0,156)).toEqual(prior)
-  expect(catalog!.pilots.slice(0,156)).toEqual(prior)
+  expect(baseCatalog!.pilots.slice(0,156)).toEqual(prior)
   expect(raw.modules).toEqual(priorPlan.modules)
   expect(raw.sources.slice(0,priorPlan.sources.length)).toEqual(priorPlan.sources)
   expect(raw.pilots.filter(p=>p.id.startsWith('B'))).toEqual(prior.filter(p=>p.id.startsWith('B')))
-  expect(previewCounts).toEqual({lessons:176,questions:880})
+  expect(previewCounts).toEqual({lessons:181,questions:1000})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
   const packs=readdirSync('src/content/generated').filter(n=>/^pack-\d{3}\.json$/.test(n)).sort().map(n=>JSON.parse(readFileSync('src/content/generated/'+n,'utf8')))
-  expect(packs.map(p=>p.length)).toEqual(Array(22).fill(8))
+  expect(packs.map(p=>p.length)).toEqual([...Array(22).fill(8),5])
   expect(packs.slice(0,19).flat()).toEqual(prior.slice(0,152))
   expect(packs.flat()).toEqual(raw.pilots)
-  const newLessons=raw.pilots.slice(156)
+  const newLessons=raw.pilots.slice(156,176)
   expect(newLessons).toHaveLength(20)
   expect(newLessons.every(p=>p.id.startsWith('A'))).toBe(true)
   const questions=newLessons.flatMap(p=>p.questions)
   for(const l of 'ABCD')expect(questions.filter(q=>q.correctOptionId.endsWith('-'+l))).toHaveLength(25)
   for(const [d,n] of [['F',20],['I',60],['I/stretch',20]])expect(questions.filter(q=>q.difficulty===d)).toHaveLength(n)
   const remaining=raw.modules.flatMap(m=>m.lessons).filter(l=>!pilotById(l.id)).map(l=>l.id)
-  expect(remaining).toEqual(['A22.04','A22.07','A23.02','A23.03','A23.05'])
+  expect(remaining).toEqual([])
   const tracks=raw.modules.filter(m=>m.track!=='strategy').flatMap(m=>m.lessons)
   expect(tracks.every(l=>!!pilotById(l.id))).toBe(true)
  })

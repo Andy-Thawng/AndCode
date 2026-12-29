@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {readFileSync,readdirSync} from 'node:fs'
-import {catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
+import {baseCatalog,catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
 import raw from '../src/content/catalog.json'
 import prior from './fixtures/phase48-pilots.json'
 import priorPlan from './fixtures/phase48-plan.json'
@@ -12,17 +12,17 @@ const verify=(id:string,answers:string[])=>{
 describe('Phase 4.9 author QA — independent review pending',()=>{
  it('preserves all prior content, source and syllabus snapshots and full packs',()=>{
   expect(raw.pilots.slice(0,136)).toEqual(prior)
-  expect(catalog!.pilots.slice(0,136)).toEqual(prior)
+  expect(baseCatalog!.pilots.slice(0,136)).toEqual(prior)
   expect(raw.modules).toEqual(priorPlan.modules)
   expect(raw.sources.slice(0,priorPlan.sources.length)).toEqual(priorPlan.sources)
   expect(raw.pilots.filter(p=>p.id.startsWith('B'))).toEqual(prior.filter(p=>p.id.startsWith('B')))
-  expect(previewCounts).toEqual({lessons:176,questions:880})
+  expect(previewCounts).toEqual({lessons:181,questions:1000})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
   const packs=readdirSync('src/content/generated').filter(n=>/^pack-\d{3}\.json$/.test(n)).sort().map(n=>JSON.parse(readFileSync('src/content/generated/'+n,'utf8')))
-  expect(packs).toHaveLength(22)
+  expect(packs).toHaveLength(23)
   expect(packs.slice(0,17).flat()).toEqual(prior)
   expect(packs.flat()).toEqual(raw.pilots)
-  expect(packs.map(p=>p.length)).toEqual(Array(22).fill(8))
+  expect(packs.map(p=>p.length)).toEqual([...Array(22).fill(8),5])
   const newLessons=raw.pilots.slice(136,156)
   expect(newLessons).toHaveLength(20)
   expect(newLessons.every(p=>p.id.startsWith('A'))).toBe(true)

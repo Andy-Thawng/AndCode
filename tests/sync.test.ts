@@ -1,0 +1,185 @@
+import 'fake-indexeddb/auto'
+import Dexie from 'dexie'
+import {describe,it,expect,beforeEach,afterEach} from 'vitest'
+import {randomBytes} from 'node:crypto'
+import {AndCodeDB,openProfile,updatePreferences} from '../src/storage/database'
+import {backupCounts,createFullBackup,digest,parseFullBackup,previewFullRestore,restoreFullBackup} from '../src/storage/fullBackup'
+import {startExam,actExam} from '../src/storage/examRepository'
+import {startLearning,startPractice,startReview,act,listSessions} from '../src/storage/studyRepository'
+import {setBookmark,listBookmarks} from '../src/storage/bookmarkRepository'
+import {completeLab,listLabActivities} from '../src/storage/labRepository'
+import {defaultFilters,metrics,type PracticeSession} from '../src/domain/study'
+import {reviewStats} from '../src/domain/review'
+import {decode,encode,changed,mergeData,empty} from '../src/sync/model'
+import {previewSync,commitSync,pauseForHandoff,recoveryCopies,disconnect} from '../src/sync/repository'
+import {compress,unpack,type Channel,type Remote} from '../src/sync/transport'
+
+class TestChannel implements Channel {
+ owner='project/one'
+ remote:Remote|undefined
+ writes=0
+ afterWrite?:()=>Promise<void>
+ async read(){return this.remote&&{...this.remote}}
+ async write(text:string,expected?:Remote){
+  if(this.remote?.stamp!==expected?.stamp)throw changed()
+  this.remote={text,parts:1,stamp:String(++this.writes)}
+  await this.afterWrite?.()
+  return this.remote.stamp
+ }
+}
+let a:AndCodeDB,b:AndCodeDB,c:TestChannel
+beforeEach(async()=>{
+ a=new AndCodeDB('pc-'+crypto.randomUUID());b=new AndCodeDB('phone-'+crypto.randomUUID())
+ await openProfile(a);await openProfile(b);c=new TestChannel()
+})
+afterEach(async()=>{await a.delete();await b.delete()})
+async function sync(d:AndCodeDB){return commitSync(c,await previewSync(c,d),undefined,d)}
+const lab=()=>({type:'conversion' as const,input:'21',from:10 as const,to:2 as const})
+describe('device sync',()=>{
+ it('upgrades an existing schema 4 profile with saved sessions and leaves local-only operation available',async()=>{
+  const p=await openProfile(a),s=await startLearning('B02.01',a)
+  const name='old-'+crypto.randomUUID(),old=new Dexie(name)
+  old.version(4).stores({profiles:'id, profileId',sessions:'id, profileId, kind, status, updatedAt',bookmarks:'id,profileId,type,targetId',labActivities:'id,profileId,completedAt'})
+  await old.open();await old.table('profiles').put(p);await old.table('sessions').put(s);old.close()
+  const upgraded=new AndCodeDB(name)
+  try{
+   expect(await openProfile(upgraded)).toEqual(p);expect(await listSessions(upgraded)).toEqual([s])
+   expect(await upgraded.syncLinks.count()).toBe(0)
+   expect((await createFullBackup(upgraded)).schemaVersion).toBe(4)
+  }finally{await upgraded.delete()}
+ })
+ it('previews opt-in without writing, merges both devices and preserves per-device preferences and ID isolation',async()=>{
+  await updatePreferences({dailyGoal:35,palette:'ember',reducedMotion:true},a)
+  await updatePreferences({examDate:'2027-04-01',palette:'cherry'},b)
+  const p=await openProfile(a),q=await openProfile(b)
+  await completeLab(crypto.randomUUID(),lab(),a)
+  await completeLab(crypto.randomUUID(),lab(),b)
+  const first=await previewSync(c,a);expect(c.writes).toBe(0);expect(await a.syncLinks.count()).toBe(0)
+  await commitSync(c,first,undefined,a);await sync(b);await sync(a)
+  expect((await openProfile(a)).preferences).toMatchObject({palette:'ember',reducedMotion:true,dailyGoal:35,examDate:'2027-04-01'})
+  expect((await openProfile(b)).preferences).toMatchObject({palette:'cherry',reducedMotion:false,dailyGoal:35,examDate:'2027-04-01'})
+  expect((await listLabActivities(b))).toHaveLength(2)
+  expect(c.remote!.text).not.toContain(p.profileId);expect(c.remote!.text).not.toContain(q.profileId)
+  expect(c.remote!.text).not.toContain('cherry');expect(c.remote!.text).not.toContain('ember')
+  await sync(b);await sync(a);expect(c.writes).toBe(2)
+ })
+ it('preserves paused lesson checkpoints, solution state and a draft answer with exact option order, then syncs completed history once',async()=>{
+  let lesson=await startLearning('B02.07',a)
+  for(let i=0;i<lesson.pilot.sections.length+1;i++)lesson=await act(lesson.id,lesson.revision,{type:'next'},a) as typeof lesson
+  lesson=await act(lesson.id,lesson.revision,{type:'hint'},a) as typeof lesson
+  lesson=await act(lesson.id,lesson.revision,{type:'reveal'},a) as typeof lesson
+  let practice=await startPractice({...defaultFilters,lesson:'B02.10'},1,a)
+  const x=practice.slots[0],wrong=x.optionOrder.find(v=>v!==x.question.correctOptionId)!
+  practice=await act(practice.id,practice.revision,{type:'select',optionId:wrong},a) as PracticeSession
+  await expect(previewSync(c,a)).rejects.toThrow('Pause')
+  await pauseForHandoff(a);await sync(a)
+  expect(c.remote!.text).not.toContain(lesson.pilot.guided.solution)
+  await sync(b)
+  const records=await listSessions(b),row=records.find(s=>s.id===practice.id) as PracticeSession
+  expect(records.find(s=>s.id===lesson.id)).toMatchObject({position:lesson.position,solution:true,hints:1,status:'paused',pilot:lesson.pilot})
+  expect(row.slots).toEqual(practice.slots)
+  let s=await act(row.id,row.revision,{type:'resume'},b)
+  s=await act(s.id,s.revision,{type:'submit'},b)
+  s=await act(s.id,s.revision,{type:'next'},b)
+  await sync(b);await sync(a);await sync(a)
+  expect(metrics(await listSessions(a)).answered).toBe(1)
+  expect(reviewStats(await listSessions(a),'2027-01-01').mistakes).toBe(1)
+  const review=await startReview({type:'mistakes',filters:defaultFilters,includeDue:false,includeMistakes:true,includeBookmarks:false},1,a)
+  await pauseForHandoff(a);await sync(a);await sync(b)
+  expect((await listSessions(b)).find(x=>x.id===review.id)).toMatchObject({mode:'review',status:'paused',reviewType:'mistakes',slots:review.slots})
+ })
+ it('propagates bookmark removals while preserving unrelated offline additions from both sides',async()=>{
+  const l=await startLearning('A01.01',a),q=l.pilot.questions[0]
+  const target={type:'lesson' as const,targetId:l.pilot.id,version:l.pilot.version}
+  await pauseForHandoff(a);await setBookmark(target,true,a);await sync(a);await sync(b)
+  await setBookmark(target,false,b)
+  await setBookmark({type:'question',targetId:q.id,version:q.version},true,a)
+  await sync(a);await sync(b);await sync(a)
+  expect((await listBookmarks(a)).map(x=>x.targetId)).toEqual([q.id])
+  expect((await listBookmarks(b)).map(x=>x.targetId)).toEqual([q.id])
+ })
+ it('blocks live exam transfer and then preserves finalized calibration, answers and timestamps',async()=>{
+  let e=await startExam('a60',a)
+  e=await actExam(e.id,e.revision,{type:'select',optionId:e.slots[0].question.correctOptionId},a)
+  await expect(pauseForHandoff(a)).rejects.toThrow('timed exam')
+  await expect(sync(a)).rejects.toThrow('timed exam')
+  expect(c.writes).toBe(0)
+  e=await actExam(e.id,e.revision,{type:'submit'},a)
+  await sync(a);await sync(b)
+  expect((await listSessions(b))[0]).toEqual({...e,profileId:(await openProfile(b)).profileId})
+  expect(backupCounts(await createFullBackup(b))).toMatchObject({exams:1,answers:1})
+ })
+ it('keeps conflicting copies for review, supports ordinary backup recovery and only resolves on explicit choice',async()=>{
+  const s=await startLearning('A01.01',a);await pauseForHandoff(a);await sync(a);await sync(b)
+  for(const d of [a,b]){
+   let l=(await listSessions(d))[0]
+   l=await act(s.id,l.revision,{type:'resume'},d)
+   l=await act(s.id,l.revision,{type:'next'},d)
+   if(d===a)l=await act(s.id,l.revision,{type:'next'},d)
+   await pauseForHandoff(d)
+  }
+  await sync(a)
+  const p=await previewSync(c,b)
+  expect(p.merged.problems).toHaveLength(1)
+  await expect(commitSync(c,p,undefined,b)).rejects.toThrow('conflicting')
+  const files=await recoveryCopies(p)
+  for(const file of files)expect(await parseFullBackup(JSON.stringify(file))).toEqual(file)
+  expect(files.map(f=>f.sessions[0].position)).toEqual([1,2])
+  await commitSync(c,p,'cloud',b)
+  expect((await listSessions(b))[0].position).toBe(2)
+  await sync(b);expect(c.writes).toBe(2)
+ })
+ it('retains two independent practice histories but only one resume slot after explicit resolution',async()=>{
+  const p=await startPractice(defaultFilters,3,a),q=await startPractice(defaultFilters,2,b)
+  await pauseForHandoff(a);await pauseForHandoff(b)
+  await sync(a);const v=await previewSync(c,b)
+  expect(v.merged.problems[0].label).toContain('resume slot')
+  await commitSync(c,v,'device',b);await sync(a)
+  for(const d of [a,b]){
+   const list=await listSessions(d)
+   expect(list.find(x=>x.id===p.id)?.status).toBe('abandoned')
+   expect(list.find(x=>x.id===q.id)?.status).toBe('paused')
+  }
+ })
+ it('rejects stale cloud commits, stale local previews, unexpected missing copies and edits made in flight',async()=>{
+  await sync(a);await sync(b);await updatePreferences({dailyGoal:29},a)
+  const staleRemote=await previewSync(c,a)
+  await updatePreferences({dailyGoal:34},b);await sync(b)
+  await expect(commitSync(c,staleRemote,undefined,a)).rejects.toThrow('changed')
+  const staleLocal=await previewSync(c,a);await updatePreferences({dailyGoal:26},a)
+  await expect(commitSync(c,staleLocal,'device',a)).rejects.toThrow('changed')
+  const conflict=await previewSync(c,a);expect(conflict.merged.problems[0].label).toBe('Daily goal')
+  c.afterWrite=async()=>{await updatePreferences({dailyGoal:45},a)}
+  await expect(commitSync(c,conflict,'device',a)).rejects.toThrow('changed')
+  expect((await openProfile(a)).preferences.dailyGoal).toBe(45)
+  c.remote=undefined;await expect(previewSync(c,a)).rejects.toThrow('missing')
+ })
+ it('refuses wrong-account sync and malformed copies, disables automatic sync on backup restore and excludes metadata from backups',async()=>{
+  await sync(a)
+  await disconnect(a)
+  expect((await a.syncLinks.get('personal'))?.enabled).toBe(false)
+  c.owner='project/other';await expect(previewSync(c,a)).rejects.toThrow('original account')
+  c.owner='project/one'
+  const saved=c.remote!
+  c.remote={...saved,text:'{}'};await expect(previewSync(c,a)).rejects.toThrow('invalid')
+  c.remote=saved;await sync(a)
+  const backup=await createFullBackup(a)
+  expect(JSON.stringify(backup)).not.toContain('project/one')
+  const preview=await previewFullRestore(JSON.stringify(backup),a)
+  await restoreFullBackup(preview.backup,preview.currentKey,a)
+  expect(await a.syncLinks.count()).toBe(0)
+ })
+ it('round-trips multi-part gzip payloads and rejects damaged bytes and invalid snapshots',async()=>{
+  const text=randomBytes(680000).toString('base64')
+  const parts=await compress(text),hash=await digest(text)
+  expect(parts.length).toBeGreaterThan(1)
+  expect(await unpack(parts,hash)).toBe(text)
+  await expect(unpack(parts.slice(1),hash)).rejects.toThrow('validation')
+  await expect(unpack(parts,'0'.repeat(64))).rejects.toThrow('validation')
+  const s=await startLearning('A01.01',a);await pauseForHandoff(a)
+  const encoded=encode(await createFullBackup(a))
+  expect(decode(encoded).sessions[0].id).toBe(s.id)
+  expect(()=>decode(encoded.replace('A01.01@','Z99.99@'))).toThrow('invalid')
+  expect(mergeData(undefined,empty(),empty()).problems).toEqual([])
+ })
+})

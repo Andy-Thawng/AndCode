@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {readFileSync,readdirSync} from 'node:fs'
-import {catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
+import {baseCatalog,catalog,pilotById,previewCounts,releasedCounts} from '../src/content/repository'
 import raw from '../src/content/catalog.json'
 import prior from './fixtures/phase47-pilots.json'
 import priorPlan from './fixtures/phase47-plan.json'
@@ -13,10 +13,10 @@ const fmt=(n:number)=>n.toLocaleString('en-US')
 describe('Phase 4.8 author QA (not independent review)',()=>{
  it('preserves all prior records and expands Subject A only',()=>{
   expect(raw.pilots.slice(0,116)).toEqual(prior)
-  expect(catalog!.pilots.slice(0,116)).toEqual(prior)
+  expect(baseCatalog!.pilots.slice(0,116)).toEqual(prior)
   expect(raw.modules).toEqual(priorPlan.modules)
   expect(raw.sources.slice(0,priorPlan.sources.length)).toEqual(priorPlan.sources)
-  expect(previewCounts).toEqual({lessons:176,questions:880})
+  expect(previewCounts).toEqual({lessons:181,questions:1000})
   expect(releasedCounts).toEqual({lessons:0,questions:0})
   expect(raw.pilots.filter(p=>p.id.startsWith('B'))).toEqual(prior.filter(p=>p.id.startsWith('B')))
   const newLessons=raw.pilots.slice(116,136)
@@ -28,9 +28,9 @@ describe('Phase 4.8 author QA (not independent review)',()=>{
   for(const [d,n] of [['F',20],['I',60],['I/stretch',20]])expect(items.filter(q=>q.difficulty===d)).toHaveLength(n)
   const dir='src/content/generated/'
   const names=readdirSync(dir).filter(x=>/^pack-\d{3}\.json$/.test(x)).sort()
-  expect(names).toHaveLength(22)
+  expect(names).toHaveLength(23)
   const packs=names.map(n=>JSON.parse(readFileSync(dir+n,'utf8')))
-  expect(packs.every(p=>p.length===8)).toBe(true)
+  expect(packs.slice(0,-1).every(p=>p.length===8)&&packs.at(-1).length===5).toBe(true)
   expect(packs.slice(0,14).flat()).toEqual(prior.slice(0,112))
   expect(packs.flat()).toEqual(raw.pilots)
  })

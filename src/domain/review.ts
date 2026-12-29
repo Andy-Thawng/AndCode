@@ -1,5 +1,5 @@
 import {z} from 'zod'
-import {catalog} from '../content/repository'
+import {catalog,questionCandidates,pilotById,questionById,hasLessonRevision,hasQuestionRevision} from '../content/repository'
 import {type Question} from '../content/schema'
 import {eligible,type StudySession,type Filters,type ReviewType} from './study'
 import {dayKey} from './preferences'
@@ -28,10 +28,19 @@ export function buildReview(sessions:StudySession[]):ReviewItem[]{
  }
  return [...map.values()].sort((a,b)=>a.due.localeCompare(b.due)||a.key.localeCompare(b.key))
 }
-export const availableQuestions=()=>catalog?.pilots.flatMap(p=>p.questions)??[]
+export const availableQuestions=():Question[]=>[...questionCandidates('all','all','all')]
+// A known QA revision preserves bookmark intent without rewriting the stored
+// bookmark or attributing old answers to a new question version.
+export function bookmarkMatches(saved:BookmarkTarget,target:BookmarkTarget){
+ if(saved.type!==target.type||saved.targetId!==target.targetId)return false
+ if(saved.version===target.version)return true
+ return target.type==='lesson'
+  ?pilotById(target.targetId)?.version===target.version&&hasLessonRevision(saved.targetId,saved.version)
+  :questionById(target.targetId)?.version===target.version&&hasQuestionRevision({id:saved.targetId,version:saved.version})
+}
 export function savedQuestion(q:Question,bookmarks:Bookmark[]){
- const p=catalog?.pilots.find(p=>p.id===q.lessonId)
- return bookmarks.some(b=>b.type==='question'&&b.targetId===q.id&&b.version===q.version||b.type==='lesson'&&b.targetId===q.lessonId&&b.version===p?.version)
+ const p=pilotById(q.lessonId)
+ return bookmarks.some(b=>bookmarkMatches(b,{type:'question',targetId:q.id,version:q.version})||!!p&&bookmarkMatches(b,{type:'lesson',targetId:p.id,version:p.version}))
 }
 export type ReviewSelection={type:ReviewType,filters:Filters,includeDue:boolean,includeMistakes:boolean,includeBookmarks:boolean}
 export function queue(sessions:StudySession[],bookmarks:Bookmark[],selection:ReviewSelection,today=dayKey()):Question[]{

@@ -1,0 +1,134 @@
+import {test,expect,webkit,devices,type BrowserContext,type Page} from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+// This suite is explicitly opt-in. All Firebase calls must be redirected to
+// loopback emulators and the test browser never uses any production credentials.
+test.describe('Firebase emulator',()=>{
+ test.skip(process.env.ANDCODE_EMULATORS!=='1','Needs local Auth and Firestore emulators with test.rules and a placeholder account.')
+ test.describe.configure({mode:'serial'})
+ test.setTimeout(150000)
+ test('two independent devices can merge, hand off a paused lesson, reconnect and sign out',async({browser})=>{
+  let commits=0
+  async function route(context:BrowserContext){
+   await context.route('**/*',async r=>{
+    const req=r.request(),u=new URL(req.url())
+    if(u.pathname==='/__/firebase/init.json')return r.fulfill({json:{projectId:'andcode-39537',apiKey:'demo-api-key',appId:'1:123:web:abc'}})
+    if(u.hostname==='localhost'||u.hostname==='127.0.0.1')return r.continue()
+    const store=u.hostname==='firestore.googleapis.com'
+    if(!store&&!['identitytoolkit.googleapis.com','securetoken.googleapis.com'].includes(u.hostname))return r.abort()
+    const url=store?'http://127.0.0.1:8080'+u.pathname.replace('andcode-39537','demo-andcode')+u.search:
+      'http://127.0.0.1:9099/'+u.hostname+u.pathname+u.search
+    if(store&&u.pathname.endsWith(':commit'))commits++
+    const response=await r.fetch({url,headers:{...req.headers(),host:store?'127.0.0.1:8080':'127.0.0.1:9099'},postData:req.postData()?.replaceAll('andcode-39537','demo-andcode')??undefined})
+    const body=(await response.text()).replaceAll('demo-andcode','andcode-39537')
+    if(!response.ok()&&response.status()!==404)console.info('Test server response',u.hostname,u.pathname,response.status(),body.slice(0,200))
+    await r.fulfill({status:response.status(),contentType:'application/json',headers:{'access-control-allow-origin':'*'},body})
+   })
+  }
+  const mobileKit=process.env.ANDCODE_WEBKIT_PHONE==='1'?await webkit.launch({headless:true,args:[],executablePath:webkit.executablePath()}):undefined
+  const desktop=await browser.newContext({serviceWorkers:'block'})
+  const phone=await (mobileKit??browser).newContext({...(mobileKit?devices['iPhone 13']:{}),serviceWorkers:'block',viewport:{width:320,height:820},baseURL:'http://localhost:4173'})
+  try{
+   await route(desktop);await route(phone)
+   const a=await desktop.newPage(),b=await phone.newPage()
+   async function setup(page:Page){
+    await page.goto('/sync')
+    await page.getByLabel('Email',{exact:true}).fill('owner@example.test')
+    await page.getByLabel('Password',{exact:true}).fill('local-test-fixture')
+    await page.getByRole('button',{name:'Sign in and preview'}).click()
+    await expect(page.getByRole('heading',{name:'Review before syncing'})).toBeVisible({timeout:15000})
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    await page.getByRole('button',{name:'Enable sync and merge'}).click()
+    await expect(page.getByRole('heading',{name:'Synced',exact:true})).toBeVisible({timeout:15000})
+   }
+   await a.goto('/settings')
+   await a.getByLabel('Daily question goal').fill('37')
+   await a.getByRole('button',{name:'Save preferences'}).click()
+   await expect(a.getByRole('status')).toContainText('Settings saved')
+   await a.goto('/learn/lesson/B02.01')
+   await a.getByRole('button',{name:'Start pilot lesson'}).click()
+   await a.getByRole('button',{name:'Next section'}).click()
+   await expect(a.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','2')
+   await a.getByRole('link',{name:/Device sync/}).click()
+   await a.getByRole('button',{name:'Pause active study'}).click()
+   await expect(a.getByRole('button',{name:'Sign in and preview'})).toBeEnabled()
+   await setup(a)
+   expect(commits).toBe(1)
+   await setup(b)
+   expect(commits).toBe(1)
+   const audit=await new AxeBuilder({page:b}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
+   expect(audit.violations.map(x=>x.id)).toEqual([])
+   await b.goto('/settings')
+   await expect(b.getByLabel('Daily question goal')).toHaveValue('37')
+   await b.goto('/learn/lesson/B02.01')
+   await b.getByRole('button',{name:'Resume lesson'}).click()
+   await expect(b.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','2')
+   await b.getByRole('button',{name:'Next section'}).click()
+   await expect(b.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','3')
+   await b.getByRole('link',{name:/Device sync/}).click()
+   await b.getByRole('button',{name:'Pause all and sync'}).click()
+   await expect.poll(()=>commits,{timeout:10000}).toBe(2)
+   await expect(b.getByRole('heading',{name:'Synced',exact:true})).toBeVisible()
+   await a.reload()
+   await a.getByRole('button',{name:'Sync now'}).click()
+   await expect(a.getByRole('heading',{name:'Synced',exact:true})).toBeVisible()
+   await a.goto('/learn/lesson/B02.01')
+   await a.getByRole('button',{name:'Resume lesson'}).click()
+   await expect(a.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','3')
+   await b.goto('/settings')
+   await expect(b.getByRole('link',{name:/Device sync · Synced/})).toBeVisible({timeout:20000})
+   await phone.setOffline(true)
+   await b.getByLabel('Daily question goal').fill('41')
+   await b.getByRole('button',{name:'Save preferences'}).click()
+   await expect(b.getByRole('status')).toContainText('Settings saved')
+   await expect(b.getByRole('link',{name:/Device sync · Offline/})).toBeVisible()
+   expect(commits).toBe(2)
+   await phone.setOffline(false)
+   await expect.poll(()=>commits,{timeout:20000}).toBe(3)
+   await b.getByRole('link',{name:/Device sync ·/}).click()
+   await expect(b.getByRole('heading',{name:'Synced',exact:true})).toBeVisible({timeout:15000})
+   await phone.setOffline(true)
+   await b.getByRole('button',{name:'Turn off and sign out'}).click()
+   await phone.setOffline(false)
+   await expect(b.getByRole('button',{name:'Sign in and preview'})).toBeVisible()
+   await b.reload()
+   await expect(b.getByRole('heading',{name:'Sync off'})).toBeVisible()
+   await b.goto('/settings')
+   await expect(b.getByLabel('Daily question goal')).toHaveValue('41')
+  }finally{await desktop.close();await phone.close();await mobileKit?.close()}
+ })
+
+ test('published rule template isolates the owner and rejects invalid data and stale commits',async()=>{
+  async function account(method:string,email:string){
+   const res=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:'+method+'?key=demo-api-key',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:'local-test-fixture',returnSecureToken:true})
+   })
+   expect(res.ok).toBe(true)
+   const user=await res.json()
+   return {uid:user.localId,headers:{Authorization:'Bearer '+user.idToken,'Content-Type':'application/json'}}
+  }
+  const owner=await account('signInWithPassword','owner@example.test')
+  const other=await account('signUp','other@example.test')
+  const root='projects/demo-andcode/databases/(default)/documents'
+  const url='http://127.0.0.1:8080/v1/'+root
+  const base='/andcodeUsers/'+owner.uid+'/sync'
+  const head=base+'/head'
+  const get=(path:string,headers?:Record<string,string>)=>fetch(url+path,{headers})
+  const denied=(r:Response)=>expect([401,403]).toContain(r.status)
+  denied(await get(head))
+  denied(await get(head,other.headers))
+  denied(await get('/andcodeUsers/'+other.uid+'/sync/head',other.headers))
+  denied(await get(base,owner.headers))
+  const current=await get(head,owner.headers)
+  expect(current.ok).toBe(true)
+  const {fields,updateTime}=await current.json()
+  const commit=(headers:Record<string,string>,value:unknown,guard?:unknown)=>fetch(url+':commit',{
+   method:'POST',headers,body:JSON.stringify({writes:[{update:{name:root+head,fields:value},currentDocument:guard}]})
+  })
+  denied(await commit(other.headers,fields))
+  denied(await commit(owner.headers,{bad:{stringValue:'incomplete'}}))
+  const stale=await commit(owner.headers,fields,{exists:false})
+  expect([400,409]).toContain(stale.status)
+  const recheck=await get(head,owner.headers)
+  expect((await recheck.json()).updateTime).toBe(updateTime)
+ })
+})

@@ -2,7 +2,7 @@ import {useState} from 'react'
 import {Link,useParams,useNavigate} from 'react-router-dom'
 import {ArrowLeft,BookOpen,CheckCircle2,ChevronRight,ClipboardList,LockKeyhole} from 'lucide-react'
 import {Panel,PageHeading,Notice,Status,EmptyState,ExternalLink} from '../components/UI'
-import {catalog,moduleById,pilotById,plannedLessonById} from '../content/repository'
+import {catalog,moduleById,pilotById,plannedLessonById,lessonCompletionKey,hasLessonRevision} from '../content/repository'
 import type {ContentBlock,Pilot} from '../content/schema'
 import {BookmarkButton} from '../components/BookmarkButton'
 import {useStudy} from '../storage/StudyContext'
@@ -13,7 +13,7 @@ const difficultyLabels={F:'Foundation',I:'Intermediate',A:'Advanced'}
 export function ContentError(){return <Panel><EmptyState icon={BookOpen} title="Content unavailable" description="The content pack did not pass validation or the requested item does not exist." action={<Link className="button secondary" to="/learn">Back to Learn</Link>}/></Panel>}
 export function ModulePage(){
  const {moduleId=''}=useParams();const m=moduleById(moduleId)
- const {sessions}=useStudy();const completed=new Set(sessions.filter(s=>s.kind==='learn'&&s.status==='completed').map(s=>s.kind==='learn'?s.pilot.id+'@'+s.pilot.version:''))
+ const {sessions}=useStudy();const completed=new Set(sessions.filter(s=>s.kind==='learn'&&s.status==='completed').map(s=>s.kind==='learn'?lessonCompletionKey(s.pilot.id,s.pilot.version):''))
  if(!m)return <ContentError/>
  return <><Link className="text-link" to={'/learn?subject='+m.subject}><ArrowLeft size={18}/> Learn</Link><PageHeading title={m.title} description={'Subject '+m.subject+' · '+m.lessons.length+' planned lessons'}/>
   <Panel><h2>Module overview</h2><p>Recommended prerequisites: {m.prerequisites}</p><p>Syllabus scope: {m.scope}</p></Panel>
@@ -28,7 +28,7 @@ function LearningReader({s,onComplete}:{s:LearningSession,onComplete:()=>void}){
  const section=pilot.sections[s.position-1]
  const command=(type:'next'|'back'|'hint'|'reveal'|'complete'|'resume')=>void run(s,{type},type==='complete'?onComplete:undefined)
  if(s.status==='completed')return <Panel><h2>Pilot lesson completed</h2><p>You have read the lesson. This is not a mastery score.</p><div className="button-row"><Link className="button primary" to={'/practice?lesson='+pilot.id}>Practice this lesson</Link><Link className="button secondary" to={'/learn/module/'+pilot.id.split('.')[0]}>Return to module</Link></div></Panel>
- return <><Panel className="reader-panel"><ProgressLine value={s.position+1} max={last+1} label="Lesson section"/><p className="helper-text">Your last saved section is restored when you return.</p>{error&&<div role="alert" className="error-banner">{error}</div>}
+ return <><Panel className="reader-panel"><ProgressLine value={s.position+1} max={last+1} label="Lesson section"/><p className="helper-text">Your last saved section is restored when you return.</p>{hasLessonRevision(pilot.id,pilot.version)&&<Notice>This is your saved earlier lesson version. The latest clarification is available when you start this lesson again.</Notice>}{error&&<div role="alert" className="error-banner">{error}</div>}
  {s.status==='paused'?<><h2>Lesson paused</h2><button className="button primary" disabled={busy} onClick={()=>command('resume')}>Resume lesson</button></>:<>
  {s.position===0?<><h2>Learning objectives</h2><ul className="lesson-bullets">{pilot.objectives.map(o=><li key={o.id}>{o.text}</li>)}</ul></>:s.position===guided?<><h2>Guided exercise</h2><Blocks items={pilot.guided.prompt}/>{pilot.guided.hints.slice(0,s.hints).map((v,i)=><div className="lesson-feedback" key={i}><strong>Hint {i+1}</strong><p>{v}</p></div>)}<div className="button-row">{s.hints<pilot.guided.hints.length&&<button className="button secondary" disabled={busy} onClick={()=>command('hint')}>Show hint {s.hints+1}</button>}{!s.solution&&<button className="button primary" disabled={busy} onClick={()=>command('reveal')}>Show solution</button>}</div>{s.solution&&<div className="lesson-feedback"><strong>Solution</strong><p>{pilot.guided.solution}</p></div>}</>:s.position===last?<><h2>Summary</h2><p>{pilot.summary}</p><h3>References</h3>{pilot.sourceIds.map(id=>{const source=catalog?.sources.find(x=>x.id===id);return source?<ExternalLink key={id} href={source.url}>{source.title}</ExternalLink>:null})}<p>Original content · version {pilot.version}. Independent review pending.</p></>:section?<><h2>{section.title}</h2><Blocks items={section.blocks}/></>:null}
  <div className="button-row"><button className="button secondary" disabled={busy||s.position===0} onClick={()=>command('back')}>Previous section</button><button className="button primary" disabled={busy} onClick={()=>command(s.position===last?'complete':'next')}>{s.position===last?'Complete lesson':'Next section'}</button></div>
@@ -40,7 +40,7 @@ function Reader({pilot}:{pilot:Pilot}){
  const {sessions,loading,error,commit,profileId}=useStudy(),[started,setStarted]=useState<string|null>(null),[busy,setBusy]=useState(false),[problem,setProblem]=useState('')
  const existing=sessions.find(s=>s.kind==='learn'&&s.pilot.id===pilot.id&&unfinished(s)) as LearningSession|undefined
  const terminal=sessions.find(s=>s.id===started&&s.kind==='learn'&&s.status==='completed') as LearningSession|undefined
- const complete=sessions.some(s=>s.kind==='learn'&&s.pilot.id===pilot.id&&s.pilot.version===pilot.version&&s.status==='completed')
+ const complete=sessions.some(s=>s.kind==='learn'&&s.pilot.id===pilot.id&&lessonCompletionKey(s.pilot.id,s.pilot.version)===pilot.id+'@'+pilot.version&&s.status==='completed')
  if(existing||terminal)return <LearningReader key={(existing||terminal)!.profileId+":"+(existing||terminal)!.id} s={(existing||terminal)!} onComplete={()=>setStarted((existing||terminal)!.id)}/>
  return <Panel><h2>Learning objectives</h2><ul className="lesson-bullets">{pilot.objectives.map(o=><li key={o.id}>{o.text}</li>)}</ul><p>Recommended prerequisites: {pilot.prerequisites}</p><p>{pilot.minutes.join('–')} minutes · {pilot.scope}</p>{complete&&<Notice>Previously completed pilot lesson. You can study it again.</Notice>}{(error||problem)&&<div role="alert" className="error-banner">{error||problem}</div>}<button className="button primary" disabled={loading||busy||!!error} onClick={async()=>{setBusy(true);setProblem('');try{const row=await startLearning(pilot.id,undefined,profileId);commit(row);setStarted(row.id)}catch{setProblem('Could not start the lesson. Check local storage.')}finally{setBusy(false)}}}><BookOpen size={19}/> {complete?'Study again':'Start pilot lesson'}</button><Link className="text-link" to={'/practice?lesson='+pilot.id}>Practice pilot questions</Link><h3>References</h3>{pilot.sourceIds.map(id=>{const source=catalog?.sources.find(x=>x.id===id);return source?<ExternalLink key={id} href={source.url}>{source.title}</ExternalLink>:null})}</Panel>
 }

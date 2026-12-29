@@ -1,5 +1,7 @@
+import {useSync} from '../sync/SyncContext'
 import { useEffect,useRef,useState } from 'react'
-import { Palette, Target, Download, Upload, HardDrive, Smartphone, Info, Check, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Cloud, Palette, Target, Download, Upload, HardDrive, Smartphone, Info, Check, RefreshCw } from 'lucide-react'
 import { useProfile } from '../storage/ProfileContext'
 import { usePwa } from '../pwa/PwaContext'
 import { createBackup, parseBackup, restoreBackup, markExported, openProfile, type FoundationBackup } from '../storage/database'
@@ -11,7 +13,7 @@ function SettingsRow({icon:Icon,title,description}:{icon:typeof Target,title:str
 }
 export function Settings(){
  const {profile,save,loading}=useProfile()
- const pwa=usePwa()
+ const pwa=usePwa(),sync=useSync()
  const [goal,setGoal]=useState('')
  const [date,setDate]=useState('')
  const [busy,setBusy]=useState(false)
@@ -92,7 +94,12 @@ export function Settings(){
   {fixed&&<p className="helper-text">This palette preserves Andō's original fixed appearance.</p>}
  </Panel>
  <Panel className="settings-panel">
-  <SettingsRow icon={HardDrive} title="Local data" description="Your settings, pilot study records and bookmarks are stored on this device, not in the cloud."/>
+  <SettingsRow icon={Cloud} title="Device sync" description={sync.status}/>
+  <p>Pause study and sync before changing devices. Timed tests stay here until submitted.</p>
+  <Link className="text-link" to="/sync">Manage device sync</Link>
+ </Panel>
+ <Panel className="settings-panel">
+  <SettingsRow icon={HardDrive} title="Local data" description="Study records are saved on this device. Cloud sync is optional."/>
   <p className="storage-info">{storageInfo}</p><p className="helper-text">Clearing site data or browser eviction can remove local records. Back up your study data regularly.</p>
   <div className="button-row"><button className="button secondary" onClick={()=>void requestPersistence()}>Request persistent storage</button><button aria-label="Refresh storage status" className="icon-button" onClick={()=>void inspectStorage()}><RefreshCw size={18}/></button></div>
   <div className="divider"/>
@@ -112,6 +119,6 @@ export function Settings(){
   {pwa.installSupported&&!pwa.standalone?<button className="button primary" onClick={()=>void pwa.install()}>Install AndCode</button>:!pwa.standalone&&<p className="helper-text">On iPhone, open in Safari, tap Share, then Add to Home Screen. On desktop, use the browser install option if offered.</p>}
   <p className="helper-text">First load needs internet. Offline readiness means the foundation shell is cached; future content will have its own download status.</p>
  </Panel>
- <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.16.2 · Dependency Security &amp; Maintenance (Phase 4.10)</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">Cloud synchronization remains a later milestone; full backups are manual and local.</p></Panel>
+ <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.20.0 · Cross-Device Synchronization</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">This release adds optional Firebase sync for your study records. Earlier study records remain saved. Independent review and learner trials remain pending.</p><Link className="text-link" to="/practice?revised=1">Practice revised questions</Link><p className="helper-text">Full backups are manual and local. Sync does not replace a backup.</p></Panel>
  </>
 }

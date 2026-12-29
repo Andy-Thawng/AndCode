@@ -1,4 +1,5 @@
 import type {Question} from './schema'
+import {hasQuestionRevision,questionById} from './repository'
 
 // Version 0.2 snapshots are deliberately unchanged for backup and attempt compatibility.
 // Their author rationales used original option letters. Use letter-free rendering so
@@ -22,3 +23,5 @@ const legacy:Record<string,string>={
  'B05.04-Q05':'Separate assignments enforce role conflicts, submitted state gates approval, approved state gates payment, and independent read-only audit remains intact.'
 }
 export function displayRationale(q:Question){return q.version==='0.2.0'&&Object.hasOwn(legacy,q.id)?legacy[q.id]:q.rationale}
+
+export function revisionNotice(q:Question){return hasQuestionRevision(q)?'Earlier question version. Your saved answer and result are unchanged; new practice uses the revised version '+questionById(q.id)?.version+'.':null}
