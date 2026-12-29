@@ -579,7 +579,7 @@ test('full backup previews counts, cancels safely, replaces rather than merges a
  await expect(page.getByText('1 recorded guided exercises',{exact:false})).toBeVisible()
  await other.close()
 })
-test('full import on a fresh offline browser, invalid-file safety and mobile preview accessibility',async({page,browser})=>{
+test('full import on a fresh offline browser, invalid-file safety and mobile preview accessibility',async({page,browser,baseURL})=>{
  await page.goto('/settings')
  await page.getByRole('button',{name:'Ember',exact:true}).click()
  await expect(page.getByRole('button',{name:'Ember',exact:true})).toHaveAttribute('aria-pressed','true')
@@ -588,7 +588,7 @@ test('full import on a fresh offline browser, invalid-file safety and mobile pre
  const path=await (await download).path()
  const other=await browser.newContext({viewport:{width:320,height:844}})
  try{
-  const p=await other.newPage();await p.goto('http://localhost:4173/settings')
+  const p=await other.newPage();await p.goto(new URL('/settings',baseURL).href)
   await expect(p.getByRole('button',{name:'Blue',exact:true})).toBeVisible()
   await expect(p.getByText('Ready',{exact:true})).toBeVisible({timeout:20000})
   await other.setOffline(true)
@@ -746,7 +746,7 @@ test('supplement bank is available offline with combined question counts, bookma
 test('Phase 5.1 revision-only practice and clarified notation operate offline',async({page,context})=>{
  await page.setViewportSize({width:320,height:844})
  await page.goto('/settings')
- await expect(page.getByText('Version 1.20.1',{exact:false})).toBeVisible()
+ await expect(page.getByText('Version 1.20.2',{exact:false})).toBeVisible()
  await expect(page.getByText('Ready',{exact:true})).toBeVisible({timeout:20000})
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true)
  await context.setOffline(true)

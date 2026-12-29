@@ -44,7 +44,7 @@ export function Shell({children}:{children:ReactNode}){
       <nav aria-label="Main navigation" className="sidebar-nav">
         {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20}/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15}/></NavLink>)}
       </nav>
-      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.20.1</small></div>
+      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.20.2</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
@@ -52,7 +52,7 @@ export function Shell({children}:{children:ReactNode}){
         <span className="desktop-context">ITPEC FE Preparation</span>
         <div className="topbar-actions">
           <span className="connection-label" title={pwa.online?'Network available':'Offline'}>{pwa.online?<Wifi size={18}/>:<WifiOff size={18}/>}<span>{pwa.online?'Online':'Offline'}</span></span>
-          <Link to="/sync" className="icon-button sync-shortcut" aria-label={'Device sync · '+sync.status} title={sync.status}>{sync.issue||sync.preview?<CloudAlert size={20}/>:sync.status==='Synced'?<CheckCircle2 size={20}/>:<Cloud size={20}/>}</Link>
+          <Link to="/sync" className="icon-button sync-shortcut" aria-label={'Device sync · '+sync.status} title={sync.status}>{sync.issue||sync.preview?<CloudAlert size={20}/>:(sync.status==='Synced'||sync.status==='Checkpoint synced')?<CheckCircle2 size={20}/>:<Cloud size={20}/>}</Link>
           <Link to="/settings" className="icon-button" aria-label="Settings"><Settings size={21}/></Link>
         </div>
       </header>

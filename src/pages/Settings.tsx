@@ -95,7 +95,7 @@ export function Settings(){
  </Panel>
  <Panel className="settings-panel">
   <SettingsRow icon={Cloud} title="Device sync" description={sync.status}/>
-  <p>Pause study and sync before changing devices. Timed tests stay here until submitted.</p>
+  <p>Untimed study checkpoints sync automatically. Leaving AndCode pauses study. Timed tests stay here until submitted.</p>
   <Link className="text-link" to="/sync">Manage device sync</Link>
  </Panel>
  <Panel className="settings-panel">
@@ -119,6 +119,6 @@ export function Settings(){
   {pwa.installSupported&&!pwa.standalone?<button className="button primary" onClick={()=>void pwa.install()}>Install AndCode</button>:!pwa.standalone&&<p className="helper-text">On iPhone, open in Safari, tap Share, then Add to Home Screen. On desktop, use the browser install option if offered.</p>}
   <p className="helper-text">First load needs internet. Offline readiness means the foundation shell is cached; future content will have its own download status.</p>
  </Panel>
- <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.20.1 · Automatic Synchronization Refinement</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">This release adds optional Firebase sync for your study records. Earlier study records remain saved. Independent review and learner trials remain pending.</p><Link className="text-link" to="/practice?revised=1">Practice revised questions</Link><p className="helper-text">Full backups are manual and local. Sync does not replace a backup.</p></Panel>
+ <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.20.2 · Seamless Study Handoff</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">This release adds optional Firebase sync for your study records. Earlier study records remain saved. Independent review and learner trials remain pending.</p><Link className="text-link" to="/practice?revised=1">Practice revised questions</Link><p className="helper-text">Full backups are manual and local. Sync does not replace a backup.</p></Panel>
  </>
 }

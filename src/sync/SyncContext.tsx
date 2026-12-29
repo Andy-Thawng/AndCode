@@ -4,7 +4,7 @@ import {db,type SyncLink} from '../storage/database'
 import {useStudy} from '../storage/StudyContext'
 import {usePwa} from '../pwa/PwaContext'
 import {useProfile} from '../storage/ProfileContext'
-import {commitSync,disconnect,pauseForHandoff,previewSync,syncReadiness,type Preview} from './repository'
+import {commitSync,disconnect,pauseForHandoff,autoPauseForHandoff,previewSync,syncReadiness,uploadCheckpoint,type Preview} from './repository'
 import {changed,SyncProblem,type Side} from './model'
 import type {Channel} from './transport'
 
@@ -32,13 +32,13 @@ function message(e:unknown){
 export function SyncProvider({children}:{children:ReactNode}){
  const {profile}=useProfile(),{sessions,loading}=useStudy(),{online}=usePwa()
  const [link,setLink]=useState<SyncLink>(),[preview,setPreview]=useState<Preview>(),[account,setAccount]=useState('')
- const [checking,setChecking]=useState(true),[linkReady,setLinkReady]=useState(false)
+ const [checking,setChecking]=useState(true),[recovering,setRecovering]=useState(false),[linkReady,setLinkReady]=useState(false)
  const [busy,setBusy]=useState(false),[issue,setIssue]=useState(''),[pending,setPending]=useState(true)
  const seenLink=useRef(false)
  const lock=useRef(false),counter=useRef(0),connection=useRef<Channel|undefined>(undefined)
  const active=sessions.some(s=>s.status==='active'),timed=sessions.some(s=>s.status==='active'&&s.kind==='exam')
  const enabled=!!link?.enabled
- const status=enabled&&!online?'Offline · saved here':(busy||checking&&enabled&&!active)?'Syncing…':issue?'Check sync':preview?'Review merge':!enabled?'Sync off':timed?'Waiting for exam':active?'Pause to sync':pending?'Changes pending':'Synced'
+ const status=enabled&&!online?'Offline · saved here':(busy||checking&&enabled&&!timed)?'Syncing…':issue?'Check sync':preview?'Review merge':!enabled?'Sync off':timed?'Waiting for exam':active?(pending?'Checkpoint pending':'Checkpoint synced'):pending?'Changes pending':'Synced'
  useEffect(()=>{
   const sub=liveQuery(()=>db.syncLinks.get('personal')).subscribe({
    next(value){if(!seenLink.current&&value?.enabled)setChecking(true);seenLink.current=true;setLink(value);setLinkReady(true);if(!value?.enabled){setChecking(false);connection.current=undefined;setAccount('');setPending(true);setPreview(undefined)}},
@@ -55,17 +55,27 @@ export function SyncProvider({children}:{children:ReactNode}){
   try{await fn(valid)}catch(e){if(valid()){setIssue(message(e));setPreview(undefined)}}
   finally{lock.current=false;setBusy(false);setChecking(false)}
  }
- async function perform(valid:()=>boolean,first=false){
+ async function perform(valid:()=>boolean,first=false,checkpoint=false){
   if(!navigator.onLine)throw new SyncProblem('Offline. Progress is saved here and will sync when connected.')
   const auth=await import('./firebase')
   const user=(await auth.getAuthClient()).currentUser
   if(!user)throw new SyncProblem('Sign in again to resume syncing.')
   const channel=auth.channel(user)
   if(!valid())throw changed()
-  const p=await previewSync(channel)
-  if(!valid())throw changed()
   setAccount(user.email??'Personal account')
   connection.current=channel
+  if(checkpoint&&!first){
+   const result=await uploadCheckpoint(channel,db,valid)
+   if(!valid())return
+   if(result.kind==='saved'){setLink(result.link);return}
+   if(result.kind==='retry'||result.kind==='idle')return
+   // The cloud moved while we were active. Pause before any incoming merge;
+   // the regular merge preview still protects both versions of conflicting work.
+   const stopped=await autoPauseForHandoff()
+   if(stopped==='exam'||stopped==='off')return
+  }
+  const p=await previewSync(channel)
+  if(!valid())throw changed()
   if(!first&&!p.local.link?.enabled)throw changed()
   if(first||p.merged.problems.length){setPreview(p);return}
   setLink(await commitSync(channel,p,undefined,db,valid));setPending(false)
@@ -98,18 +108,22 @@ export function SyncProvider({children}:{children:ReactNode}){
  }
  const syncNow=()=>run(valid=>perform(valid,!enabled))
  const pause=()=>run(async valid=>{await pauseForHandoff();if(enabled)await perform(valid)})
- // Keep one scheduler alive across pause and incoming profile-epoch changes.
- // A foreground request does not get postponed by subsequent local edits.
- const invoke=useRef(syncNow)
- invoke.current=syncNow
+ // The lifecycle watcher stays mounted while enrolled, including offline.
+ // Local pausing cannot wait for a network lock or for a foreground timer.
+ const invoke=useRef((checkpoint:boolean)=>run(valid=>perform(valid,false,checkpoint)))
+ invoke.current=(checkpoint:boolean)=>run(valid=>perform(valid,false,checkpoint))
+ const blocked=useRef(false)
+ blocked.current=!!preview
  useEffect(()=>{
-  if(!enabled||!online||preview){setChecking(false);return}
-  let stopped=false,timer:number|undefined,due=Infinity,allowHidden=false
-  let ready=false,activeLocal=true,first=true,wasActive=false,dirty=false
+  if(!enabled){setChecking(false);setRecovering(false);return}
+  let stopped=false,timer:number|undefined,blurTimer:number|undefined,due=Infinity,allowHidden=false
+  let ready=false,activeLocal=false,timedLocal=false,dirty=false,lastCheckpoint=0
+  let recovery:Promise<unknown>|undefined,needsPull=false,away=document.visibilityState==='hidden'
   const visible=()=>document.visibilityState!=='hidden'
+  const finishRefresh=()=>{needsPull=false;setRecovering(false);setChecking(false)}
   const clear=()=>{window.clearTimeout(timer);timer=undefined;due=Infinity;allowHidden=false}
   function schedule(ms:number,hidden=false){
-   if(stopped)return
+   if(stopped||blocked.current||!navigator.onLine)return
    allowHidden||=hidden
    const at=Date.now()+ms
    if(timer!==undefined&&due<=at)return
@@ -117,55 +131,94 @@ export function SyncProvider({children}:{children:ReactNode}){
    timer=window.setTimeout(async()=>{
     const canRunHidden=allowHidden
     clear()
-    if(stopped||!ready||activeLocal||!navigator.onLine){setChecking(false);return}
-    if(!visible()&&!canRunHidden){setChecking(false);return}
-    if(lock.current){schedule(250,canRunHidden);return}
-    // A new session may have started after the last liveQuery emission.
+    if(stopped)return
+    if(blocked.current||!navigator.onLine){finishRefresh();return}
+    if(!visible()&&!canRunHidden){finishRefresh();return}
+    if(recovery||lock.current){schedule(200,canRunHidden);return}
     try{
      const current=await syncReadiness()
      if(stopped)return
-     if(!current.linked||current.active){setChecking(false);return}
-     if(lock.current){schedule(250,canRunHidden);return}
-     await invoke.current()
-    }catch{if(!stopped){setChecking(false);setIssue('Local sync status could not be read. Your records are kept.')}}
+     if(blocked.current||!current.linked||current.timed){finishRefresh();return}
+     if(recovery||lock.current){schedule(200,canRunHidden);return}
+     if(current.active){
+      if(!current.dirty){finishRefresh();return}
+      const remaining=lastCheckpoint+4000-Date.now()
+      if(remaining>0){schedule(remaining,canRunHidden);return}
+      lastCheckpoint=Date.now()
+     }
+     await invoke.current(current.active)
+     if(!stopped&&!recovery&&!current.active)finishRefresh()
+     // An active upload may have converted to a normal reconciliation.
+     // If a foreground handoff started meanwhile, its own queued pull clears the gate.
+    }catch{if(!stopped){finishRefresh();setIssue('Local sync status could not be read. Your records are kept.')}}
    },ms)
   }
-  const refresh=()=>{
-   if(!visible()||stopped)return
-   if(ready&&activeLocal)return
-   setChecking(true)
+  function refresh(){
+   if(stopped||!visible()||blocked.current||!navigator.onLine)return
+   if(ready&&timedLocal)return
+   if(!activeLocal)setChecking(true)
    schedule(0)
   }
-  // Read all relevant tables including the merge checkpoint in one transaction.
-  // The incoming merge updates both together, so it does not echo an upload.
+  function handoff(foreground:boolean){
+   if(stopped)return
+   if(foreground){needsPull=true;setRecovering(true);if(navigator.onLine&&!blocked.current)setChecking(true)}
+   if(!recovery){
+    recovery=autoPauseForHandoff().then(result=>{
+     if(stopped)return
+     // The exact finalized session is now durable even with no network.
+     if((result==='paused'||result==='idle')&&navigator.onLine&&!blocked.current&&(result==='paused'||needsPull||dirty))schedule(0,true)
+     else finishRefresh()
+    }).catch(()=>{
+     if(!stopped){finishRefresh();setIssue('Automatic pause could not finish. Your saved checkpoint is kept.')}
+    }).finally(()=>{
+     recovery=undefined
+    })
+   }
+  }
   const sub=liveQuery(()=>syncReadiness()).subscribe({
    next(value){
     if(stopped)return
-    ready=true;activeLocal=value.active
-    const startup=first,paused=wasActive&&!value.active
-    const changedDirty=value.dirty
-    first=false;wasActive=value.active;dirty=changedDirty
+    const paused=ready&&activeLocal&&!value.active
+    ready=true;activeLocal=value.active;timedLocal=value.timed;dirty=value.dirty
     setPending(dirty)
-    if(!value.linked||value.active){clear();setChecking(false);return}
-    if(startup){if(visible())refresh();else if(dirty)schedule(0,true)}
-    else if(paused){schedule(0,true)}
-    else if(dirty){schedule(600,true)}
+    if(!value.linked||timedLocal){clear();finishRefresh();return}
+    if(paused)schedule(0,true)
+    else if(dirty)schedule(activeLocal?Math.max(700,lastCheckpoint+4000-Date.now()):600,!activeLocal)
    },
-   error(){setChecking(false);setIssue('Could not watch local study changes. Try Sync now.')}
+   error(){finishRefresh();setIssue('Could not watch local study changes. Try Sync now.')}
   })
-  // Mobile Safari/PWA restores may emit pageshow instead of focus. Hidden pages
-  // do not poll. Saved changes can still start best-effort upload while hidden.
-  const onVisibility=()=>{if(visible())refresh();else if(ready&&!activeLocal&&dirty)schedule(0,true)}
-  const onPageHide=()=>{if(ready&&!activeLocal&&dirty)schedule(0,true)}
+  // Cold start recovers untimed sessions left active by an abruptly suspended
+  // PWA before making a normal pull. Timed tests continue on their own device.
+  handoff(visible())
+  const leave=()=>{away=true;window.clearTimeout(blurTimer);handoff(false)}
+  const returnToApp=()=>{
+   window.clearTimeout(blurTimer)
+   if(!visible())return
+   if(away){away=false;handoff(true)}else refresh()
+  }
+  const onVisibility=()=>{if(visible())returnToApp();else leave()}
+  const onPageShow=(event:PageTransitionEvent)=>{if(event.persisted)away=true;returnToApp()}
+  // Desktop application switching may blur rather than hide the page. Avoid
+  // pausing from a fleeting focus change (e.g. opening a native control).
+  const onBlur=()=>{window.clearTimeout(blurTimer);blurTimer=window.setTimeout(leave,350)}
+  const onOffline=()=>{clear();finishRefresh()}
+  const onOnline=()=>{if(visible())returnToApp();else if(dirty)schedule(0,true)}
   document.addEventListener('visibilitychange',onVisibility)
-  window.addEventListener('focus',refresh)
-  window.addEventListener('pageshow',refresh)
-  window.addEventListener('pagehide',onPageHide)
-  const poll=window.setInterval(()=>{if(visible()&&ready&&!activeLocal&&!lock.current)schedule(0)},30000)
-  return ()=>{stopped=true;sub.unsubscribe();clearInterval(poll);clear();document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('focus',refresh);window.removeEventListener('pageshow',refresh);window.removeEventListener('pagehide',onPageHide)}
- },[enabled,online,!!preview])
- // Keep the receiving screen read-only until the incoming epoch is visible.
- const refreshing=(!linkReady||checking||!!link?.enabled&&link.profileId!==profile?.profileId||enabled&&loading)&&online&&!active
+  window.addEventListener('focus',returnToApp)
+  window.addEventListener('blur',onBlur)
+  window.addEventListener('pageshow',onPageShow)
+  window.addEventListener('pagehide',leave)
+  window.addEventListener('online',onOnline)
+  window.addEventListener('offline',onOffline)
+  const poll=window.setInterval(()=>{if(visible()&&ready&&!timedLocal&&(!activeLocal||dirty)&&!lock.current)schedule(0)},30000)
+  // A dirty active session interrupted by a fast browser shutdown has a recent
+  // projected checkpoint. Retry a missed/failed checkpoint while still studying.
+  const activePoll=window.setInterval(()=>{if(visible()&&ready&&activeLocal&&!timedLocal&&dirty&&!lock.current)schedule(0)},5000)
+  return ()=>{stopped=true;sub.unsubscribe();clearInterval(poll);clearInterval(activePoll);clear();window.clearTimeout(blurTimer);document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('focus',returnToApp);window.removeEventListener('blur',onBlur);window.removeEventListener('pageshow',onPageShow);window.removeEventListener('pagehide',leave);window.removeEventListener('online',onOnline);window.removeEventListener('offline',onOffline)}
+ },[enabled])
+ // Block stale study controls during a true foreground recovery, but never
+ // interrupt a timed exam or the reader during a foreground checkpoint upload.
+ const refreshing=(!linkReady||recovering||checking||!!link?.enabled&&link.profileId!==profile?.profileId||enabled&&loading)&&online&&!timed
  function cancel(){void signOut()}
  return <Context.Provider value={{link,checking:refreshing,enabled,active,timed,online,busy,preview,issue,status,account,signIn,signOut,syncNow,confirm,cancel,pause}}>{children}</Context.Provider>
 }

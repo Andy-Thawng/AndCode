@@ -11,7 +11,7 @@ import {completeLab,listLabActivities} from '../src/storage/labRepository'
 import {defaultFilters,metrics,type PracticeSession} from '../src/domain/study'
 import {reviewStats} from '../src/domain/review'
 import {decode,encode,changed,mergeData,empty} from '../src/sync/model'
-import {previewSync,commitSync,pauseForHandoff,recoveryCopies,disconnect,syncReadiness} from '../src/sync/repository'
+import {previewSync,commitSync,pauseForHandoff,recoveryCopies,disconnect,syncReadiness,autoPauseForHandoff,uploadCheckpoint} from '../src/sync/repository'
 import {compress,unpack,type Channel,type Remote} from '../src/sync/transport'
 
 class TestChannel implements Channel {
@@ -64,21 +64,121 @@ describe('device sync',()=>{
   await sync(b);await sync(a);expect(c.writes).toBe(2)
  })
  it('detects only syncable dirtiness, pauses and incoming merges without an upload echo',async()=>{
-  expect(await syncReadiness(a)).toEqual({linked:false,active:false,dirty:false})
+  expect(await syncReadiness(a)).toEqual({linked:false,active:false,timed:false,dirty:false})
   await sync(a);await sync(b)
-  expect(await syncReadiness(a)).toEqual({linked:true,active:false,dirty:false})
+  expect(await syncReadiness(a)).toEqual({linked:true,active:false,timed:false,dirty:false})
   await updatePreferences({palette:'ember',reducedMotion:true},a)
   expect((await syncReadiness(a)).dirty).toBe(false)
   const s=await startLearning('B02.01',a)
-  expect(await syncReadiness(a)).toEqual({linked:true,active:true,dirty:true})
+  expect(await syncReadiness(a)).toEqual({linked:true,active:true,timed:false,dirty:true})
   await act(s.id,s.revision,{type:'pause'},a)
-  expect(await syncReadiness(a)).toEqual({linked:true,active:false,dirty:true})
+  expect(await syncReadiness(a)).toEqual({linked:true,active:false,timed:false,dirty:true})
   await sync(a);await sync(b)
   expect((await syncReadiness(a)).dirty).toBe(false)
   expect((await syncReadiness(b)).dirty).toBe(false)
   expect(c.writes).toBe(2)
   await disconnect(b)
   expect((await syncReadiness(b)).linked).toBe(false)
+ })
+ it('uploads a paused projection during active study and materializes the identical checkpoint on leave',async()=>{
+  await sync(a);await sync(b)
+  let s=await startLearning('B02.01',a)
+  s=await act(s.id,s.revision,{type:'next'},a) as typeof s
+  expect(await uploadCheckpoint(c,a)).toMatchObject({kind:'saved'})
+  expect((await listSessions(a))[0]).toEqual(s)
+  expect((await syncReadiness(a)).dirty).toBe(false)
+  expect(decode(c.remote!.text).sessions[0]).toMatchObject({status:'paused',position:1})
+  // Repeated checkpoints and eventual auto-pause do not echo cloud writes.
+  await uploadCheckpoint(c,a);expect(c.writes).toBe(2)
+  expect(await autoPauseForHandoff(a)).toBe('paused')
+  expect(await autoPauseForHandoff(a)).toBe('idle')
+  expect((await syncReadiness(a)).dirty).toBe(false)
+  await sync(a);await sync(b)
+  expect(c.writes).toBe(2)
+  expect((await listSessions(b))[0]).toMatchObject({id:s.id,status:'paused',position:1})
+ })
+ it('recovers an abruptly closed active sender without a false conflict after the receiver continues',async()=>{
+  await sync(a);await sync(b)
+  let s=await startLearning('A01.01',a)
+  s=await act(s.id,s.revision,{type:'next'},a) as typeof s
+  await uploadCheckpoint(c,a);await sync(b)
+  let row=(await listSessions(b))[0]
+  row=await act(row.id,row.revision,{type:'resume'},b)
+  row=await act(row.id,row.revision,{type:'next'},b)
+  await autoPauseForHandoff(b);await sync(b)
+  // The sender never got the hide event; cold startup recovery pauses it now.
+  expect((await listSessions(a))[0].status).toBe('active')
+  await autoPauseForHandoff(a)
+  const p=await previewSync(c,a);expect(p.merged.problems).toHaveLength(0)
+  await commitSync(c,p,undefined,a)
+  expect((await listSessions(a))[0]).toMatchObject({position:2,status:'paused'})
+ })
+ it('keeps a newer answer made during checkpoint acknowledgement and advances the baseline safely',async()=>{
+  await sync(a)
+  let s=await startPractice({...defaultFilters,lesson:'B02.10'},1,a)
+  const option=s.slots[0].optionOrder[0]
+  s=await act(s.id,s.revision,{type:'select',optionId:option},a) as PracticeSession
+  c.afterWrite=async()=>{s=await act(s.id,s.revision,{type:'submit'},a) as PracticeSession}
+  expect(await uploadCheckpoint(c,a)).toMatchObject({kind:'saved'})
+  expect((await listSessions(a))[0]).toEqual(s)
+  expect((await syncReadiness(a)).dirty).toBe(true)
+  c.afterWrite=undefined
+  await uploadCheckpoint(c,a);await sync(b)
+  expect((await listSessions(b))[0]).toMatchObject({status:'paused',slots:s.slots})
+ })
+ it('refuses a divergent cloud during an active checkpoint and preserves conflict choice',async()=>{
+  await sync(a);await sync(b)
+  const s=await startLearning('B02.01',a)
+  await autoPauseForHandoff(a);await sync(a);await sync(b)
+  for(const d of [a,b]){
+   let row=(await listSessions(d))[0]
+   row=await act(s.id,row.revision,{type:'resume'},d)
+   row=await act(s.id,row.revision,{type:'next'},d)
+   if(d===b)await act(s.id,row.revision,{type:'next'},d)
+  }
+  await uploadCheckpoint(c,b)
+  const before=c.writes
+  expect(await uploadCheckpoint(c,a)).toEqual({kind:'reconcile'})
+  expect(c.writes).toBe(before)
+  expect((await listSessions(a))[0]).toMatchObject({status:'active',position:1})
+  await autoPauseForHandoff(a)
+  const p=await previewSync(c,a);expect(p.merged.problems).toHaveLength(1)
+  await expect(commitSync(c,p,undefined,a)).rejects.toThrow('conflicting')
+  await commitSync(c,p,'cloud',a);expect((await listSessions(a))[0]).toMatchObject({position:2})
+ })
+ it('does not auto-pause unlinked study or transmit active timed exam drafts',async()=>{
+  const l=await startLearning('A01.01',a)
+  expect(await autoPauseForHandoff(a)).toBe('off')
+  expect((await listSessions(a))[0]).toEqual(l)
+  await pauseForHandoff(a);await sync(a)
+  let e=await startExam('a60',a)
+  e=await actExam(e.id,e.revision,{type:'select',optionId:e.slots[0].optionOrder[0]},a)
+  const before=c.writes
+  expect(await autoPauseForHandoff(a)).toBe('exam')
+  expect(await uploadCheckpoint(c,a)).toEqual({kind:'idle'})
+  expect(await syncReadiness(a)).toMatchObject({timed:true,active:true})
+  expect(c.writes).toBe(before)
+  expect((await listSessions(a)).find(x=>x.id===e.id)).toEqual(e)
+ })
+ it('uploads an active review with its original order and never revives a disconnected link',async()=>{
+  // Create an incorrect submitted answer so a review session can be started.
+  let practice=await startPractice({...defaultFilters,lesson:'B02.10'},1,a)
+  const wrong=practice.slots[0].optionOrder.find(o=>o!==practice.slots[0].question.correctOptionId)!
+  practice=await act(practice.id,practice.revision,{type:'select',optionId:wrong},a) as PracticeSession
+  practice=await act(practice.id,practice.revision,{type:'submit'},a) as PracticeSession
+  await act(practice.id,practice.revision,{type:'next'},a)
+  await sync(a);await sync(b)
+  let review=await startReview({type:'mistakes',filters:defaultFilters,includeDue:false,includeMistakes:true,includeBookmarks:false},1,a)
+  review=await act(review.id,review.revision,{type:'select',optionId:review.slots[0].optionOrder[0]},a) as PracticeSession
+  await uploadCheckpoint(c,a)
+  await sync(b)
+  expect((await listSessions(b)).find(x=>x.id===review.id)).toMatchObject({mode:'review',status:'paused',slots:review.slots})
+  expect((await listSessions(a)).find(x=>x.id===review.id)).toEqual(review)
+  review=await act(review.id,review.revision,{type:'submit'},a) as PracticeSession
+  c.afterWrite=async()=>{await disconnect(a)}
+  expect(await uploadCheckpoint(c,a)).toEqual({kind:'idle'})
+  expect((await a.syncLinks.get('personal'))?.enabled).toBe(false)
+  expect((await listSessions(a)).find(x=>x.id===review.id)).toEqual(review)
  })
  it('preserves paused lesson checkpoints, solution state and a draft answer with exact option order, then syncs completed history once',async()=>{
   let lesson=await startLearning('B02.07',a)
