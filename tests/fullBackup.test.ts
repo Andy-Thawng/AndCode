@@ -184,7 +184,7 @@ it('restores a v1.7.0 Phase 4.1 backup with an older pilot and its frozen questi
  const restored=await createFullBackup(target)
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(l.pilot.id).toBe('A09.02')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it('restores a v1.8.0 Phase 4.2 backup with its previous lesson, answer and bookmark',async()=>{
@@ -203,7 +203,7 @@ it('restores a v1.8.0 Phase 4.2 backup with its previous lesson, answer and book
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A10.04')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it('restores a v1.9.0 pre-sharding backup, preserving learning and practice records',async()=>{
@@ -222,7 +222,7 @@ it('restores a v1.9.0 pre-sharding backup, preserving learning and practice reco
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A09.06')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it('restores a v1.10.0 sharded-curriculum backup with lesson, answer and bookmark intact',async()=>{
@@ -242,7 +242,7 @@ it('restores a v1.10.0 sharded-curriculum backup with lesson, answer and bookmar
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A03.02')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it('restores a v1.11.0 Phase 4.5 backup with lesson, answer and bookmark intact',async()=>{
@@ -262,7 +262,7 @@ it('restores a v1.11.0 Phase 4.5 backup with lesson, answer and bookmark intact'
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A09.09')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it('restores a v1.12.0 Phase 4.6 backup with lesson, answer and bookmark intact',async()=>{
@@ -282,7 +282,7 @@ it('restores a v1.12.0 Phase 4.6 backup with lesson, answer and bookmark intact'
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A18.01')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it('restores a v1.13.0 Phase 4.7 backup with lesson, answer and bookmark intact',async()=>{
@@ -302,7 +302,7 @@ it('restores a v1.13.0 Phase 4.7 backup with lesson, answer and bookmark intact'
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A17.01')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it('restores a v1.14.0 Phase 4.8 backup with lesson, answer and bookmark intact',async()=>{
@@ -322,7 +322,7 @@ it('restores a v1.14.0 Phase 4.8 backup with lesson, answer and bookmark intact'
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A01.09')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it('restores a v1.15.0 Phase 4.9 backup with lesson, answer and bookmark intact',async()=>{
@@ -342,7 +342,7 @@ it('restores a v1.15.0 Phase 4.9 backup with lesson, answer and bookmark intact'
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A09.10')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })
 
 it.each(['1.16.0','1.16.1','1.16.2'])('restores a v%s Phase 4.10 backup with lesson, answer and bookmark intact',async(appVersion)=>{
@@ -362,5 +362,5 @@ it.each(['1.16.0','1.16.1','1.16.2'])('restores a v%s Phase 4.10 backup with les
  expect(restored.sessions).toEqual(b.sessions.map(s=>({...s,profileId:restored.profile.profileId})))
  expect(restored.bookmarks.map(x=>[x.targetId,x.version])).toEqual(b.bookmarks.map(x=>[x.targetId,x.version]))
  expect(l.pilot.id).toBe('A11.03')
- expect(restored.appVersion).toBe('1.20.2')
+ expect(restored.appVersion).toBe('1.20.3')
 })

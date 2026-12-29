@@ -4,6 +4,7 @@ import {changed,SyncProblem} from './model'
 export type Remote={stamp:string,parts:number,text:string}
 export interface Channel {
  owner:string
+ peek?:()=>Promise<string|undefined>
  read:(cached?:Pick<Remote,'text'|'stamp'>)=>Promise<Remote|undefined>
  write:(text:string,expected?:Remote)=>Promise<string>
 }
@@ -64,8 +65,8 @@ export function firestore(projectId:string,uid:string,token:()=>Promise<string>)
   if(status===429)return new SyncProblem('Firebase is rate-limiting sync. Your work is saved locally. Try again later.')
   return new SyncProblem('Cloud sync is unavailable. Check the Firestore database and network, then retry.')
  }
- async function get(i:number){
-  const res=await fetchLimited(endpoint+name(i),{headers:{Authorization:'Bearer '+await token()}})
+ async function get(i:number,metadata=false){
+  const res=await fetchLimited(endpoint+name(i)+(metadata?'?mask.fieldPaths=format&mask.fieldPaths=parts&mask.fieldPaths=hash&mask.fieldPaths=run':''),{headers:{Authorization:'Bearer '+await token()}})
   if(!res.ok){
    if(res.status===404&&res.body?.error?.status==='NOT_FOUND'&&i===0)return undefined
    throw problem(res.status,res.body?.error?.status)
@@ -74,14 +75,19 @@ export function firestore(projectId:string,uid:string,token:()=>Promise<string>)
   if(doc?.name!==name(i)||typeof doc.updateTime!=='string'||!Number.isFinite(Date.parse(doc.updateTime))||!doc.fields)throw bad()
   return doc
  }
- return {
-  owner:projectId+'/'+uid,
-  async read(cached){
-   const head=await get(0)
-   if(!head)return undefined
+ function metadata(head:any){
    const f=head.fields,parts=Number(f.parts?.integerValue),stamp=head.updateTime
    const hash=f.hash?.stringValue,run=f.run?.stringValue
    if(f.format?.integerValue!=='1'||!Number.isInteger(parts)||parts<1||parts>partLimit||typeof hash!=='string'||!/^[a-f0-9]{64}$/.test(hash)||typeof run!=='string'||!run)throw bad()
+   return {f,parts,stamp,hash,run}
+ }
+ return {
+  owner:projectId+'/'+uid,
+  async peek(){const head=await get(0,true);return head?metadata(head).stamp:undefined},
+  async read(cached){
+   const head=await get(0)
+   if(!head)return undefined
+   const {f,parts,stamp,hash,run}=metadata(head)
    if(stamp===cached?.stamp&&cached&&await digest(cached.text)===hash)return {stamp,parts,text:cached.text}
    const chunks=[f.payload?.bytesValue]
    for(let i=1;i<parts;i++){

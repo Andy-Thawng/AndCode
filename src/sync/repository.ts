@@ -33,6 +33,22 @@ export async function syncReadiness(d=db){
   return {linked:true,active:running.length>0,timed:false,dirty:encode(projection(state))!==link.baseline}
  })
 }
+// A cheap head-only check; the ordinary guarded merge validates any changed payload.
+export async function probeIncoming(channel:Channel,d=db,allowed=()=>true){
+ const link=await d.transaction('r',d.profiles,d.sessions,d.syncLinks,async()=>{
+  const l=await d.syncLinks.get('personal'),p=await d.profiles.get('personal')
+  if(!l?.enabled||l.profileId!==p?.profileId||!allowed())return
+  if(l.owner!==channel.owner)throw new SyncProblem('This local profile belongs to another sync account. Sign in with the original account.')
+  if(await d.sessions.where('status').equals('active').filter(s=>s.kind==='exam').count())return
+  return l
+ })
+ if(!link)return 'blocked' as const
+ const stamp=channel.peek?await channel.peek():(await channel.read({stamp:link.stamp,text:link.baseline}))?.stamp
+ const now=await d.syncLinks.get('personal')
+ if(!allowed()||!now?.enabled||now.revision!==link.revision)return 'blocked' as const
+ if(!stamp)throw new SyncProblem('The previous cloud copy is missing. Automatic upload stopped to protect your records.')
+ return stamp===link.stamp?'unchanged' as const:'changed' as const
+}
 export type CheckpointResult={kind:'saved',link:SyncLink}|{kind:'retry'|'reconcile'|'idle'}
 // Upload only while the cloud remains our last agreed copy. Never import into an
 // active reader, overwrite a divergent cloud copy, or serialize a running exam.

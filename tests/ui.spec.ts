@@ -746,7 +746,7 @@ test('supplement bank is available offline with combined question counts, bookma
 test('Phase 5.1 revision-only practice and clarified notation operate offline',async({page,context})=>{
  await page.setViewportSize({width:320,height:844})
  await page.goto('/settings')
- await expect(page.getByText('Version 1.20.2',{exact:false})).toBeVisible()
+ await expect(page.getByText('Version 1.20.3',{exact:false})).toBeVisible()
  await expect(page.getByText('Ready',{exact:true})).toBeVisible({timeout:20000})
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true)
  await context.setOffline(true)

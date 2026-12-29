@@ -35,4 +35,4 @@ fire=$!
 for i in $(seq 1 40); do grep -q 'Dev App Server is now running' firestore.log && break; sleep .4; done
 grep -q 'Dev App Server is now running' firestore.log || { tail -20 firestore.log; exit 1; }
 cd "$root"
-ANDCODE_EMULATORS=1 npm run test:e2e -- tests/sync.spec.ts --output test-results-sync --trace off
+ANDCODE_EMULATORS=1 npm run test:e2e -- "${ANDCODE_SYNC_TEST_FILE:-tests/sync.spec.ts}" --output "${ANDCODE_SYNC_TEST_OUTPUT:-test-results-sync}" --trace off
