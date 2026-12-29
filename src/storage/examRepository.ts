@@ -1,10 +1,11 @@
 import {db,validateProfile,type AndCodeDB} from './database'
 import {eligible,defaultFilters,shuffle,sessionSchema,unfinished,type ExamSession} from '../domain/study'
-import {miniPlan,type MiniPlanId} from '../domain/examPlan'
+import {miniPlan,type ExamPlanId} from '../domain/examPlan'
+import {assignmentCounts,selectAssessment} from '../domain/assessment'
 import {dayKey} from '../domain/preferences'
 export function remainingSeconds(s:ExamSession,now=Date.now()){return Math.max(0,Math.ceil((Date.parse(s.deadline)-now)/1000))}
 export function clockLabel(seconds:number){const n=Math.max(0,Math.floor(seconds));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-export async function startExam(planId:MiniPlanId,database=db,clock?:number,expectedProfileId?:string):Promise<ExamSession>{
+export async function startExam(planId:ExamPlanId,database=db,clock?:number,expectedProfileId?:string):Promise<ExamSession>{
  const plan=miniPlan(planId)
  if(!plan)throw Error('Unknown timed practice format.')
  const questions=eligible({...defaultFilters,subject:plan.subject})
@@ -16,8 +17,9 @@ export async function startExam(planId:MiniPlanId,database=db,clock?:number,expe
   const rows=(await database.sessions.where('profileId').equals(p.profileId).toArray()).map(v=>sessionSchema.parse(v))
   for(const s of rows){if(s.kind==='exam'&&s.status==='active'&&now>=Date.parse(s.deadline))await database.sessions.put(finalizeExam(s,now))}
   if(rows.some(s=>s.kind!=='learn'&&unfinished(s)&&!(s.kind==='exam'&&now>=Date.parse(s.deadline))))throw Error('Finish or resume your existing practice, review or timed session first.')
+  const assessment=selectAssessment(planId,questions,assignmentCounts(rows))
   const startedAt=new Date(now).toISOString()
-  const row=sessionSchema.parse({id:crypto.randomUUID(),profileId:p.profileId,kind:'exam',status:'active',classification:'pilot',revision:0,startedAt,updatedAt:startedAt,endedAt:null,planId,deadline:new Date(now+plan.seconds*1000).toISOString(),finishReason:null,position:0,slots:shuffle(questions).slice(0,plan.count).map(question=>({question,optionOrder:shuffle(question.options.map(o=>o.id)),selected:null,answer:null,skipped:false,flagged:false}))}) as ExamSession
+  const row=sessionSchema.parse({id:crypto.randomUUID(),profileId:p.profileId,kind:'exam',status:'active',classification:'pilot',revision:0,startedAt,updatedAt:startedAt,endedAt:null,planId,deadline:new Date(now+plan.seconds*1000).toISOString(),finishReason:null,position:0,slots:assessment.questions.map(question=>({question,optionOrder:shuffle(question.options.map(o=>o.id)),selected:null,answer:null,skipped:false,flagged:false})),calibration:assessment.calibration}) as ExamSession
   await database.sessions.add(row);return row
  })
 }

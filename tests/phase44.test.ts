@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {readFileSync,readdirSync} from 'node:fs'
+import revisions from '../src/content/revisions.json'
 import {catalog,pilotById,moduleById,plannedLessonById,questionCandidates} from '../src/content/repository'
 import {eligible,defaultFilters} from '../src/domain/study'
 import raw from '../src/content/catalog.json'
@@ -15,13 +16,14 @@ describe('Phase 4.4 packaging and immutable indexing',()=>{
   const files=readdirSync(dir).filter(s=>/^pack-\d{3}\.json$/.test(s)).sort()
   expect(files).toHaveLength(Math.ceil(raw.pilots.length/8))
   const parts=files.map(f=>{const s=readFileSync(dir+f,'utf8');expect(Buffer.byteLength(s)).toBeLessThan(350000);const rows=JSON.parse(s);expect(rows.length).toBeLessThanOrEqual(8);return rows})
-  const {pilots,...meta}=raw
+  const {pilots,supplementalQuestions,...meta}=raw
   expect(JSON.parse(readFileSync(dir+'metadata.json','utf8'))).toEqual(meta)
   expect(parts.flat()).toEqual(pilots)
   expect(parts.slice(0,4).flat()).toEqual(v19.slice(0,32))
  })
  it('indexed lookups return same result and order as full scan, including incompatible filters',()=>{
-  const flat=catalog!.pilots.flatMap(p=>p.questions)
+  const updates=new Map(revisions.questionRevisions.map(r=>[r.question.id,r.question]))
+  const flat=[...catalog!.pilots.flatMap(p=>p.questions),...catalog!.supplementalQuestions].map(q=>updates.get(q.id)??q)
   expect(questionCandidates('all','all','all')).toEqual(flat)
   for(const m of catalog!.modules){
    expect(moduleById(m.id)).toEqual(m)

@@ -7,3 +7,4 @@ playwright-report/
 .firebase/
 
 src/content/generated/
+test-results-sync/

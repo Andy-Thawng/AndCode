@@ -21,8 +21,8 @@ export async function startLearning(id:string,database=db,expectedProfileId?:str
   await database.sessions.add(row);return row
  })
 }
-export async function startPractice(filters:Filters,count:number,database=db,expectedProfileId?:string):Promise<PracticeSession>{
- const f=filtersSchema.parse(filters),q=eligible(f)
+export async function startPractice(filters:Filters,count:number,database=db,expectedProfileId?:string,revisedOnly=false):Promise<PracticeSession>{
+ const f=filtersSchema.parse(filters),q=eligible(f,revisedOnly)
  if(!Number.isInteger(count)||count<1||count>q.length||count>100)throw Error('Not enough unique questions for this session.')
  return database.transaction('rw',database.profiles,database.sessions,async()=>{
   const p=validateProfile(await database.profiles.get('personal'))

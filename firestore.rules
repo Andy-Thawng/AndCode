@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Personal AndCode project. Replace the placeholder with the one Authentication UID.
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && uid == 'REPLACE_WITH_YOUR_FIREBASE_AUTH_UID';
+    }
+    function validChunk(d) {
+      return d.run is string && d.run.size() == 36
+        && d.payload is bytes && d.payload.size() > 0 && d.payload.size() <= 600000;
+    }
+    match /andcodeUsers/{uid}/sync/{part} {
+      allow get: if isOwner(uid) && part.matches('head|part[1-7]');
+      allow create, update: if isOwner(uid) && validChunk(request.resource.data)
+        && ((part == 'head'
+          && request.resource.data.keys().hasOnly(['format','run','payload','parts','hash'])
+          && request.resource.data.format == 1 && request.resource.data.parts is int
+          && request.resource.data.parts >= 1 && request.resource.data.parts <= 8
+          && request.resource.data.hash is string && request.resource.data.hash.matches('[a-f0-9]{64}'))
+          || (part.matches('part[1-7]') && request.resource.data.keys().hasOnly(['run','payload'])));
+      allow delete: if isOwner(uid) && part.matches('part[1-7]');
+    }
+  }
+}

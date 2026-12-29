@@ -13,7 +13,10 @@ const recordSchema = z.object({
 }).strict()
 export type LocalProfile = z.infer<typeof recordSchema>
 
+// Only local synchronization metadata. Authentication is managed by Firebase Auth.
+export type SyncLink={id:'personal',owner:string,profileId:string,enabled:boolean,baseline:string,stamp:string,lastSync:string,revision:string}
 export class AndCodeDB extends Dexie {
+  syncLinks!: Table<SyncLink,'personal'>
   profiles!: Table<LocalProfile, 'personal'>
   sessions!: Table<StudySession, string>
   bookmarks!: Table<Bookmark,string>
@@ -24,6 +27,7 @@ export class AndCodeDB extends Dexie {
     this.version(2).stores({profiles:'id, profileId',sessions:'id, profileId, kind, status, updatedAt'})
     this.version(3).stores({profiles:'id, profileId',sessions:'id, profileId, kind, status, updatedAt',bookmarks:'id,profileId,type,targetId'})
     this.version(4).stores({profiles:'id, profileId',sessions:'id, profileId, kind, status, updatedAt',bookmarks:'id,profileId,type,targetId',labActivities:'id,profileId,completedAt'})
+    this.version(5).stores({syncLinks:'id'})
   }
 }
 export const db = new AndCodeDB()

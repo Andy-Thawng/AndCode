@@ -28,7 +28,7 @@ export const pilotSchema=z.object({
  summary:text,questions:z.array(questionSchema).length(5)
 }).strict()
 const source=z.object({id:sourceId,title:text,url:z.url().refine(x=>x.startsWith('https://'),'HTTPS only'),rights:text}).strict()
-const pack=z.object({schemaVersion:z.literal(1),releaseId:text,sources:z.array(source).min(1),modules:z.array(moduleSchema).length(28),pilots:z.array(pilotSchema).min(1).max(181)}).strict()
+const pack=z.object({schemaVersion:z.literal(1),releaseId:text,sources:z.array(source).min(1),modules:z.array(moduleSchema).length(28),pilots:z.array(pilotSchema).min(1).max(181),supplementalQuestions:z.array(questionSchema).default([])}).strict()
 const normalize=(s:string)=>s.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
 export const catalogSchema=pack.superRefine((data,ctx)=>{
  const issue=(path:(string|number)[],message:string)=>ctx.addIssue({code:'custom',path,message})
@@ -47,7 +47,7 @@ export const catalogSchema=pack.superRefine((data,ctx)=>{
  })
  if(lessons.size!==181)issue(['modules'],'Expected 181 planned lesson IDs')
  unique(data.pilots.map(x=>x.id),['pilots'])
- unique(data.pilots.flatMap(p=>p.questions.map(q=>q.id)),['pilots','questions'])
+ unique([...data.pilots.flatMap(p=>p.questions),...data.supplementalQuestions].map(q=>q.id),['questions'])
  unique(data.pilots.flatMap(p=>p.guided.id),['pilots','guided'])
  for(const [i,p] of data.pilots.entries()){
   const path=['pilots',i]
@@ -56,9 +56,18 @@ export const catalogSchema=pack.superRefine((data,ctx)=>{
   if(p.minutes[0]>p.minutes[1])issue([...path,'minutes'],'Invalid duration range')
   checkRefs(p.sourceIds,[...path,'sourceIds'])
   unique(p.objectives.map(x=>x.id),[...path,'objectives'])
-  const objectives=new Set(p.objectives.map(x=>x.id))
-  for(const [j,q] of p.questions.entries()){
-   const qp=[...path,'questions',j]
+  for(const [j,q] of p.questions.entries())checkQuestion(q,p,[...path,'questions',j])
+ }
+ const authored=new Map(data.pilots.map(p=>[p.id,p]))
+ for(const [i,q] of data.supplementalQuestions.entries()){
+  const path=['supplementalQuestions',i]
+  const p=authored.get(q.lessonId)
+  if(!p){issue(path,'Supplemental question requires an authored lesson');continue}
+  if(Number(q.id.slice(-2))<6)issue(path,'Supplemental question IDs must start at Q06')
+  checkQuestion(q,p,path)
+ }
+ function checkQuestion(q:z.infer<typeof questionSchema>,p:z.infer<typeof pilotSchema>,qp:(string|number)[]){
+   const objectives=new Set(p.objectives.map(x=>x.id))
    if(q.lessonId!==p.id||!q.id.startsWith(p.id+'-'))issue(qp,'Question lesson mismatch')
    if(q.objectiveIds.some(o=>!objectives.has(o)))issue(qp,'Unknown objective')
    unique(q.objectiveIds,[...qp,'objectiveIds'])
@@ -68,7 +77,6 @@ export const catalogSchema=pack.superRefine((data,ctx)=>{
    unique(q.options.map(o=>normalize(o.text)),[...qp,'options'])
    if(q.options.filter(o=>o.id===q.correctOptionId).length!==1)issue(qp,'Exactly one correct option required')
    if(p.id.startsWith('A')&&q.options.length!==4)issue(qp,'Subject A requires four options')
-  }
  }
 })
 export type ContentBlock=z.infer<typeof block>

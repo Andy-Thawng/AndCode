@@ -4,7 +4,7 @@ import {preferenceSchema} from '../domain/preferences'
 import {sessionSchema,unfinished} from '../domain/study'
 import {bookmarkSchema,bookmarkId} from '../domain/review'
 import {labActivitySchema} from '../domain/lab'
-import {catalog} from '../content/repository'
+import {baseCatalog,catalog,questionCandidates} from '../content/repository'
 import type {Question} from '../content/schema'
 import {finalizeExam} from './examRepository'
 
@@ -12,7 +12,7 @@ export const MAX_FULL_BACKUP_BYTES=32*1024*1024
 const maxRecords=25000
 const version=z.string().regex(/^\d+\.\d+\.\d+$/)
 const sourceProfile=z.object({profileId:z.uuid(),createdAt:z.iso.datetime(),preferences:preferenceSchema}).strict()
-const collection=z.object({
+export const collection=z.object({
  profile:sourceProfile,
  sessions:z.array(sessionSchema).max(maxRecords),
  bookmarks:z.array(bookmarkSchema).max(maxRecords),
@@ -21,15 +21,18 @@ const collection=z.object({
 const payloadSchema=collection.extend({format:z.literal('andcode-study-backup'),formatVersion:z.literal(1),schemaVersion:z.literal(4),appVersion:version,contentRelease:z.string().min(1),exportedAt:z.iso.datetime()}).strict()
 const fileSchema=payloadSchema.extend({checksum:z.string().regex(/^[a-f0-9]{64}$/)}).strict()
 export type FullBackup=z.infer<typeof fileSchema>
-type Collection=z.infer<typeof collection>
+export type Collection=z.infer<typeof collection>
 type Snapshot=Collection&{revision:number,lastExportAt:string|null,updatedAt:string}
 export type FullRestorePreview={backup:FullBackup; current:Snapshot; currentKey:string}
 const json=(value:unknown)=>JSON.stringify(value)
 const unique=(ids:string[])=>new Set(ids).size===ids.length
 const same=(a:unknown,b:unknown)=>json(a)===json(b)
 const key=(id:string,v:string)=>id+'@'+v
-const knownLessons=new Map((catalog?.pilots??[]).map(p=>[key(p.id,p.version),p]))
-const knownQuestions=new Map((catalog?.pilots??[]).flatMap(p=>p.questions.map(q=>[key(q.id,q.version),q] as const)))
+const currentLessons=new Map((catalog?.pilots??[]).map(p=>[key(p.id,p.version),p]))
+const currentQuestions=new Map(questionCandidates('all','all','all').map(q=>[key(q.id,q.version),q] as const))
+const baseLessons=baseCatalog?.pilots??[]
+export const knownLessons=new Map([...baseLessons,...(catalog?.pilots??[])].map(p=>[key(p.id,p.version),p]))
+export const knownQuestions=new Map([...baseLessons.flatMap(p=>p.questions),...(baseCatalog?.supplementalQuestions??[]),...currentQuestions.values()].map(q=>[key(q.id,q.version),q] as const))
 
 function validateQuestion(q:Question){
  const ids=q.options.map(o=>o.id)
@@ -37,7 +40,7 @@ function validateQuestion(q:Question){
  const known=knownQuestions.get(key(q.id,q.version))
  if(known&&!same(known,q))throw Error('Question differs from the installed version.')
 }
-function validateCollection(c:Collection){
+export function validateCollection(c:Collection){
  const records=[...c.sessions,...c.bookmarks,...c.labActivities]
  if(records.length>maxRecords||records.some(r=>r.profileId!==c.profile.profileId)||!unique(c.sessions.map(x=>x.id))||!unique(c.bookmarks.map(x=>x.id))||!unique(c.labActivities.map(x=>x.id)))throw Error('Duplicate or foreign study records.')
  const running=c.sessions.filter(unfinished)
@@ -55,7 +58,7 @@ function validateCollection(c:Collection){
   if(!(b.type==='lesson'?/^[AB]\d{2}\.\d{2}$/:/^[AB]\d{2}\.\d{2}-Q\d{2}$/).test(b.targetId))throw Error('Invalid bookmark target.')
  }
 }
-async function digest(value:unknown){
+export async function digest(value:unknown){
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(json(value)))
  return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
 }
@@ -64,7 +67,7 @@ function sizeCheck(text:string){
 }
 const byId=<T extends {id:string}>(rows:T[])=>rows.sort((a,b)=>a.id.localeCompare(b.id))
 // Called within one transaction across every authoritative store. Profile identity is an epoch.
-async function snapshot(database:AndCodeDB):Promise<Snapshot>{
+export async function snapshot(database:AndCodeDB):Promise<Snapshot>{
  const p=validateProfile(await database.profiles.get('personal'))
  const c=collection.parse({profile:{profileId:p.profileId,createdAt:p.createdAt,preferences:p.preferences},sessions:byId(await database.sessions.toArray()),bookmarks:byId(await database.bookmarks.toArray()),labActivities:byId(await database.labActivities.toArray())})
  validateCollection(c)
@@ -77,7 +80,11 @@ async function readSnapshot(database:AndCodeDB){
 }
 export async function createFullBackup(database=db):Promise<FullBackup>{
  const c=await readSnapshot(database)
- const payload=payloadSchema.parse({...collection.parse({profile:c.profile,sessions:c.sessions,bookmarks:c.bookmarks,labActivities:c.labActivities}),format:'andcode-study-backup',formatVersion:1,schemaVersion:4,appVersion:'1.16.2',contentRelease:catalog?.releaseId??'unavailable',exportedAt:new Date().toISOString()})
+ return backupFromCollection(c)
+}
+export async function backupFromCollection(c:Collection):Promise<FullBackup>{
+ validateCollection(c)
+ const payload=payloadSchema.parse({...collection.parse({profile:c.profile,sessions:c.sessions,bookmarks:c.bookmarks,labActivities:c.labActivities}),format:'andcode-study-backup',formatVersion:1,schemaVersion:4,appVersion:'1.20.0',contentRelease:catalog?.releaseId??'unavailable',exportedAt:new Date().toISOString()})
  sizeCheck(json({...payload,checksum:'0'.repeat(64)}))
  return {...payload,checksum:await digest(payload)}
 }
@@ -96,10 +103,10 @@ export function backupCounts(c:Collection){
 export function missingVersions(c:Collection){
  const missing=new Set<string>()
  for(const s of c.sessions){
-  if(s.kind==='learn'){if(!knownLessons.has(key(s.pilot.id,s.pilot.version)))missing.add('Lesson '+key(s.pilot.id,s.pilot.version))}
-  else for(const x of s.slots)if(!knownQuestions.has(key(x.question.id,x.question.version)))missing.add('Question '+key(x.question.id,x.question.version))
+  if(s.kind==='learn'){if(!currentLessons.has(key(s.pilot.id,s.pilot.version)))missing.add('Lesson '+key(s.pilot.id,s.pilot.version))}
+  else for(const x of s.slots)if(!currentQuestions.has(key(x.question.id,x.question.version)))missing.add('Question '+key(x.question.id,x.question.version))
  }
- for(const b of c.bookmarks)if(!(b.type==='lesson'?knownLessons:knownQuestions).has(key(b.targetId,b.version)))missing.add((b.type==='lesson'?'Lesson ':'Question ')+key(b.targetId,b.version))
+ for(const b of c.bookmarks)if(!(b.type==='lesson'?currentLessons:currentQuestions).has(key(b.targetId,b.version)))missing.add((b.type==='lesson'?'Lesson ':'Question ')+key(b.targetId,b.version))
  return [...missing].sort()
 }
 export function runningTimed(c:Collection,now=Date.now()){
@@ -114,7 +121,7 @@ export async function restoreFullBackup(backup:FullBackup,expectedKey:string,dat
  // Recheck untrusted bytes before any write. The snapshot guard is a synchronous exact comparison
  // within the write transaction: no WebCrypto await while IndexedDB is open.
  const validated=await parseFullBackup(json(backup))
- return database.transaction('rw',database.profiles,database.sessions,database.bookmarks,database.labActivities,async()=>{
+ return database.transaction('rw',database.profiles,database.sessions,database.bookmarks,database.labActivities,database.syncLinks,async()=>{
   const current=await snapshot(database)
   if(json(current)!==expectedKey)throw Error('Local data changed after preview. Choose the file again.')
   const now=Date.now()
@@ -130,6 +137,8 @@ export async function restoreFullBackup(backup:FullBackup,expectedKey:string,dat
   validateCollection({profile:updated,sessions,bookmarks,labActivities})
   await database.sessions.clear();await database.bookmarks.clear();await database.labActivities.clear()
   await database.sessions.bulkAdd(sessions);await database.bookmarks.bulkAdd(bookmarks);await database.labActivities.bulkAdd(labActivities)
+  // An imported profile must opt in again before any cloud transfer.
+  await database.syncLinks.clear()
   await database.profiles.put(updated)
   return updated
  })

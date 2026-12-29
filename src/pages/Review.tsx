@@ -1,4 +1,4 @@
-import {displayRationale} from '../content/feedback'
+import {displayRationale,revisionNotice} from '../content/feedback'
 import {useState} from 'react'
 import {Link,useNavigate} from 'react-router-dom'
 import {RotateCcw,ListChecks,Bookmark as BookmarkIcon,CheckCircle2} from 'lucide-react'
@@ -6,7 +6,7 @@ import {Panel,PageHeading,Notice,EmptyState} from '../components/UI'
 import {SessionList,StudyWarning} from '../components/StudyControls'
 import {BookmarkButton} from '../components/BookmarkButton'
 import {Blocks} from './Content'
-import {catalog,pilotById} from '../content/repository'
+import {catalog,pilotById,questionById,hasLessonRevision,hasQuestionRevision} from '../content/repository'
 import {defaultFilters,unfinished,results,type Filters,type ReviewType,type PracticeSession} from '../domain/study'
 import {availableQuestions,keyOf,queue,reviewStats,intervals,type ReviewSelection,type ReviewItem} from '../domain/review'
 import {useStudy} from '../storage/StudyContext'
@@ -17,7 +17,7 @@ const presets:ReviewType[]=['daily','mistakes','bookmarks','custom']
 function MistakeCard({item,today}:{item:ReviewItem,today:string}){
  const q=item.question,last=item.attempts[item.attempts.length-1],available=availableQuestions().some(v=>keyOf(v)===item.key)
  return <details className="study-detail"><summary><strong>{pilotById(q.lessonId)?.title??q.lessonId} · {q.id}</strong><span className="review-subtitle">{item.latestCorrect?'Corrected':'Needs review'} · {item.wrong} incorrect · {item.due<today?'Overdue':item.due===today?'Due today':'Due '+item.due}{!available?' · Historical version':''}</span></summary>
- <Blocks items={q.stem}/><p>Latest answer: {q.options.find(o=>o.id===last.optionId)?.text??'Unavailable'} ({last.correct?'Correct':'Incorrect'})</p><p><strong>Correct answer:</strong> {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p><ul className="lesson-bullets">{q.options.map(o=><li key={o.id}><strong>{o.text}:</strong> {o.explanation}</li>)}</ul>
+ <Blocks items={q.stem}/><p>Latest answer: {q.options.find(o=>o.id===last.optionId)?.text??'Unavailable'} ({last.correct?'Correct':'Incorrect'})</p><p><strong>Correct answer:</strong> {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p>{revisionNotice(q)&&<p className="helper-text">{revisionNotice(q)}</p>}<ul className="lesson-bullets">{q.options.map(o=><li key={o.id}><strong>{o.text}:</strong> {o.explanation}</li>)}</ul>
  <h3>Answer history</h3><ul className="lesson-bullets">{[...item.attempts].reverse().map(a=><li key={a.tie}>{a.day} · {a.mode==='exam'?'Timed practice':a.mode==='review'?'Review':'Practice'} · {a.correct?'Correct':'Incorrect'} — {q.options.find(o=>o.id===a.optionId)?.text}</li>)}</ul><div className="button-row"><Link className="text-link" to={'/learn/lesson/'+q.lessonId}>Review related lesson</Link><BookmarkButton target={{type:'question',targetId:q.id,version:q.version}} available={available}/></div>
  </details>
 }
@@ -45,7 +45,7 @@ export function Review(){
  </Panel>
  {type==='daily'&&stats.current.length>0&&<Panel><h2>Review schedule</h2>{stats.current.map(r=><div key={r.key} className="lesson-row"><div><strong>{pilotById(r.question.lessonId)?.title??r.question.lessonId} · {r.question.id}</strong><p>{r.due<today?'Overdue':r.due===today?'Due today':r.due} · {intervals[r.step]}-day interval</p></div><span className="status-tag">{r.latestCorrect?'Correct':'Missed'}</span></div>)}</Panel>}
  {type==='mistakes'&&<Panel><h2>Mistake history</h2><p>{stats.everWrong} question versions ever missed · {stats.corrected} corrected.</p><label className="toggle-label"><input type="checkbox" checked={showCorrected} onChange={e=>setCorrected(e.target.checked)}/> Include corrected mistakes</label>{mistakes.length?mistakes.map(r=><MistakeCard key={r.key} item={r} today={today}/>):<EmptyState icon={CheckCircle2} title="No matching mistakes" description="Incorrect submitted answers will appear here. Skipped questions do not count as mistakes."/>}</Panel>}
- {type==='bookmarks'&&<Panel><h2>Saved lessons and questions</h2>{lbook.map(b=>{const p=pilotById(b.targetId),valid=p?.version===b.version;return <div className="saved-row" key={b.id}><div>{valid?<Link className="text-link" to={'/learn/lesson/'+b.targetId}>{p?.title}</Link>:<strong>{b.targetId} · historical version</strong>}<p>Lesson</p></div><BookmarkButton target={b} available={valid}/></div>})}{qbook.map(b=>{const q=availableQuestions().find(q=>q.id===b.targetId&&q.version===b.version);return <details key={b.id} className="study-detail"><summary>{q?pilotById(q.lessonId)?.title+' · '+q.id:b.targetId+' · historical version'}</summary>{q&&<Blocks items={q.stem}/>}<BookmarkButton target={b} available={!!q}/></details>})}{bookmarks.length===0&&<EmptyState icon={BookmarkIcon} title="Nothing saved yet" description="Bookmark a lesson or a question while studying to add it here."/>}</Panel>}
+ {type==='bookmarks'&&<Panel><h2>Saved lessons and questions</h2>{lbook.map(b=>{const p=pilotById(b.targetId),valid=p?.version===b.version,updated=hasLessonRevision(b.targetId,b.version);return <div className="saved-row" key={b.id}><div>{valid||updated?<Link className="text-link" to={'/learn/lesson/'+b.targetId}>{p?.title}{updated?' · updated lesson':''}</Link>:<strong>{b.targetId} · historical version</strong>}<p>Lesson</p></div><BookmarkButton target={b} available={valid}/></div>})}{qbook.map(b=>{const current=questionById(b.targetId),updated=hasQuestionRevision({id:b.targetId,version:b.version}),q=current&&(current.version===b.version||updated)?current:undefined;return <details key={b.id} className="study-detail"><summary>{q?pilotById(q.lessonId)?.title+' · '+q.id+(updated?' · updated question':''):b.targetId+' · historical version'}</summary>{q&&<Blocks items={q.stem}/>}<BookmarkButton target={b} available={!!q&&!updated}/></details>})}{bookmarks.length===0&&<EmptyState icon={BookmarkIcon} title="Nothing saved yet" description="Bookmark a lesson or a question while studying to add it here."/>}</Panel>}
  {past.length>0&&<Panel><h2>Past review sessions</h2><div className="lesson-list">{past.map(s=><Link className="lesson-row" key={s.id} to={'/review/session/'+s.id}><div><strong>{labels[s.reviewType!]} · {results(s).correct} / {s.slots.length} correct</strong><p>{new Date(s.updatedAt).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})}</p></div><span className="status-tag">Results</span></Link>)}</div></Panel>}
  </>
 }
