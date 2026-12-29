@@ -1,0 +1,526 @@
+{
+  "blueprint": "5.2-v1",
+  "scope": "Deterministic author-side form assembly, not empirical difficulty or timing calibration",
+  "bank": 1000,
+  "eligible": 967,
+  "withheld": 33,
+  "drawsPerFormat": 100,
+  "formats": [
+    {
+      "id": "a5",
+      "questions": 5,
+      "minutes": 8,
+      "topicTargets": [
+        {
+          "group": "technology",
+          "count": 3
+        },
+        {
+          "group": "management",
+          "count": 1
+        },
+        {
+          "group": "strategy",
+          "count": 1
+        }
+      ],
+      "difficultyTargets": [
+        {
+          "level": "foundation",
+          "count": 1
+        },
+        {
+          "level": "intermediate",
+          "count": 3
+        },
+        {
+          "level": "stretch",
+          "count": 1
+        }
+      ],
+      "cellSupply": [
+        {
+          "group": "technology",
+          "level": "foundation",
+          "count": 1,
+          "eligible": 101
+        },
+        {
+          "group": "technology",
+          "level": "intermediate",
+          "count": 1,
+          "eligible": 297
+        },
+        {
+          "group": "technology",
+          "level": "stretch",
+          "count": 1,
+          "eligible": 87
+        },
+        {
+          "group": "management",
+          "level": "intermediate",
+          "count": 1,
+          "eligible": 50
+        },
+        {
+          "group": "strategy",
+          "level": "intermediate",
+          "count": 1,
+          "eligible": 99
+        }
+      ],
+      "forms": 100,
+      "distinctModules": [
+        5,
+        5
+      ],
+      "distinctLessons": [
+        5,
+        5
+      ],
+      "estimatedMinimumMinutes": [
+        9,
+        12
+      ],
+      "estimatedMaximumMinutes": [
+        12.5,
+        17
+      ],
+      "estimatedMinimumOverClock": 100
+    },
+    {
+      "id": "b5",
+      "questions": 5,
+      "minutes": 25,
+      "topicTargets": [
+        {
+          "group": "programming",
+          "count": 4
+        },
+        {
+          "group": "security",
+          "count": 1
+        }
+      ],
+      "difficultyTargets": [
+        {
+          "level": "foundation",
+          "count": 1
+        },
+        {
+          "level": "intermediate",
+          "count": 3
+        },
+        {
+          "level": "stretch",
+          "count": 1
+        }
+      ],
+      "cellSupply": [
+        {
+          "group": "programming",
+          "level": "foundation",
+          "count": 1,
+          "eligible": 37
+        },
+        {
+          "group": "programming",
+          "level": "intermediate",
+          "count": 2,
+          "eligible": 126
+        },
+        {
+          "group": "programming",
+          "level": "stretch",
+          "count": 1,
+          "eligible": 41
+        },
+        {
+          "group": "security",
+          "level": "intermediate",
+          "count": 1,
+          "eligible": 24
+        }
+      ],
+      "forms": 100,
+      "distinctModules": [
+        5,
+        5
+      ],
+      "distinctLessons": [
+        5,
+        5
+      ],
+      "estimatedMinimumMinutes": [
+        9,
+        14
+      ],
+      "estimatedMaximumMinutes": [
+        12,
+        21
+      ],
+      "estimatedMinimumOverClock": 0
+    },
+    {
+      "id": "b10",
+      "questions": 10,
+      "minutes": 50,
+      "topicTargets": [
+        {
+          "group": "programming",
+          "count": 8
+        },
+        {
+          "group": "security",
+          "count": 2
+        }
+      ],
+      "difficultyTargets": [
+        {
+          "level": "foundation",
+          "count": 2
+        },
+        {
+          "level": "intermediate",
+          "count": 6
+        },
+        {
+          "level": "stretch",
+          "count": 2
+        }
+      ],
+      "cellSupply": [
+        {
+          "group": "programming",
+          "level": "foundation",
+          "count": 2,
+          "eligible": 37
+        },
+        {
+          "group": "programming",
+          "level": "intermediate",
+          "count": 4,
+          "eligible": 126
+        },
+        {
+          "group": "programming",
+          "level": "stretch",
+          "count": 2,
+          "eligible": 41
+        },
+        {
+          "group": "security",
+          "level": "intermediate",
+          "count": 2,
+          "eligible": 24
+        }
+      ],
+      "forms": 100,
+      "distinctModules": [
+        5,
+        5
+      ],
+      "distinctLessons": [
+        10,
+        10
+      ],
+      "estimatedMinimumMinutes": [
+        20,
+        27
+      ],
+      "estimatedMaximumMinutes": [
+        26.5,
+        39
+      ],
+      "estimatedMinimumOverClock": 0
+    },
+    {
+      "id": "a20",
+      "questions": 20,
+      "minutes": 30,
+      "topicTargets": [
+        {
+          "group": "technology",
+          "count": 13
+        },
+        {
+          "group": "management",
+          "count": 3
+        },
+        {
+          "group": "strategy",
+          "count": 4
+        }
+      ],
+      "difficultyTargets": [
+        {
+          "level": "foundation",
+          "count": 4
+        },
+        {
+          "level": "intermediate",
+          "count": 13
+        },
+        {
+          "level": "stretch",
+          "count": 3
+        }
+      ],
+      "cellSupply": [
+        {
+          "group": "technology",
+          "level": "foundation",
+          "count": 3,
+          "eligible": 101
+        },
+        {
+          "group": "technology",
+          "level": "intermediate",
+          "count": 8,
+          "eligible": 297
+        },
+        {
+          "group": "technology",
+          "level": "stretch",
+          "count": 2,
+          "eligible": 87
+        },
+        {
+          "group": "management",
+          "level": "foundation",
+          "count": 1,
+          "eligible": 15
+        },
+        {
+          "group": "management",
+          "level": "intermediate",
+          "count": 2,
+          "eligible": 50
+        },
+        {
+          "group": "strategy",
+          "level": "intermediate",
+          "count": 3,
+          "eligible": 99
+        },
+        {
+          "group": "strategy",
+          "level": "stretch",
+          "count": 1,
+          "eligible": 27
+        }
+      ],
+      "forms": 100,
+      "distinctModules": [
+        20,
+        20
+      ],
+      "distinctLessons": [
+        20,
+        20
+      ],
+      "estimatedMinimumMinutes": [
+        39.25,
+        44.5
+      ],
+      "estimatedMaximumMinutes": [
+        54,
+        61.5
+      ],
+      "estimatedMinimumOverClock": 100
+    },
+    {
+      "id": "a60",
+      "questions": 60,
+      "minutes": 90,
+      "topicTargets": [
+        {
+          "group": "technology",
+          "count": 40
+        },
+        {
+          "group": "management",
+          "count": 8
+        },
+        {
+          "group": "strategy",
+          "count": 12
+        }
+      ],
+      "difficultyTargets": [
+        {
+          "level": "foundation",
+          "count": 12
+        },
+        {
+          "level": "intermediate",
+          "count": 36
+        },
+        {
+          "level": "stretch",
+          "count": 12
+        }
+      ],
+      "cellSupply": [
+        {
+          "group": "technology",
+          "level": "foundation",
+          "count": 8,
+          "eligible": 101
+        },
+        {
+          "group": "technology",
+          "level": "intermediate",
+          "count": 24,
+          "eligible": 297
+        },
+        {
+          "group": "technology",
+          "level": "stretch",
+          "count": 8,
+          "eligible": 87
+        },
+        {
+          "group": "management",
+          "level": "foundation",
+          "count": 2,
+          "eligible": 15
+        },
+        {
+          "group": "management",
+          "level": "intermediate",
+          "count": 5,
+          "eligible": 50
+        },
+        {
+          "group": "management",
+          "level": "stretch",
+          "count": 1,
+          "eligible": 14
+        },
+        {
+          "group": "strategy",
+          "level": "foundation",
+          "count": 2,
+          "eligible": 32
+        },
+        {
+          "group": "strategy",
+          "level": "intermediate",
+          "count": 7,
+          "eligible": 99
+        },
+        {
+          "group": "strategy",
+          "level": "stretch",
+          "count": 3,
+          "eligible": 27
+        }
+      ],
+      "forms": 100,
+      "distinctModules": [
+        23,
+        23
+      ],
+      "distinctLessons": [
+        60,
+        60
+      ],
+      "estimatedMinimumMinutes": [
+        128.25,
+        138.5
+      ],
+      "estimatedMaximumMinutes": [
+        174.5,
+        187.5
+      ],
+      "estimatedMinimumOverClock": 100
+    },
+    {
+      "id": "b20",
+      "questions": 20,
+      "minutes": 100,
+      "topicTargets": [
+        {
+          "group": "programming",
+          "count": 16
+        },
+        {
+          "group": "security",
+          "count": 4
+        }
+      ],
+      "difficultyTargets": [
+        {
+          "level": "foundation",
+          "count": 4
+        },
+        {
+          "level": "intermediate",
+          "count": 12
+        },
+        {
+          "level": "stretch",
+          "count": 4
+        }
+      ],
+      "cellSupply": [
+        {
+          "group": "programming",
+          "level": "foundation",
+          "count": 3,
+          "eligible": 37
+        },
+        {
+          "group": "programming",
+          "level": "intermediate",
+          "count": 10,
+          "eligible": 126
+        },
+        {
+          "group": "programming",
+          "level": "stretch",
+          "count": 3,
+          "eligible": 41
+        },
+        {
+          "group": "security",
+          "level": "foundation",
+          "count": 1,
+          "eligible": 8
+        },
+        {
+          "group": "security",
+          "level": "intermediate",
+          "count": 2,
+          "eligible": 24
+        },
+        {
+          "group": "security",
+          "level": "stretch",
+          "count": 1,
+          "eligible": 9
+        }
+      ],
+      "forms": 100,
+      "distinctModules": [
+        5,
+        5
+      ],
+      "distinctLessons": [
+        20,
+        20
+      ],
+      "estimatedMinimumMinutes": [
+        43,
+        51
+      ],
+      "estimatedMaximumMinutes": [
+        57.5,
+        72.5
+      ],
+      "estimatedMinimumOverClock": 0
+    }
+  ]
+}

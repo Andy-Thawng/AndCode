@@ -1,0 +1,53 @@
+# AndCode v1.19.0 — Phase 5.2: Assessment Quality and Exam Calibration
+
+Baseline: exact AndCode v1.18.0 — Phase 5.1 archive, SHA-256 34d6ec6a8613d67a530ce135e50050aa19386790b5f5876048de800b2547d5eb.
+
+## Scope and format
+
+This is author-side **assessment assembly and diagnostic calibration**, not psychometric calibration, official certification, or independent review. All original 181 lessons, 28 modules, 543 objectives, 1,000 questions and 72 question / five lesson revisions remain unchanged. The original content release ID and every published question/lesson version remain unchanged. The 33 previously flagged strong correct-option length cues are withheld from **new timed tests only** using the same Phase 5.1 deterministic heuristic. They remain available for learning, practice, review and historical results. The eligible timed pool consists of 967 questions (722 Subject A and 245 Subject B; 28 A and five B items withheld). A length cue is a review signal, not proof a question is defective. Other potential answer cues, difficulty, ambiguity and scenario depth still need human review.
+
+The published ITPEC Common Examination outline effective April 2024, linked from the main examination page, lists Subject A as 60 four-choice questions in 90 minutes and Subject B as 20 multiple-choice questions in 100 minutes, with 16 programming/algorithm questions and four information security questions. Sources checked 2026-12-29:
+- https://itpec.org/about/itpec-common-exam.html
+- https://itpec.org/about/Outline_of_ITPEC_Common_Examination-fromApril2024.pdf
+
+The full-length practice rehearsals use these counts/limits. All A topic quotas and all F/I/stretch difficulty targets are **AndCode author choices**; the outline does not specify them. Short B forms use the same 80:20 programming/security mix as an author-designed practice rule. The previous three format IDs and durations are preserved for compatibility.
+
+| Format ID | Questions | Minutes | Topic counts | Difficulty F / I / stretch |
+|---|---:|---:|---|---|
+| a5 | 5 | 8 | Technology 3, management 1, strategy 1 | 1 / 3 / 1 |
+| a20 (new) | 20 | 30 | Technology 13, management 3, strategy 4 | 4 / 13 / 3 |
+| a60 (new) | 60 | 90 | Technology 40, management 8, strategy 12 | 12 / 36 / 12 |
+| b5 | 5 | 25 | Programming 4, security 1 | 1 / 3 / 1 |
+| b10 | 10 | 50 | Programming 8, security 2 | 2 / 6 / 2 |
+| b20 (new) | 20 | 100 | Programming 16, security 4 | 4 / 12 / 4 |
+
+F is the stored foundation author label; I is intermediate; A and I/stretch are grouped as stretch. No item difficulty was arbitrarily converted into empirically calibrated difficulty. Original question timing estimates are retained, not overwritten with fictional measurements.
+
+## Assembly and score reliability
+
+The blueprint contains exact topic × difficulty cell quotas, not only independent marginal quotas. It is versioned as 5.2-v1. Each form is assembled from the effective question repository without replacement. Within each quota, the selection prefers least previously assigned IDs across the user's prior practice, review and timed records, including abandoned or unanswered allocations, then prefers lesson and module diversity, with random tie ordering. IDs rather than versions are used to conservatively recognize familiarity across revisions. Selection is independent of answer correctness. If any cell lacks enough unique eligible questions, starting is blocked; it does not silently relax quotas or fill from excluded items. Answer order and final question order are shuffled and frozen. The 100 seeded form draws per format in ASSESSMENT-AUDIT.json exercise exact quotas and variation and reveal sampling behavior; they are not mock test scores or student trials. In fresh-bank draws all full A forms span 23 modules / 60 distinct lessons and all full B forms span five modules / 20 distinct lessons. Those counts describe the audited sample, not hard quotas for arbitrary prior histories.
+
+Raw score remains correct divided by total, with unanswered counted against total and excluded from answered accuracy and mistake attempts. No synthetic scaled score, 60% pass badge, pass probability, predicted FE result or undocumented score equating is introduced. Results show topic and author-difficulty breakdown, pacing (elapsed, allotted, remaining, average allowed time per question), author-estimated total work, prior-assignment split and selectable answer review (all, incorrect/unanswered, flagged). No per-item time inferred from wall clock. Prior assignment is a local allocation proxy, not proof of reading, and 'not previously assigned' is not a held-out item. Study material and question bank are accessible outside tests; these are not proctored assessments. Earlier random tests show topic/difficulty breakdown from saved snapshots without invented exposure data. A full A navigator can be collapsed so longer tests don't bury the current item. Absolute timer, reload, flags, answer order, expiry, offline and no-feedback-before-submission behavior continue unchanged.
+
+## Pacing audit and limitations
+
+Across 100 reproducible fresh forms of each plan (600 total), all 300 A forms have author-estimated minimum workload greater than their timer. The A60 minimum estimates span 128.25–138.5 minutes; maximum estimates 174.5–187.5 minutes, compared with a 90-minute clock. B20 estimates span 43–51 minutes (minimum) and 57.5–72.5 minutes (maximum), compared with the 100-minute clock. These ranges are sums of **existing author-entered learning durations**, not observed completion times, and cannot establish actual excess difficulty or exam equivalence. They demonstrate why no real pass prediction or independent full mock release is appropriate yet. The setup warns A learners about the pace drill, and results show the specific form estimate and a warning when minimum exceeds budget. B depth and duration still require realistic multi-step original scenario review and timing trials. Full independent mocks and combined official simulations remain locked.
+
+The deterministic machine-readable audit is docs/ASSESSMENT-AUDIT.json. Regenerate when intentionally revising the versioned blueprint using the developer environment's ANDCODE_WRITE_ASSESSMENT_AUDIT=1 npm test (on PowerShell set the environment variable first); normal npm test checks byte-for-byte consistency, and npm run audit:curriculum -- --check still checks the previous unchanged independent-review register and QA metrics. The 600 draws are deterministic (seeded pseudorandom selection); they do not measure real learner response accuracy, discrimination, reliability, or actual time. Independent subject-matter approval remains 0/181 lessons and 0/1,000 questions. No learner trial, actual FE prediction, official scoring validation, or actual exam paper copying has been performed.
+
+## Compatibility and upgrade
+
+- v1.18.0 immutable source catalog and revision pack remain byte-identical. The database remains schema 4; backup format remains 1. New exam records carry optional calibration metadata (version and prior-assigned IDs of selected slots). All previous plan IDs, scores, snapshots, timestamps, deadlines, flags, answer orders and prior records are supported. The new plan IDs require the calibration metadata, and the schema validates exact fixed blueprint, unique IDs, allowed exposure IDs and stored answer order. Old plan IDs without metadata remain valid legacy snapshots. Author calibration is not user-editable through the UI.
+- Existing backup and restore checksum format stays intact. Prior versions without the optional calibration field are parsed without introducing default data; restored active sessions still finalize only if their original deadline has expired. The distinction between data integrity and authentication remains. Backup files are local unencrypted JSON. Upgrading is forward-compatible; downgrading after writing new schema-shaped exam records is not supported, because v1.18's strict validator does not recognize the additions. Export a pre-upgrade full backup; finish active timed sessions or pause untimed ones before applying the PWA update.
+- No new dependencies, cloud synchronization, paid services, Firebase SDK, external calls or database stores. Package lock version metadata changes only; Firebase Hosting configuration preserved. Keep deploying with the existing GitHub Actions workflow.
+- Actual device/browser clock is not tamper-resistant; closing all windows pauses JavaScript execution, not the saved deadline. The app reconciles on reopen. New result reporting is diagnostic and separate from independent released-exam metric counters.
+
+## Validation
+
+- Clean offline lockfile installation succeeded in both Node 24.24.0 / npm 11.21.3 and Node 22.22.0 / npm 10.9.4 (395 installed packages each; the resolved dependencies are unchanged).
+- All 214 unit and integration tests across 18 files passed under both runtimes, including 600 seeded assemblies, exact per-cell quota checks, exposure priority, shortage rejection, author-duration parsing, preservation of legacy record shape, full-length session persistence, expired restoration and calibration metadata validation.
+- TypeScript, Vite and Workbox production builds passed in both runtimes, with 43 byte-identical files in the two output directories. The final Web App precache contains 46 entries, 41 unique URLs; all 29 existing curriculum-related hashed assets (27 shards, metadata and revision bundle) are unchanged by this release.
+- npm audit reported zero known vulnerabilities in the resolved tree at verification time. This is not a security guarantee. Existing non-fatal npm proxy/esbuild script-policy, Node 22 experimental proxy and Rollup/Zod warnings may appear.
+- The 320px navigator overflow uncovered during an initial browser check was corrected and verified. The focused full-length offline rehearsal scenario passed, including the B20 deadline/expiry, diagnostics/filter, and A60 navigation, manual submission and missed-answer filtering.
+- Final complete browser regression: all 34/34 Playwright cases passed on the final production build (including all 181 offline lesson readers in the existing batches, 320px mobile and accessibility checks, timed practice and both full-length rehearsals, backup/restore, PWA, lab and review). The independent focused new full-length case also passed.
+- These checks use local headless Chromium and emulated mobile viewports, not physical iPhone or Android devices, real Safari, live Firebase deployment, executed GitHub Actions, independently reviewed questions or learner trials.
