@@ -1,10 +1,10 @@
-# AndCode v1.20.2 — Seamless Study Handoff
+# AndCode v1.20.3 — Synchronization Speed and Reliability
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
 Sync is optional and off by default. Start with the [one-time Firebase setup guide](docs/FIREBASE-SYNC-SETUP.md) and export a full backup from every device first. The existing GitHub workflow can deploy the update without a local install. The deployment only updates Hosting. If sync is already configured from v1.20.0, keep your existing account and published rules; no Firebase changes are needed. New users must set up the owner account and publish the included Firestore rules before signing in.
 
-Use **Settings → Device sync → Manage device sync**. Connect one device at a time. Preview the merge, choose which changes to keep if needed, and wait for **Synced**. Once linked, untimed study checkpoints upload automatically during study. Leave AndCode normally; the app attempts to pause and upload the remaining checkpoint. Open the other device and resume your latest synchronized session. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. **Sync now** remains a manual fallback. A running timed exam must finish where it started. See [release checks and limitations](docs/SYNC-1.20.2-REPORT.md).
+Use **Settings → Device sync → Manage device sync**. Connect one device at a time. Preview the merge, choose which changes to keep if needed, and wait for **Synced**. Once linked, untimed study checkpoints upload automatically during study, with short batching and a two-second active upload throttle. An already-visible receiving device checks cloud metadata approximately every five seconds. Leave AndCode normally; the app attempts to pause and upload the remaining checkpoint. Open the other device and resume your latest synchronized session. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. **Sync now** remains a manual fallback. A running timed exam must finish where it started. See [release checks and limitations](docs/SYNC-1.20.3-REPORT.md).
 
 ## Assessment and curriculum carried over from Phase 5.2
 
@@ -17,13 +17,13 @@ The Subject A learning-question estimates are longer than the exam budget; the a
 1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the expanded catalog, scripts folder, revision content and helper, tests/fixtures, package files and docs.
 2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary. Export a full study backup before updating if possible.
 3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
-4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.20.2.
+4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.20.3.
 
 No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. Optional account sync uses Firebase Authentication and the default Cloud Firestore database in andcode-39537. Monitor usage in the Firebase console. You can leave sync off.
 
 ## Dependency maintenance
 
-Vitest is pinned to 4.1.12, which removes the old Tinypool dependency and updates the affected Vitest mocker. A scoped npm override for Workbox Build 7.4.1 resolves Glob to 14.0.9 (with a patched Minimatch version); Vite, the PWA plugin, Workbox and all application runtime dependency pins remain unchanged. The corrected object-inspect@1.14.0 lock entry from v1.16.1 is preserved. This release retains @firebase/app 0.16.2 and @firebase/auth 1.13.6 for Authentication and the IndexedDB v5 store introduced in v1.20.0. No dependency or database schema change. Hosting configuration is unchanged. The unchanged content release identifier remains andcode-1.18.0-curriculum-qa-preview; the application version is 1.20.2. See docs/MAINTENANCE-1.16.2-REPORT.md and docs/HOTFIX-1.16.1-REPORT.md. Re-evaluate the scoped override when upgrading Workbox in the future.
+Vitest is pinned to 4.1.12, which removes the old Tinypool dependency and updates the affected Vitest mocker. A scoped npm override for Workbox Build 7.4.1 resolves Glob to 14.0.9 (with a patched Minimatch version); Vite, the PWA plugin, Workbox and all application runtime dependency pins remain unchanged. The corrected object-inspect@1.14.0 lock entry from v1.16.1 is preserved. This release retains @firebase/app 0.16.2 and @firebase/auth 1.13.6 for Authentication and the IndexedDB v5 store introduced in v1.20.0. No dependency or database schema change. Hosting configuration is unchanged. The unchanged content release identifier remains andcode-1.18.0-curriculum-qa-preview; the application version is 1.20.3. See docs/MAINTENANCE-1.16.2-REPORT.md and docs/HOTFIX-1.16.1-REPORT.md. Re-evaluate the scoped override when upgrading Workbox in the future.
 
 ## Content packaging
 
@@ -82,7 +82,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The E2E suite starts a production preview and uses Chromium. If a compatible local Chromium binary is available, set PLAYWRIGHT_CHROMIUM_EXECUTABLE to its path before running. On Windows PowerShell: `$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE = "C:\\path\\to\\chrome.exe"`. A browser binary is not shipped. The two Firebase integration tests are opt-in. See docs/SYNC-1.20.2-REPORT.md for the isolated runner and verification.
+The E2E suite starts a production preview and uses Chromium. If a compatible local Chromium binary is available, set PLAYWRIGHT_CHROMIUM_EXECUTABLE to its path before running. On Windows PowerShell: `$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE = "C:\\path\\to\\chrome.exe"`. A browser binary is not shipped. Firebase integration and latency benchmark tests are opt-in. See docs/SYNC-1.20.3-REPORT.md for the isolated runner and verification.
 
 ## Next
 

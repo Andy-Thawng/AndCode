@@ -11,13 +11,15 @@ import {completeLab,listLabActivities} from '../src/storage/labRepository'
 import {defaultFilters,metrics,type PracticeSession} from '../src/domain/study'
 import {reviewStats} from '../src/domain/review'
 import {decode,encode,changed,mergeData,empty} from '../src/sync/model'
-import {previewSync,commitSync,pauseForHandoff,recoveryCopies,disconnect,syncReadiness,autoPauseForHandoff,uploadCheckpoint} from '../src/sync/repository'
+import {previewSync,commitSync,pauseForHandoff,recoveryCopies,disconnect,syncReadiness,probeIncoming,autoPauseForHandoff,uploadCheckpoint} from '../src/sync/repository'
 import {compress,unpack,type Channel,type Remote} from '../src/sync/transport'
 
 class TestChannel implements Channel {
  owner='project/one'
  remote:Remote|undefined
  writes=0
+ peeks=0
+ async peek(){this.peeks++;return this.remote?.stamp}
  afterWrite?:()=>Promise<void>
  async read(){return this.remote&&{...this.remote}}
  async write(text:string,expected?:Remote){
@@ -79,6 +81,27 @@ describe('device sync',()=>{
   expect(c.writes).toBe(2)
   await disconnect(b)
   expect((await syncReadiness(b)).linked).toBe(false)
+ })
+ it('probes unchanged heads without local writes and detects an incoming checkpoint even while active',async()=>{
+  await sync(a);await sync(b)
+  const previous=await b.syncLinks.get('personal')
+  expect(await probeIncoming(c,b)).toBe('unchanged')
+  expect(await b.syncLinks.get('personal')).toEqual(previous)
+  const s=await startLearning('B02.01',a)
+  await uploadCheckpoint(c,a)
+  expect(await probeIncoming(c,b)).toBe('changed')
+  await sync(b)
+  expect(await probeIncoming(c,b)).toBe('unchanged')
+  expect(await syncReadiness(a)).toMatchObject({active:true,dirty:false})
+  await updatePreferences({dailyGoal:39},b);await sync(b)
+  expect(await probeIncoming(c,a)).toBe('changed')
+  expect((await listSessions(a))[0]).toMatchObject({status:'active',id:s.id})
+  await autoPauseForHandoff(a);await sync(a)
+  expect((await openProfile(a)).preferences.dailyGoal).toBe(39)
+  await disconnect(b)
+  const peeks=c.peeks
+  expect(await probeIncoming(c,b)).toBe('blocked')
+  expect(c.peeks).toBe(peeks)
  })
  it('uploads a paused projection during active study and materializes the identical checkpoint on leave',async()=>{
   await sync(a);await sync(b)
@@ -156,6 +179,8 @@ describe('device sync',()=>{
   const before=c.writes
   expect(await autoPauseForHandoff(a)).toBe('exam')
   expect(await uploadCheckpoint(c,a)).toEqual({kind:'idle'})
+  const peeks=c.peeks
+  expect(await probeIncoming(c,a)).toBe('blocked');expect(c.peeks).toBe(peeks)
   expect(await syncReadiness(a)).toMatchObject({timed:true,active:true})
   expect(c.writes).toBe(before)
   expect((await listSessions(a)).find(x=>x.id===e.id)).toEqual(e)

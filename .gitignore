@@ -8,3 +8,5 @@ playwright-report/
 
 src/content/generated/
 test-results-sync/
+
+test-results-*/

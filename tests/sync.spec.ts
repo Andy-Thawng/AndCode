@@ -200,6 +200,13 @@ test.describe('Firebase emulator',()=>{
   const current=await get(head,owner.headers)
   expect(current.ok).toBe(true)
   const {fields,updateTime}=await current.json()
+  const mask='?mask.fieldPaths=format&mask.fieldPaths=parts&mask.fieldPaths=hash&mask.fieldPaths=run'
+  denied(await get(head+mask,other.headers))
+  const masked=await get(head+mask,owner.headers)
+  expect(masked.ok).toBe(true)
+  const metadata=await masked.json()
+  expect(metadata.updateTime).toBe(updateTime)
+  expect(metadata.fields.payload).toBeUndefined()
   const commit=(headers:Record<string,string>,value:unknown,guard?:unknown)=>fetch(url+':commit',{
    method:'POST',headers,body:JSON.stringify({writes:[{update:{name:root+head,fields:value},currentDocument:guard}]})
   })
