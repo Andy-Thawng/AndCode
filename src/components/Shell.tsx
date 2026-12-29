@@ -44,7 +44,7 @@ export function Shell({children}:{children:ReactNode}){
       <nav aria-label="Main navigation" className="sidebar-nav">
         {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20}/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15}/></NavLink>)}
       </nav>
-      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.20.0</small></div>
+      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.20.1</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
@@ -62,7 +62,8 @@ export function Shell({children}:{children:ReactNode}){
         {pwa.update&&<div className="update-banner" role="status"><DownloadCloud size={21}/><span>Application update available.{activeStudy?' Finish timed tests or pause untimed sessions before applying.':''}</span><button className="button secondary small" disabled={activeStudy||study.loading} onClick={()=>void pwa.applyUpdate()}>Apply update</button></div>}
         {error&&<div className="error-banner" role="alert">{error} <button className="button secondary small" onClick={retry}>Retry</button></div>}
         {loading&&<div className="sr-only" role="status">Opening local storage.</div>}
-        {children}
+        {sync.checking&&path.pathname!=='/sync'&&<div className="notice" role="status">Checking for study updates…</div>}
+        <div style={{display:'contents'}} inert={sync.checking&&path.pathname!=='/sync'}>{children}</div>
       </main>
       <footer className="main-footer">AndCode <span>·</span> Designed and developed by Andy</footer>
     </div>
