@@ -3,7 +3,7 @@ import {createServer} from 'node:http'
 import {readFile,stat} from 'node:fs/promises'
 import {resolve,extname} from 'node:path'
 import {chromium,webkit,devices,expect} from '@playwright/test'
-const [oldPath,newPath,oldVersion='1.24.0',newVersion='1.25.0']=process.argv.slice(2)
+const [oldPath,newPath,oldVersion='1.26.0',newVersion='1.27.0']=process.argv.slice(2)
 if(!oldPath||!newPath)throw Error('Usage: node scripts/validate-pwa-upgrade.mjs OLD_DIST NEW_DIST [OLD_VERSION NEW_VERSION]')
 const oldDir=resolve(oldPath),newDir=resolve(newPath)
 let root=oldDir,simulatedNext=false,workerRequests=0
@@ -20,7 +20,7 @@ const server=createServer(async(req,res)=>{
   if(file===root)file=resolve(root,'index.html')
   let body=await readFile(file)
   if(simulatedNext&&file.endsWith('/index.html'))body=Buffer.from(body.toString().replace('</head>','<meta name="upgrade-fixture" content="confirmed"></head>'))
-  if(simulatedNext&&file.endsWith('/sw.js'))body=Buffer.from(body.toString().replace(/(url:"index.html",revision:")[^"]+/, '$1upgrade-fixture-v125')+'\n// simulated next release\n')
+  if(simulatedNext&&file.endsWith('/sw.js'))body=Buffer.from(body.toString().replace(/(url:"index.html",revision:")[^"]+/, '$1upgrade-fixture-v127')+'\n// simulated next release\n')
   res.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream','Cache-Control':'no-cache'}).end(body)
  }catch{res.writeHead(500).end()}
 })
@@ -40,6 +40,15 @@ try{
  await page.getByRole('button',{name:'Start pilot lesson'}).click()
  await page.getByRole('button',{name:'Next section'}).click()
  await expect(page.getByRole('region',{name:/Lesson section 2 of/})).toBeVisible()
+ // Persist a real v1.26 journal entry before swapping application assets.
+ const hasJournal=oldVersion==='1.26.0'
+ if(hasJournal){
+  await page.getByText('Lesson feedback',{exact:true}).click()
+  const note=page.locator('details.evaluation-feedback[open]')
+  await note.getByLabel('What did you notice?').fill('Saved before release upgrade.')
+  await note.getByRole('button',{name:'Save feedback'}).click()
+  await expect(note.getByText('Feedback saved on this device.')).toBeVisible()
+ }
  // Replace only the production files; no database or service worker registration reset.
  root=newDir
  await page.evaluate(async()=>{const registration=await navigator.serviceWorker.getRegistration();await registration.update()})
@@ -90,10 +99,15 @@ try{
  await page.context().setOffline(true)
  await page.goto(url+'/progress')
  await expect(page.getByRole('heading',{name:'Performance analytics'})).toBeVisible()
+ if(hasJournal){
+  await page.goto(url+'/evaluation')
+  await expect(page.getByText('Saved before release upgrade.')).toBeVisible()
+  await expect(page.getByRole('button',{name:'Export feedback backup'})).toBeEnabled()
+ }
  await page.goto(url+'/')
  await expect(page.getByRole('heading',{name:'Continue studying'})).toBeVisible()
  await page.getByRole('link',{name:/Resume/}).click()
  await page.getByRole('button',{name:'Resume lesson'}).click()
  await expect(page.getByRole('region',{name:/Lesson section 2 of/})).toBeVisible()
- console.log('PASS: '+(mobile?'mobile WebKit':'desktop Chromium')+' v'+oldVersion+' to v'+newVersion+' upgrade and simulated next update; activation confirmed, foreground discovery without direct update call, update gated during active study and timed exam, offline routes and saved section 2 restored.')
+ console.log('PASS: '+(mobile?'mobile WebKit':'desktop Chromium')+' v'+oldVersion+' to v'+newVersion+' upgrade and simulated next update; activation confirmed, foreground discovery without direct update call, update gated during active study and timed exam, offline routes and saved section 2 restored.'+(hasJournal?' Previous journal entry retained offline.':''))
 }finally{await browser?.close();await new Promise(ok=>server.close(ok))}

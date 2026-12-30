@@ -18,6 +18,7 @@ const ExamSessionPage=deferredPage(()=>import('./pages/Exams').then(m=>m.ExamSes
 const Lab=deferredPage(()=>import('./pages/Lab').then(m=>m.Lab))
 const Review=deferredPage(()=>import('./pages/Review').then(m=>m.Review))
 const Learn=deferredPage(()=>import('./pages/Learning').then(m=>m.Learn))
+const Evaluation=deferredPage(()=>import('./pages/Evaluation').then(m=>m.Evaluation))
 const Progress=deferredPage(()=>import('./pages/Progress').then(m=>m.Progress))
 const Practice=deferredPage(()=>import('./pages/Practice').then(m=>m.Practice))
 const PracticeSessionPage=deferredPage(()=>import('./pages/Practice').then(m=>m.PracticeSessionPage))
@@ -26,7 +27,7 @@ const LessonPage=deferredPage(()=>import('./pages/Content').then(m=>m.LessonPage
 const Settings=deferredPage(()=>import('./pages/Settings').then(m=>m.Settings))
 export default function App(){
  return <ProfileProvider><StudyProvider><BookmarkProvider><LabProvider><PwaProvider><BrowserRouter><SyncProvider><Shell><RouteBoundary><Routes>
-  <Route path="/" element={<Home/>}/><Route path="/learn" element={<Learn/>}/><Route path="/learn/module/:moduleId" element={<ModulePage/>}/><Route path="/learn/lesson/:lessonId" element={<LessonPage/>}/><Route path="/practice" element={<Practice/>}/><Route path="/practice/session/:sessionId" element={<PracticeSessionPage/>}/><Route path="/review" element={<Review/>}/><Route path="/review/session/:sessionId" element={<PracticeSessionPage/>}/><Route path="/exams" element={<Exams/>}/><Route path="/exams/session/:sessionId" element={<ExamSessionPage/>}/><Route path="/lab" element={<Lab/>}/><Route path="/progress" element={<Progress/>}/><Route path="/settings" element={<Settings/>}/>
+  <Route path="/" element={<Home/>}/><Route path="/learn" element={<Learn/>}/><Route path="/learn/module/:moduleId" element={<ModulePage/>}/><Route path="/learn/lesson/:lessonId" element={<LessonPage/>}/><Route path="/practice" element={<Practice/>}/><Route path="/practice/session/:sessionId" element={<PracticeSessionPage/>}/><Route path="/review" element={<Review/>}/><Route path="/review/session/:sessionId" element={<PracticeSessionPage/>}/><Route path="/exams" element={<Exams/>}/><Route path="/exams/session/:sessionId" element={<ExamSessionPage/>}/><Route path="/lab" element={<Lab/>}/><Route path="/progress" element={<Progress/>}/><Route path="/evaluation" element={<Evaluation/>}/><Route path="/settings" element={<Settings/>}/>
   <Route path="/sync" element={<SyncPage/>}/>
   <Route path="*" element={<Panel><EmptyState icon={Compass} title="Page not found" description="This page is unavailable." action={<Link className="button primary" to="/">Return home</Link>}/></Panel>}/>
  </Routes></RouteBoundary></Shell></SyncProvider></BrowserRouter></PwaProvider></LabProvider></BookmarkProvider></StudyProvider></ProfileProvider>

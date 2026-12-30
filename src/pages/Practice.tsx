@@ -1,4 +1,6 @@
+import {EvaluationFeedback} from '../components/EvaluationFeedback'
 import {displayRationale,revisionNotice} from '../content/feedback'
+import {workedExplanation} from '../content/workedExplanations'
 import {useState} from 'react'
 import {Link,useNavigate,useParams,useSearchParams,useLocation} from 'react-router-dom'
 import {Panel,PageHeading,Notice,EmptyState} from '../components/UI'
@@ -50,7 +52,7 @@ function PracticeSetup(){
 }
 function Feedback({slot}:{slot:PracticeSession['slots'][number]}){
  const q=slot.question
- return <div className="lesson-feedback answer-feedback"><strong className={'answer-outcome '+(slot.skipped?'neutral':slot.answer?.correct?'correct':'incorrect')} role="status">{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p>{revisionNotice(q)&&<p className="helper-text">{revisionNotice(q)}</p>}<ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}. {o.text}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link></div>
+ return <div className="lesson-feedback answer-feedback"><strong className={'answer-outcome '+(slot.skipped?'neutral':slot.answer?.correct?'correct':'incorrect')} role="status">{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p>{workedExplanation(q)&&<p><strong>Step-by-step working:</strong> {workedExplanation(q)}</p>}{revisionNotice(q)&&<p className="helper-text">{revisionNotice(q)}</p>}<ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}. {o.text}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link><EvaluationFeedback key={q.id+'@'+q.version} target={{kind:'question',id:q.id,version:q.version,title:'Question '+q.id}} label="Question feedback"/></div>
 }
 function Results({s}:{s:PracticeSession}){
  const r=results(s),review=s.mode==='review'

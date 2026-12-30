@@ -1,10 +1,18 @@
-# AndCode v1.25.0 — Cross-Device and PWA Validation
+# AndCode v1.27.0 — Final Bug Fixes and Release Preparation
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
 Sync is optional and off by default. Start with the [one-time Firebase setup guide](docs/FIREBASE-SYNC-SETUP.md) and export a full backup from every device first. The existing GitHub workflow can deploy the update without a local install. The deployment only updates Hosting. If sync is already configured from v1.20.0, keep your existing account and published rules; no Firebase changes are needed. New users must set up the owner account and publish the included Firestore rules before signing in.
 
 Use **Settings → Device sync → Manage device sync**. Connect one device at a time. Preview the merge, choose which changes to keep if needed, and wait for **Synced**. Once linked, untimed study checkpoints upload automatically during study, with short batching and a two-second active upload throttle. An already-visible receiving device checks cloud metadata approximately every five seconds. Leave AndCode normally; the app attempts to pause and upload the remaining checkpoint. Open the other device and resume your latest synchronized session. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. **Sync now** remains a manual fallback. A running timed exam must finish where it started. See [synchronization checks and limitations](docs/SYNC-1.20.3-REPORT.md).
+
+## Phase 6.4 final bug fixes and release preparation
+
+Feedback is now recoverable through **Progress → Learning evaluation → Feedback backup and recovery**. Import a dedicated feedback backup or an older evaluation report to merge only notes, with a preview, identical-ID deduplication, conflicting-ID rejection and stale-preview protection. Journal storage remains local; normal full study backups and cloud sync are unchanged. Sixteen existing questions now have extra version-matched worked explanations, and the number-systems companion has grouping examples. See [Phase 6.4 report](docs/PHASE-6.4-REPORT.md) and [release candidate checklist](docs/RELEASE-CANDIDATE-CHECKLIST.md). A stable release decision still depends on real-device acceptance and triage of actual learner feedback.
+
+## Phase 6.3 real-world learning evaluation
+
+Open **Progress → Learning evaluation** to compare two equal study periods, filter by subject, distinguish first-assigned and repeated questions, inspect objective coverage and completed timed rehearsals, and export the learning evidence. Submit optional feedback from a lesson, a submitted practice question, a completed rehearsal or the general journal. Feedback is **device-local** in a separate IndexedDB database: it does not alter the synced study schema or the full-study backup, and is exported separately (now recoverable in v1.27.0). The number-systems reader now includes an optional step-by-step companion explanation. See [Phase 6.3 report](docs/PHASE-6.3-REPORT.md), [personal learning trial](docs/LEARNING-EVALUATION-PROTOCOL.md) and the risk inventory. No real learner outcome is claimed before you use the app.
 
 ## Phase 6.2 cross-device and PWA validation
 
@@ -34,16 +42,16 @@ The Subject A learning-question estimates are longer than the exam budget; the a
 
 ## Update the existing hosted app (no local installation)
 
-1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the expanded catalog, scripts folder, revision content and helper, tests/fixtures, package files and docs.
-2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary. Export a full study backup before updating if possible.
+1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. If web uploads require batches, stage all changes on a branch before merging to main. Include all src files, including the expanded catalog, scripts folder, revision content and helper, tests/fixtures, package files and docs.
+2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary. Export a full study backup and a separate feedback backup on each device before updating.
 3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
-4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.25.0. If the old v1.22.0 update prompt remains after applying, close all AndCode tabs/PWA windows and reopen after pausing study; do not clear browser data.
+4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.27.0. If the old v1.22.0 update prompt remains after applying, close all AndCode tabs/PWA windows and reopen after pausing study; do not clear browser data.
 
 No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. Optional account sync uses Firebase Authentication and the default Cloud Firestore database in andcode-39537. Monitor usage in the Firebase console. You can leave sync off.
 
 ## Dependency maintenance
 
-Vitest is pinned to 4.1.12, which removes the old Tinypool dependency and updates the affected Vitest mocker. A scoped npm override for Workbox Build 7.4.1 resolves Glob to 14.0.9 (with a patched Minimatch version); Vite, the PWA plugin, Workbox and all application runtime dependency pins remain unchanged. The corrected object-inspect@1.14.0 lock entry from v1.16.1 is preserved. This release retains @firebase/app 0.16.2 and @firebase/auth 1.13.6 for Authentication and the IndexedDB v5 store introduced in v1.20.0. No dependency or database schema change. Hosting configuration is unchanged. The unchanged content release identifier remains andcode-1.18.0-curriculum-qa-preview; the application version is 1.25.0. See docs/MAINTENANCE-1.16.2-REPORT.md and docs/HOTFIX-1.16.1-REPORT.md. Re-evaluate the scoped override when upgrading Workbox in the future.
+Vitest is pinned to 4.1.12, which removes the old Tinypool dependency and updates the affected Vitest mocker. A scoped npm override for Workbox Build 7.4.1 resolves Glob to 14.0.9 (with a patched Minimatch version); Vite, the PWA plugin, Workbox and all application runtime dependency pins remain unchanged. The corrected object-inspect@1.14.0 lock entry from v1.16.1 is preserved. This release retains @firebase/app 0.16.2 and @firebase/auth 1.13.6 for Authentication and the IndexedDB v5 store introduced in v1.20.0. No dependency or main study database schema change. The separate device-local evaluation journal has its own IndexedDB database and is not synced. Hosting configuration is unchanged. The unchanged content release identifier remains andcode-1.18.0-curriculum-qa-preview; the application version is 1.27.0. See docs/MAINTENANCE-1.16.2-REPORT.md and docs/HOTFIX-1.16.1-REPORT.md. Re-evaluate the scoped override when upgrading Workbox in the future.
 
 ## Content packaging
 

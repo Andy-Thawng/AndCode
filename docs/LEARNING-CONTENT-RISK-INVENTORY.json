@@ -1,0 +1,1187 @@
+{
+  "formatVersion": 1,
+  "release": "1.27.0",
+  "scope": "Automated author-side risk inventory only: short explanations and lexical cues are review leads, not verified errors. No independent or learner review performed.",
+  "questions": 1000,
+  "lessons": 181,
+  "objectives": 543,
+  "objectivesByMappedQuestionCount": {
+    "1": 96,
+    "2": 272,
+    "3": 133,
+    "4": 37,
+    "5": 5
+  },
+  "unmappedObjectives": [],
+  "singleItemObjectives": [
+    {
+      "lessonId": "A01.01",
+      "objectiveId": "M2",
+      "topic": "Number systems",
+      "items": 1,
+      "questionIds": [
+        "A01.01-Q04"
+      ]
+    },
+    {
+      "lessonId": "A02.02",
+      "objectiveId": "A02.02-O3",
+      "topic": "Data structures and abstract types",
+      "items": 1,
+      "questionIds": [
+        "A02.02-Q04"
+      ]
+    },
+    {
+      "lessonId": "A14.03",
+      "objectiveId": "A14.03-O1",
+      "topic": "Schedule and critical path",
+      "items": 1,
+      "questionIds": [
+        "A14.03-Q01"
+      ]
+    },
+    {
+      "lessonId": "B02.01",
+      "objectiveId": "P1",
+      "topic": "Notation and assignment",
+      "items": 1,
+      "questionIds": [
+        "B02.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "B03.02",
+      "objectiveId": "B03.02-O1",
+      "topic": "Linear search",
+      "items": 1,
+      "questionIds": [
+        "B03.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "B05.04",
+      "objectiveId": "S1",
+      "topic": "User roles and access management",
+      "items": 1,
+      "questionIds": [
+        "B05.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A03.03",
+      "objectiveId": "A03.03-O1",
+      "topic": "Memory hierarchy",
+      "items": 1,
+      "questionIds": [
+        "A03.03-Q01"
+      ]
+    },
+    {
+      "lessonId": "A19.01",
+      "objectiveId": "A19.01-O2",
+      "topic": "Competitive strategy",
+      "items": 1,
+      "questionIds": [
+        "A19.01-Q03"
+      ]
+    },
+    {
+      "lessonId": "B03.03",
+      "objectiveId": "B03.03-O1",
+      "topic": "Binary search",
+      "items": 1,
+      "questionIds": [
+        "B03.03-Q01"
+      ]
+    },
+    {
+      "lessonId": "A01.06",
+      "objectiveId": "A01.06-O3",
+      "topic": "Combinatorics and probability",
+      "items": 1,
+      "questionIds": [
+        "A01.06-Q05"
+      ]
+    },
+    {
+      "lessonId": "A15.03",
+      "objectiveId": "A15.03-O2",
+      "topic": "Incident and problem management",
+      "items": 1,
+      "questionIds": [
+        "A15.03-Q03"
+      ]
+    },
+    {
+      "lessonId": "B02.07",
+      "objectiveId": "B02.07-O1",
+      "topic": "Two-dimensional and nested arrays",
+      "items": 1,
+      "questionIds": [
+        "B02.07-Q01"
+      ]
+    },
+    {
+      "lessonId": "B03.06",
+      "objectiveId": "B03.06-O2",
+      "topic": "Stacks",
+      "items": 1,
+      "questionIds": [
+        "B03.06-Q03"
+      ]
+    },
+    {
+      "lessonId": "A01.04",
+      "objectiveId": "A01.04-O3",
+      "topic": "Arithmetic and bit shifts",
+      "items": 1,
+      "questionIds": [
+        "A01.04-Q04"
+      ]
+    },
+    {
+      "lessonId": "A01.07",
+      "objectiveId": "A01.07-O3",
+      "topic": "Statistics and numerical methods",
+      "items": 1,
+      "questionIds": [
+        "A01.07-Q05"
+      ]
+    },
+    {
+      "lessonId": "A02.04",
+      "objectiveId": "A02.04-O3",
+      "topic": "Complexity and scalability",
+      "items": 1,
+      "questionIds": [
+        "A02.04-Q04"
+      ]
+    },
+    {
+      "lessonId": "A05.02",
+      "objectiveId": "A05.02-O1",
+      "topic": "Processes, threads and scheduling",
+      "items": 1,
+      "questionIds": [
+        "A05.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A10.08",
+      "objectiveId": "A10.08-O2",
+      "topic": "Transport protocols",
+      "items": 1,
+      "questionIds": [
+        "A10.08-Q03"
+      ]
+    },
+    {
+      "lessonId": "A11.05",
+      "objectiveId": "A11.05-O1",
+      "topic": "Cryptography fundamentals",
+      "items": 1,
+      "questionIds": [
+        "A11.05-Q01"
+      ]
+    },
+    {
+      "lessonId": "B03.09",
+      "objectiveId": "B03.09-O1",
+      "topic": "Tree representations and traversal",
+      "items": 1,
+      "questionIds": [
+        "B03.09-Q01"
+      ]
+    },
+    {
+      "lessonId": "A01.03",
+      "objectiveId": "A01.03-O3",
+      "topic": "Floating-point precision",
+      "items": 1,
+      "questionIds": [
+        "A01.03-Q05"
+      ]
+    },
+    {
+      "lessonId": "A03.04",
+      "objectiveId": "A03.04-O1",
+      "topic": "Cache and memory performance",
+      "items": 1,
+      "questionIds": [
+        "A03.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A09.03",
+      "objectiveId": "A09.03-O1",
+      "topic": "ER diagrams and constraints",
+      "items": 1,
+      "questionIds": [
+        "A09.03-Q01"
+      ]
+    },
+    {
+      "lessonId": "A09.09",
+      "objectiveId": "A09.09-O1",
+      "topic": "Transactions and concurrency",
+      "items": 1,
+      "questionIds": [
+        "A09.09-Q01"
+      ]
+    },
+    {
+      "lessonId": "A10.07",
+      "objectiveId": "A10.07-O3",
+      "topic": "Routing and switching",
+      "items": 1,
+      "questionIds": [
+        "A10.07-Q04"
+      ]
+    },
+    {
+      "lessonId": "A15.01",
+      "objectiveId": "A15.01-O1",
+      "topic": "Service management and SLA",
+      "items": 1,
+      "questionIds": [
+        "A15.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "A19.02",
+      "objectiveId": "A19.02-O3",
+      "topic": "Portfolio and growth choices",
+      "items": 1,
+      "questionIds": [
+        "A19.02-Q05"
+      ]
+    },
+    {
+      "lessonId": "A22.02",
+      "objectiveId": "A22.02-O3",
+      "topic": "Operations research",
+      "items": 1,
+      "questionIds": [
+        "A22.02-Q05"
+      ]
+    },
+    {
+      "lessonId": "B03.05",
+      "objectiveId": "B03.05-O2",
+      "topic": "Efficient sorting and merging",
+      "items": 1,
+      "questionIds": [
+        "B03.05-Q03"
+      ]
+    },
+    {
+      "lessonId": "B03.08",
+      "objectiveId": "B03.08-O3",
+      "topic": "Linked lists",
+      "items": 1,
+      "questionIds": [
+        "B03.08-Q05"
+      ]
+    },
+    {
+      "lessonId": "B03.10",
+      "objectiveId": "B03.10-O1",
+      "topic": "Graphs and graph traversal",
+      "items": 1,
+      "questionIds": [
+        "B03.10-Q01"
+      ]
+    },
+    {
+      "lessonId": "B04.02",
+      "objectiveId": "B04.02-O1",
+      "topic": "Integer algorithms",
+      "items": 1,
+      "questionIds": [
+        "B04.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A02.03",
+      "objectiveId": "A02.03-O3",
+      "topic": "Search and sort families",
+      "items": 1,
+      "questionIds": [
+        "A02.03-Q05"
+      ]
+    },
+    {
+      "lessonId": "A05.04",
+      "objectiveId": "A05.04-O1",
+      "topic": "Memory management",
+      "items": 1,
+      "questionIds": [
+        "A05.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A05.04",
+      "objectiveId": "A05.04-O3",
+      "topic": "Memory management",
+      "items": 1,
+      "questionIds": [
+        "A05.04-Q05"
+      ]
+    },
+    {
+      "lessonId": "A08.01",
+      "objectiveId": "A08.01-O3",
+      "topic": "Digital image and color",
+      "items": 1,
+      "questionIds": [
+        "A08.01-Q05"
+      ]
+    },
+    {
+      "lessonId": "A09.01",
+      "objectiveId": "A09.01-O1",
+      "topic": "Database models and DBMS",
+      "items": 1,
+      "questionIds": [
+        "A09.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "A13.02",
+      "objectiveId": "A13.02-O1",
+      "topic": "Agile and iterative delivery",
+      "items": 1,
+      "questionIds": [
+        "A13.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A17.01",
+      "objectiveId": "A17.01-O3",
+      "topic": "IT and business alignment",
+      "items": 1,
+      "questionIds": [
+        "A17.01-Q05"
+      ]
+    },
+    {
+      "lessonId": "A20.01",
+      "objectiveId": "A20.01-O2",
+      "topic": "Innovation and R&D",
+      "items": 1,
+      "questionIds": [
+        "A20.01-Q03"
+      ]
+    },
+    {
+      "lessonId": "A23.01",
+      "objectiveId": "A23.01-O3",
+      "topic": "Intellectual property",
+      "items": 1,
+      "questionIds": [
+        "A23.01-Q05"
+      ]
+    },
+    {
+      "lessonId": "A01.08",
+      "objectiveId": "A01.08-O1",
+      "topic": "Information representation",
+      "items": 1,
+      "questionIds": [
+        "A01.08-Q01"
+      ]
+    },
+    {
+      "lessonId": "A02.06",
+      "objectiveId": "A02.06-O2",
+      "topic": "Language and translation concepts",
+      "items": 1,
+      "questionIds": [
+        "A02.06-Q03"
+      ]
+    },
+    {
+      "lessonId": "A03.06",
+      "objectiveId": "A03.06-O1",
+      "topic": "Storage and input/output",
+      "items": 1,
+      "questionIds": [
+        "A03.06-Q01"
+      ]
+    },
+    {
+      "lessonId": "A04.04",
+      "objectiveId": "A04.04-O1",
+      "topic": "Performance indicators",
+      "items": 1,
+      "questionIds": [
+        "A04.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A09.05",
+      "objectiveId": "A09.05-O1",
+      "topic": "Relational algebra",
+      "items": 1,
+      "questionIds": [
+        "A09.05-Q01"
+      ]
+    },
+    {
+      "lessonId": "A10.09",
+      "objectiveId": "A10.09-O3",
+      "topic": "Network services",
+      "items": 1,
+      "questionIds": [
+        "A10.09-Q05"
+      ]
+    },
+    {
+      "lessonId": "A11.07",
+      "objectiveId": "A11.07-O1",
+      "topic": "Network and endpoint defenses",
+      "items": 1,
+      "questionIds": [
+        "A11.07-Q01"
+      ]
+    },
+    {
+      "lessonId": "A14.04",
+      "objectiveId": "A14.04-O1",
+      "topic": "Resources and estimates",
+      "items": 1,
+      "questionIds": [
+        "A14.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "B01.06",
+      "objectiveId": "B01.06-O1",
+      "topic": "Multi-step program scenarios",
+      "items": 1,
+      "questionIds": [
+        "B01.06-Q01"
+      ]
+    },
+    {
+      "lessonId": "B02.10",
+      "objectiveId": "B02.10-O1",
+      "topic": "Mixed pseudocode fluency",
+      "items": 1,
+      "questionIds": [
+        "B02.10-Q01"
+      ]
+    },
+    {
+      "lessonId": "B03.12",
+      "objectiveId": "B03.12-O1",
+      "topic": "Algorithm selection and mixed practice",
+      "items": 1,
+      "questionIds": [
+        "B03.12-Q01"
+      ]
+    },
+    {
+      "lessonId": "B04.01",
+      "objectiveId": "B04.01-O1",
+      "topic": "Mathematical formulas in programs",
+      "items": 1,
+      "questionIds": [
+        "B04.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "B04.05",
+      "objectiveId": "B04.05-O1",
+      "topic": "AI search and decision trees",
+      "items": 1,
+      "questionIds": [
+        "B04.05-Q01"
+      ]
+    },
+    {
+      "lessonId": "B04.07",
+      "objectiveId": "B04.07-O1",
+      "topic": "Mixed data scenarios",
+      "items": 1,
+      "questionIds": [
+        "B04.07-Q01"
+      ]
+    },
+    {
+      "lessonId": "B05.08",
+      "objectiveId": "B05.08-O1",
+      "topic": "Integrated security case studies",
+      "items": 1,
+      "questionIds": [
+        "B05.08-Q01"
+      ]
+    },
+    {
+      "lessonId": "A01.09",
+      "objectiveId": "A01.09-O1",
+      "topic": "Signal and communication theory",
+      "items": 1,
+      "questionIds": [
+        "A01.09-Q01"
+      ]
+    },
+    {
+      "lessonId": "A01.10",
+      "objectiveId": "A01.10-O2",
+      "topic": "Measurement and control",
+      "items": 1,
+      "questionIds": [
+        "A01.10-Q03"
+      ]
+    },
+    {
+      "lessonId": "A02.01",
+      "objectiveId": "A02.01-O1",
+      "topic": "Algorithm representations",
+      "items": 1,
+      "questionIds": [
+        "A02.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "A02.05",
+      "objectiveId": "A02.05-O1",
+      "topic": "Programming paradigms",
+      "items": 1,
+      "questionIds": [
+        "A02.05-Q01"
+      ]
+    },
+    {
+      "lessonId": "A03.05",
+      "objectiveId": "A03.05-O1",
+      "topic": "Buses and interfaces",
+      "items": 1,
+      "questionIds": [
+        "A03.05-Q01"
+      ]
+    },
+    {
+      "lessonId": "A04.01",
+      "objectiveId": "A04.01-O1",
+      "topic": "System configurations",
+      "items": 1,
+      "questionIds": [
+        "A04.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "A05.05",
+      "objectiveId": "A05.05-O1",
+      "topic": "File and storage systems",
+      "items": 1,
+      "questionIds": [
+        "A05.05-Q01"
+      ]
+    },
+    {
+      "lessonId": "A06.02",
+      "objectiveId": "A06.02-O1",
+      "topic": "Sequential circuits",
+      "items": 1,
+      "questionIds": [
+        "A06.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A09.08",
+      "objectiveId": "A09.08-O1",
+      "topic": "SQL modification and views",
+      "items": 1,
+      "questionIds": [
+        "A09.08-Q01"
+      ]
+    },
+    {
+      "lessonId": "A10.01",
+      "objectiveId": "A10.01-O1",
+      "topic": "Network types and topologies",
+      "items": 1,
+      "questionIds": [
+        "A10.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "A11.08",
+      "objectiveId": "A11.08-O1",
+      "topic": "Secure applications",
+      "items": 1,
+      "questionIds": [
+        "A11.08-Q01"
+      ]
+    },
+    {
+      "lessonId": "A14.01",
+      "objectiveId": "A14.01-O1",
+      "topic": "Project organization and integration",
+      "items": 1,
+      "questionIds": [
+        "A14.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "A15.02",
+      "objectiveId": "A15.02-O1",
+      "topic": "Service design and transition",
+      "items": 1,
+      "questionIds": [
+        "A15.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A16.02",
+      "objectiveId": "A16.02-O1",
+      "topic": "Audit evidence and procedures",
+      "items": 1,
+      "questionIds": [
+        "A16.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A17.02",
+      "objectiveId": "A17.02-O1",
+      "topic": "Business process modeling",
+      "items": 1,
+      "questionIds": [
+        "A17.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A18.02",
+      "objectiveId": "A18.02-O1",
+      "topic": "Business requirements definition",
+      "items": 1,
+      "questionIds": [
+        "A18.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A19.04",
+      "objectiveId": "A19.04-O1",
+      "topic": "Business goals and evaluation",
+      "items": 1,
+      "questionIds": [
+        "A19.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A22.01",
+      "objectiveId": "A22.01-O1",
+      "topic": "Organization and management",
+      "items": 1,
+      "questionIds": [
+        "A22.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "A23.04",
+      "objectiveId": "A23.04-O1",
+      "topic": "Ethics and professional conduct",
+      "items": 1,
+      "questionIds": [
+        "A23.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A04.06",
+      "objectiveId": "A04.06-O2",
+      "topic": "System sizing and cost",
+      "items": 1,
+      "questionIds": [
+        "A04.06-Q02"
+      ]
+    },
+    {
+      "lessonId": "A05.07",
+      "objectiveId": "A05.07-O2",
+      "topic": "Development tools and open source",
+      "items": 1,
+      "questionIds": [
+        "A05.07-Q03"
+      ]
+    },
+    {
+      "lessonId": "A06.03",
+      "objectiveId": "A06.03-O1",
+      "topic": "Embedded devices",
+      "items": 1,
+      "questionIds": [
+        "A06.03-Q01"
+      ]
+    },
+    {
+      "lessonId": "A07.01",
+      "objectiveId": "A07.01-O1",
+      "topic": "Interaction and interface styles",
+      "items": 1,
+      "questionIds": [
+        "A07.01-Q01"
+      ]
+    },
+    {
+      "lessonId": "A08.04",
+      "objectiveId": "A08.04-O1",
+      "topic": "Graphics and multimedia applications",
+      "items": 1,
+      "questionIds": [
+        "A08.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A10.03",
+      "objectiveId": "A10.03-O1",
+      "topic": "Media, data link and Ethernet",
+      "items": 1,
+      "questionIds": [
+        "A10.03-Q01"
+      ]
+    },
+    {
+      "lessonId": "A17.03",
+      "objectiveId": "A17.03-O1",
+      "topic": "Enterprise architecture and solutions",
+      "items": 1,
+      "questionIds": [
+        "A17.03-Q01"
+      ]
+    },
+    {
+      "lessonId": "A17.04",
+      "objectiveId": "A17.04-O1",
+      "topic": "System adoption and evaluation",
+      "items": 1,
+      "questionIds": [
+        "A17.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A18.03",
+      "objectiveId": "A18.03-O3",
+      "topic": "Procurement and vendor selection",
+      "items": 1,
+      "questionIds": [
+        "A18.03-Q05"
+      ]
+    },
+    {
+      "lessonId": "A20.02",
+      "objectiveId": "A20.02-O1",
+      "topic": "Technology roadmaps",
+      "items": 1,
+      "questionIds": [
+        "A20.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A11.03",
+      "objectiveId": "A11.03-O3",
+      "topic": "Risk management and ISMS",
+      "items": 1,
+      "questionIds": [
+        "A11.03-Q04"
+      ]
+    },
+    {
+      "lessonId": "A12.02",
+      "objectiveId": "A12.02-O1",
+      "topic": "System architecture design",
+      "items": 1,
+      "questionIds": [
+        "A12.02-Q01"
+      ]
+    },
+    {
+      "lessonId": "A12.04",
+      "objectiveId": "A12.04-O2",
+      "topic": "Modular and detailed design",
+      "items": 1,
+      "questionIds": [
+        "A12.04-Q03"
+      ]
+    },
+    {
+      "lessonId": "A12.09",
+      "objectiveId": "A12.09-O3",
+      "topic": "Maintenance and retirement",
+      "items": 1,
+      "questionIds": [
+        "A12.09-Q05"
+      ]
+    },
+    {
+      "lessonId": "A13.01",
+      "objectiveId": "A13.01-O3",
+      "topic": "Development lifecycle models",
+      "items": 1,
+      "questionIds": [
+        "A13.01-Q05"
+      ]
+    },
+    {
+      "lessonId": "A13.05",
+      "objectiveId": "A13.05-O1",
+      "topic": "Quality, automation and process improvement",
+      "items": 1,
+      "questionIds": [
+        "A13.05-Q01"
+      ]
+    },
+    {
+      "lessonId": "A21.04",
+      "objectiveId": "A21.04-O3",
+      "topic": "Consumer and industrial devices",
+      "items": 1,
+      "questionIds": [
+        "A21.04-Q05"
+      ]
+    },
+    {
+      "lessonId": "A22.03",
+      "objectiveId": "A22.03-O3",
+      "topic": "Industrial engineering and quality tools",
+      "items": 1,
+      "questionIds": [
+        "A22.03-Q05"
+      ]
+    },
+    {
+      "lessonId": "A22.04",
+      "objectiveId": "A22.04-O1",
+      "topic": "Business data analysis",
+      "items": 1,
+      "questionIds": [
+        "A22.04-Q01"
+      ]
+    },
+    {
+      "lessonId": "A23.03",
+      "objectiveId": "A23.03-O1",
+      "topic": "Employment, transactions and contracts",
+      "items": 1,
+      "questionIds": [
+        "A23.03-Q01"
+      ]
+    },
+    {
+      "lessonId": "A23.05",
+      "objectiveId": "A23.05-O2",
+      "topic": "Standards and compliance",
+      "items": 1,
+      "questionIds": [
+        "A23.05-Q03"
+      ]
+    }
+  ],
+  "difficultyBySubject": {
+    "A": {
+      "F": 149,
+      "I": 460,
+      "I/stretch": 141
+    },
+    "B": {
+      "A": 1,
+      "F": 45,
+      "I": 155,
+      "I/stretch": 49
+    }
+  },
+  "difficultyOverall": {
+    "A": 1,
+    "F": 194,
+    "I": 615,
+    "I/stretch": 190
+  },
+  "verbatimCorrectAnswerPhraseCandidates": [],
+  "pronouncedLengthCueIds": [
+    "A05.03-Q05",
+    "A09.10-Q04",
+    "A09.10-Q05",
+    "A11.06-Q05",
+    "A11.07-Q04",
+    "A11.07-Q05",
+    "A12.01-Q05",
+    "A12.04-Q04",
+    "A13.02-Q06",
+    "A14.07-Q01",
+    "A14.07-Q05",
+    "A16.01-Q03",
+    "A17.03-Q05",
+    "A18.02-Q02",
+    "A18.02-Q03",
+    "A18.02-Q05",
+    "A19.04-Q02",
+    "A19.05-Q04",
+    "A19.05-Q05",
+    "A20.02-Q05",
+    "A20.03-Q05",
+    "A21.04-Q05",
+    "A22.01-Q04",
+    "A23.02-Q02",
+    "A23.02-Q04",
+    "A23.03-Q04",
+    "A23.04-Q05",
+    "A23.05-Q04",
+    "B05.01-Q02",
+    "B05.02-Q04",
+    "B05.02-Q06",
+    "B05.04-Q02",
+    "B05.04-Q04"
+  ],
+  "shortRationaleReviewIds": [
+    "A01.03-Q01",
+    "A01.03-Q02",
+    "A01.04-Q01",
+    "A01.04-Q04",
+    "A01.06-Q01",
+    "A01.06-Q02",
+    "A01.07-Q05",
+    "A01.08-Q02",
+    "A01.08-Q03",
+    "A01.08-Q04",
+    "A01.08-Q05",
+    "A01.09-Q01",
+    "A01.09-Q02",
+    "A01.09-Q03",
+    "A01.09-Q04",
+    "A01.09-Q05",
+    "A01.10-Q01",
+    "A01.10-Q03",
+    "A02.01-Q01",
+    "A02.01-Q02",
+    "A02.01-Q04",
+    "A02.03-Q02",
+    "A02.03-Q05",
+    "A02.04-Q03",
+    "A02.04-Q05",
+    "A02.05-Q01",
+    "A02.05-Q02",
+    "A02.06-Q02",
+    "A03.02-Q01",
+    "A03.02-Q03",
+    "A03.04-Q01",
+    "A03.04-Q02",
+    "A03.04-Q03",
+    "A03.05-Q01",
+    "A03.06-Q01",
+    "A03.06-Q03",
+    "A03.06-Q04",
+    "A04.01-Q04",
+    "A04.02-Q04",
+    "A04.04-Q01",
+    "A04.04-Q02",
+    "A04.04-Q04",
+    "A04.06-Q01",
+    "A04.06-Q02",
+    "A05.02-Q02",
+    "A05.02-Q04",
+    "A05.03-Q01",
+    "A05.04-Q01",
+    "A05.04-Q02",
+    "A05.04-Q03",
+    "A05.04-Q04",
+    "A05.05-Q02",
+    "A05.05-Q03",
+    "A05.05-Q04",
+    "A06.01-Q01",
+    "A06.01-Q03",
+    "A06.01-Q06",
+    "A06.02-Q02",
+    "A06.02-Q03",
+    "A06.02-Q05",
+    "A06.02-Q06",
+    "A06.03-Q01",
+    "A06.03-Q05",
+    "A06.04-Q01",
+    "A06.04-Q03",
+    "A06.04-Q04",
+    "A07.01-Q01",
+    "A07.01-Q02",
+    "A07.02-Q02",
+    "A07.02-Q05",
+    "A07.03-Q02",
+    "A08.01-Q01",
+    "A08.01-Q02",
+    "A08.01-Q06",
+    "A08.02-Q01",
+    "A08.02-Q02",
+    "A08.02-Q03",
+    "A08.02-Q04",
+    "A08.02-Q06",
+    "A08.03-Q02",
+    "A08.04-Q03",
+    "A08.04-Q05",
+    "A09.03-Q03",
+    "A09.03-Q04",
+    "A09.05-Q01",
+    "A09.05-Q02",
+    "A09.05-Q03",
+    "A09.05-Q04",
+    "A09.06-Q01",
+    "A09.08-Q01",
+    "A09.08-Q02",
+    "A09.08-Q03",
+    "A09.08-Q05",
+    "A09.09-Q02",
+    "A10.01-Q02",
+    "A10.04-Q01",
+    "A10.05-Q01",
+    "A10.05-Q02",
+    "A10.05-Q04",
+    "A10.07-Q02",
+    "A10.09-Q01",
+    "A10.09-Q02",
+    "A11.03-Q02",
+    "A11.05-Q01",
+    "A11.06-Q04",
+    "A11.07-Q01",
+    "A11.07-Q03",
+    "A11.09-Q04",
+    "A12.02-Q04",
+    "A12.04-Q01",
+    "A12.06-Q04",
+    "A12.08-Q01",
+    "A12.09-Q01",
+    "A13.05-Q02",
+    "A14.02-Q02",
+    "A14.02-Q03",
+    "A14.02-Q05",
+    "A14.03-Q04",
+    "A14.04-Q03",
+    "A14.05-Q02",
+    "A14.05-Q04",
+    "A14.05-Q05",
+    "A14.06-Q02",
+    "A14.06-Q04",
+    "A14.06-Q05",
+    "A14.06-Q06",
+    "A15.01-Q01",
+    "A15.01-Q02",
+    "A15.01-Q03",
+    "A15.01-Q04",
+    "A15.04-Q02",
+    "A16.02-Q04",
+    "A16.03-Q01",
+    "A16.03-Q02",
+    "A16.03-Q04",
+    "A16.03-Q05",
+    "A17.01-Q01",
+    "A17.01-Q02",
+    "A17.01-Q04",
+    "A17.02-Q01",
+    "A17.02-Q04",
+    "A17.03-Q02",
+    "A17.04-Q04",
+    "A18.01-Q02",
+    "A18.01-Q03",
+    "A18.01-Q06",
+    "A18.02-Q03",
+    "A18.02-Q04",
+    "A18.03-Q03",
+    "A18.04-Q01",
+    "A18.04-Q02",
+    "A19.02-Q02",
+    "A19.03-Q02",
+    "A19.03-Q03",
+    "A19.03-Q04",
+    "A19.03-Q05",
+    "A19.04-Q02",
+    "A19.04-Q03",
+    "A19.04-Q04",
+    "A20.01-Q04",
+    "A20.01-Q05",
+    "A21.02-Q04",
+    "A21.03-Q01",
+    "A21.03-Q04",
+    "A21.03-Q05",
+    "A21.04-Q04",
+    "A22.01-Q04",
+    "A22.02-Q01",
+    "A22.02-Q02",
+    "A22.02-Q03",
+    "A22.02-Q04",
+    "A22.02-Q05",
+    "A22.03-Q04",
+    "A22.05-Q02",
+    "A22.07-Q02",
+    "A23.01-Q03",
+    "A23.01-Q04",
+    "A23.04-Q02",
+    "B01.01-Q01",
+    "B01.01-Q02",
+    "B01.02-Q01",
+    "B01.02-Q05",
+    "B01.03-Q01",
+    "B01.03-Q02",
+    "B01.04-Q01",
+    "B01.05-Q03",
+    "B01.05-Q04",
+    "B01.06-Q01",
+    "B01.06-Q04",
+    "B02.02-Q01",
+    "B02.02-Q02",
+    "B02.02-Q04",
+    "B02.02-Q06",
+    "B02.06-Q03",
+    "B02.07-Q01",
+    "B02.08-Q04",
+    "B02.09-Q01",
+    "B02.10-Q01",
+    "B02.10-Q02",
+    "B02.10-Q03",
+    "B02.10-Q05",
+    "B03.01-Q01",
+    "B03.01-Q03",
+    "B03.01-Q04",
+    "B03.01-Q06",
+    "B03.05-Q01",
+    "B03.05-Q03",
+    "B03.06-Q06",
+    "B03.07-Q01",
+    "B03.07-Q03",
+    "B03.08-Q02",
+    "B03.08-Q03",
+    "B03.08-Q04",
+    "B03.09-Q01",
+    "B03.10-Q04",
+    "B03.11-Q01",
+    "B03.11-Q02",
+    "B03.11-Q03",
+    "B03.11-Q04",
+    "B03.12-Q03",
+    "B03.12-Q04",
+    "B04.01-Q01",
+    "B04.01-Q02",
+    "B04.01-Q03",
+    "B04.01-Q04",
+    "B04.01-Q05",
+    "B04.02-Q05",
+    "B04.02-Q06",
+    "B04.03-Q05",
+    "B04.04-Q01",
+    "B04.04-Q02",
+    "B04.04-Q06",
+    "B04.05-Q01",
+    "B04.05-Q02",
+    "B04.05-Q03",
+    "B04.05-Q04",
+    "B04.06-Q02",
+    "B04.07-Q01",
+    "B04.07-Q02",
+    "B04.07-Q03",
+    "B04.07-Q04",
+    "B04.07-Q05",
+    "B05.01-Q01",
+    "B05.02-Q04",
+    "B05.05-Q02",
+    "B05.08-Q01",
+    "B05.08-Q03"
+  ],
+  "learningOutcomesObserved": false
+}
