@@ -1,0 +1,54 @@
+{
+  "release": "1.27.2",
+  "baseline": "1.27.1",
+  "baselineSha256": "bdef0c202b02837e377ad37ab30a82096c11ef600e6363f8c114ef15b0ada4b4",
+  "unit": {
+    "passed": 289,
+    "files": 25
+  },
+  "browser": {
+    "chromiumTargetedPassed": 43,
+    "fullCurriculumExpansionBatchesNotRepeated": 8,
+    "mobileWebKitPassed": 3,
+    "headerWidths": [
+      320,
+      390,
+      844,
+      1440
+    ],
+    "axePassed": true,
+    "visualCherryBloomWidths": [
+      320,
+      390
+    ]
+  },
+  "firebase": {
+    "crossDeviceAndRulesPassed": 2,
+    "foregroundRacePassed": 1,
+    "newLatencyBenchmark": false,
+    "stateAssertions": true
+  },
+  "pwaUpgrade": {
+    "from": "1.27.1",
+    "to": "1.27.2",
+    "chromiumPassed": true,
+    "mobileWebKitPassed": true,
+    "studyAndFeedbackRetained": true,
+    "timedExamUpdateGatePassed": true
+  },
+  "build": {
+    "typescriptPassed": true,
+    "vitePassed": true,
+    "precacheEntries": 68,
+    "precacheKiB": 2569.09,
+    "sourceContentChanged": false,
+    "curriculumChunksUnchanged": 29,
+    "syncEngineChanged": false,
+    "firestoreRulesChanged": false,
+    "hostingChanged": false,
+    "dependenciesChanged": false,
+    "studySchemaChanged": false
+  },
+  "productionDeployed": false,
+  "physicalDevicesTested": false
+}
