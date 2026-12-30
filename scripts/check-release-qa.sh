@@ -9,7 +9,7 @@ npm run audit:curriculum -- --check
 node scripts/audit-learning-evaluation.mjs --check
 npm test
 npm run build
-suites=(tests/ui.spec.ts tests/analytics.spec.ts tests/ux.spec.ts tests/performance.spec.ts tests/releaseQA.spec.ts tests/evaluation.spec.ts)
+suites=(tests/ui.spec.ts tests/analytics.spec.ts tests/ux.spec.ts tests/performance.spec.ts tests/releaseQA.spec.ts tests/evaluation.spec.ts tests/productionUI.spec.ts)
 # WebKit is run separately to avoid concurrent engine/process contention.
 npm run test:e2e -- "${suites[@]}" --grep-invert 'mobile WebKit' --fully-parallel --workers="${ANDCODE_QA_WORKERS:-2}" --trace off --output test-results-qa-chromium
 if [[ "${ANDCODE_WEBKIT_PHONE:-0}" == 1 ]]; then

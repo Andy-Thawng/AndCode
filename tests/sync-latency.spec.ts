@@ -46,11 +46,11 @@ test('latency benchmark: active checkpoint to idle mounted receiver',async({brow
    await expect(page.getByRole('heading',{name:'Synced',exact:true})).toBeVisible({timeout:20000})
   }
   const progress=(page:Page)=>page.getByRole('progressbar',{name:'Lesson section'})
-  const checkpoint=(page:Page)=>page.getByRole('link',{name:'Device sync · Checkpoint synced',exact:true})
-  const synced=(page:Page)=>page.getByRole('link',{name:'Device sync · Synced',exact:true})
+  const checkpoint=(page:Page)=>page.getByRole('link',{name:'Cloud account · Checkpoint synced',exact:true})
+  const synced=(page:Page)=>page.getByRole('link',{name:'Cloud account · Synced',exact:true})
   await setup(a);await setup(b)
   await a.goto('/learn/lesson/B02.01');await b.goto('/learn/lesson/B02.01')
-  await b.getByRole('button',{name:'Start pilot lesson'}).click()
+  await b.getByRole('button',{name:'Start lesson'}).click()
   await expect(checkpoint(b)).toBeVisible({timeout:20000})
   await expect(progress(a)).toHaveAttribute('value','1',{timeout:45000})
   const result:{direction:string,step:number,uploadMs:number,retrievalMs:number,totalMs:number}[]=[]

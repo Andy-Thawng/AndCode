@@ -58,7 +58,7 @@ function TraceLab(){
 export function Lab(){
  const [params,setParams]=useSearchParams(),tool=params.get('tool')==='trace'?'trace':'number'
  const {activities,loading,error}=useLab()
- return <><PageHeading title="Interactive Lab" description="Explore number systems and pseudocode with guided, offline tools."/><Notice>Guided learning only. Lab activities do not change question accuracy, mastery, mistake tracking or the daily question goal.</Notice>
+ return <><PageHeading title="Interactive Lab" description="Explore number systems and pseudocode with guided, offline tools."/><p className="helper-text">Lab exercises are separate from your daily question goal.</p>
  <div className="segmented lab-tabs" role="group" aria-label="Lab tool"><button aria-pressed={tool==='number'} onClick={()=>setParams({tool:'number'})}><Binary size={18}/> Number systems</button><button aria-pressed={tool==='trace'} onClick={()=>setParams({tool:'trace'})}><Workflow size={18}/> Pseudocode trace</button></div>
  {tool==='number'?<NumberLab/>:<TraceLab/>}
  <Panel><h2>Saved lab activity</h2><p>{loading?'Opening activity history…':error?'Activity history unavailable.':activities.length+' recorded guided exercises · '+activities.filter(a=>a.descriptor.type==='conversion').length+' conversions · '+activities.filter(a=>a.descriptor.type==='trace').length+' traces.'}</p><Link className="text-link" to="/progress">View progress</Link></Panel><TextLink to="/learn">Return to Learn</TextLink></>

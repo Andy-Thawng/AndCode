@@ -446,3 +446,20 @@ html:has(.exam-timer-panel){scroll-padding-block-start:185px}
 .number-support table{border-collapse:collapse;width:100%}
 .number-support th,.number-support td{padding:8px 7px;border:1px solid var(--line);text-align:start}
 @media(max-width:599px){.evaluation-form textarea{font-size:16px}}
+
+/* Compact production header and Home progress. The full account workflow stays on /sync. */
+.cloud-account-chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 12px;border:1px solid var(--control-line);border-radius:999px;color:var(--ink);background:var(--panel);font-weight:600;font-size:13px;line-height:1.25;text-align:center;transition:background .15s;white-space:nowrap}
+.cloud-account-chip:hover{background:var(--raised)}
+.cloud-account-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.cloud-account-chip[data-tone="success"] .cloud-account-dot{background:var(--success)}
+.cloud-account-chip[data-tone="warning"] .cloud-account-dot{background:var(--warning)}
+.cloud-account-chip[data-tone="danger"] .cloud-account-dot{background:var(--danger)}
+.home-study-summary{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-block:14px}
+.home-study-summary .learning-progress-heading,.home-study-summary .learning-progress-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.learning-progress-heading strong{color:var(--ink);font-variant-numeric:tabular-nums;font-size:16px}
+.home-study-summary h2{margin:0;font-size:16px}
+.home-study-summary progress{width:100%;height:8px;accent-color:var(--progress);border:0}
+.learning-progress-footer>span{font-size:13px;color:var(--muted)}
+.learning-progress-footer .text-link{font-size:13px;min-height:32px}
+@media(max-width:480px){.topbar{gap:6px}.topbar-actions{gap:6px}.mobile-brand .brand{gap:6px}.mobile-brand .brand small{display:none}.cloud-account-chip{font-size:12px;padding:6px 9px;gap:5px}.mobile-brand .brand strong{font-size:20px}}
+@media(max-width:359px){.mobile-brand .brand-icon{width:32px;height:32px}.mobile-brand .brand strong{font-size:18px}.cloud-account-chip{white-space:normal;max-width:126px;padding:6px 8px}.topbar-actions{gap:4px}}

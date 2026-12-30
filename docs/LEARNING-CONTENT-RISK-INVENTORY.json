@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "release": "1.27.0",
+  "release": "1.27.1",
   "scope": "Automated author-side risk inventory only: short explanations and lexical cues are review leads, not verified errors. No independent or learner review performed.",
   "questions": 1000,
   "lessons": 181,
