@@ -25,7 +25,7 @@ const length=questions.filter(q=>{
 })
 const short=questions.filter(q=>q.rationale.trim().length<40)
 const results={
- formatVersion:1,release:'1.27.0',scope:'Automated author-side risk inventory only: short explanations and lexical cues are review leads, not verified errors. No independent or learner review performed.',
+ formatVersion:1,release:'1.27.1',scope:'Automated author-side risk inventory only: short explanations and lexical cues are review leads, not verified errors. No independent or learner review performed.',
  questions:questions.length,lessons:lessons.length,objectives:objectiveRows.length,
  objectivesByMappedQuestionCount:distribution(objectiveRows,o=>o.items),
  unmappedObjectives:objectiveRows.filter(o=>!o.items),

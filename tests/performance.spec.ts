@@ -6,7 +6,7 @@ test('Home does not execute optional route chunks; opening Progress loads only r
   const page=await ctx.newPage(),requests:string[]=[]
   page.on('request',r=>requests.push(new URL(r.url()).pathname))
   await page.goto('/')
-  await expect(page.getByRole('img',{name:/0 of 20 pilot questions answered today/})).toBeVisible()
+  await expect(page.getByRole('img',{name:/0 of 20 questions answered today/})).toBeVisible()
   expect(requests.some(p=>/\/assets\/(Progress|Evaluation|Settings|Practice|Exams|Lab|Review|Sync|Learning|Content)-.*\.js$/.test(p))).toBe(false)
   await page.getByRole('link',{name:'View progress',exact:true}).click()
   await expect(page.getByRole('heading',{name:'Performance analytics'})).toBeVisible()
@@ -27,7 +27,7 @@ test('an unavailable lazy route has explicit recovery and does not erase saved s
  try{
   const page=await ctx.newPage()
   await page.goto('/learn/lesson/A01.01')
-  await page.getByRole('button',{name:'Start pilot lesson'}).click()
+  await page.getByRole('button',{name:'Start lesson'}).click()
   await page.getByRole('button',{name:'Next section'}).click()
   await expect(page.getByRole('region',{name:/Lesson section 2 of/})).toBeVisible()
   await page.route('**/assets/Progress-*.js',r=>r.abort())
@@ -43,11 +43,11 @@ test('an unavailable lazy route has explicit recovery and does not erase saved s
 
 test('first visits to all deferred primary routes work offline after precache',async({page,context})=>{
  await page.goto('/')
- await expect(page.getByRole('img',{name:/0 of 20 pilot questions answered today/})).toBeVisible()
+ await expect(page.getByRole('img',{name:/0 of 20 questions answered today/})).toBeVisible()
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller),{timeout:20000}).toBe(true)
  await context.setOffline(true)
  try{
-  for(const [route,title] of [['/learn','Learn'],['/practice','Practice'],['/review','Review'],['/exams','Exams'],['/lab','Interactive Lab'],['/progress','Progress'],['/evaluation','Learning evaluation'],['/settings','Settings'],['/sync','Device sync']]){
+  for(const [route,title] of [['/learn','Learn'],['/practice','Practice'],['/review','Review'],['/exams','Exams'],['/lab','Interactive Lab'],['/progress','Progress'],['/evaluation','Learning evaluation'],['/settings','Settings'],['/sync','Cloud account']]){
    await page.goto(route)
    await expect(page.locator('h1')).toContainText(title)
    await expect(page.getByRole('heading',{name:'Page could not open'})).toHaveCount(0)

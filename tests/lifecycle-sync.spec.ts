@@ -26,7 +26,7 @@ test('foreground recovery stays gated until a fresh read after an older in-fligh
    await r.fulfill({status:response.status(),contentType:'application/json',headers:{'access-control-allow-origin':'*'},body})
   })
  }
- const synced=(page:Page)=>page.getByRole('link',{name:'Device sync · Synced',exact:true})
+ const synced=(page:Page)=>page.getByRole('link',{name:'Cloud account · Synced',exact:true})
  async function setup(page:Page){
   await page.goto('/sync')
   await page.getByLabel('Email',{exact:true}).fill('owner@example.test')
@@ -57,7 +57,7 @@ test('foreground recovery stays gated until a fresh read after an older in-fligh
   await fresh.promise
   // The earlier probe must not reopen stale controls while the new pull is pending.
   await expect(gated).toHaveAttribute('aria-busy','true',{timeout:1000})
-  await expect(b.getByRole('link',{name:'Device sync · Checking cloud…',exact:true})).toBeVisible()
+  await expect(b.getByRole('link',{name:'Cloud account · Checking cloud… · Checking cloud',exact:true})).toBeVisible()
   releaseNew.resolve()
   await expect(b.getByLabel('Daily question goal')).toHaveValue('67',{timeout:20000})
   await expect(gated).toHaveAttribute('aria-busy','false')

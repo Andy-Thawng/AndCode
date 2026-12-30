@@ -26,7 +26,7 @@ test('targeted practice setup follows same-path navigation and browser history w
  await expect(revised).toBeChecked()
  await expect(page.getByText('72 unique questions available.')).toBeVisible()
  await page.getByLabel('Number of questions').fill('1')
- await page.getByRole('button',{name:'Start pilot practice'}).click()
+ await page.getByRole('button',{name:'Start practice'}).click()
  await expect(page.getByRole('radio').first()).toBeVisible()
  const id=await page.getByRole('radio').first().getAttribute('name')
  await page.getByRole('radio').first().click()
@@ -37,7 +37,7 @@ test('targeted practice setup follows same-path navigation and browser history w
  await page.goto('/practice?lesson=A09.02')
  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Practice',exact:true}).click()
  await expect(page.getByLabel('Lesson',{exact:true})).toHaveValue('all')
- await expect(page.getByRole('button',{name:'Start pilot practice'})).toBeDisabled()
+ await expect(page.getByRole('button',{name:'Start practice'})).toBeDisabled()
  await page.getByRole('link',{name:/Resume/}).click()
  await page.getByRole('button',{name:'Resume practice'}).click()
  await expect(page.getByRole('radio').first()).toHaveAttribute('name',id!)
@@ -77,7 +77,7 @@ test('mobile WebKit full-length Subject A and B exams keep controls usable on po
    await expect(page.getByText('Correct answer:',{exact:false})).toHaveCount(0)
    await page.getByRole('button',{name:'Submit test',exact:true}).click()
    await page.getByRole('button',{name:'Confirm submission'}).click()
-   await expect(page.getByRole('heading',{name:'Timed pilot test results'})).toBeVisible()
+   await expect(page.getByRole('heading',{name:'Timed test results'})).toBeVisible()
    await page.getByLabel('Review questions').selectOption('flagged')
    await expect(page.locator('details.study-detail')).toHaveCount(1)
    await expect(page.locator('details.study-detail > summary')).toContainText('Question 1')
@@ -99,7 +99,7 @@ test('complete the three original pilot lessons offline with hints, solution and
  try{
   for(const {id,sections} of [{id:'A01.01',sections:4},{id:'B02.01',sections:3},{id:'B05.04',sections:3}]){
    await page.goto('/learn/lesson/'+id)
-   await page.getByRole('button',{name:'Start pilot lesson'}).click()
+   await page.getByRole('button',{name:'Start lesson'}).click()
    await expect(page.getByRole('progressbar',{name:'Lesson section'})).toHaveAttribute('value','1')
    for(let step=0;step<=sections;step++){
     await page.getByRole('button',{name:'Next section'}).click()
@@ -114,9 +114,9 @@ test('complete the three original pilot lessons offline with hints, solution and
    expect(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),id).toEqual([])
    await page.getByRole('button',{name:'Next section'}).click()
    await page.getByRole('button',{name:'Complete lesson'}).click()
-   await expect(page.getByRole('heading',{name:'Pilot lesson completed'}).or(page.getByText(/Previously completed pilot lesson/))).toBeVisible()
+   await expect(page.getByRole('heading',{name:'Lesson completed'}).or(page.getByText(/Previously completed lesson/))).toBeVisible()
   }
   await page.goto('/progress')
-  await expect(page.getByText('Pilot lessons completed',{exact:true}).locator('..')).toContainText('3 / 181')
+  await expect(page.getByText('Lessons completed',{exact:true}).locator('..')).toContainText('3 / 181')
  }finally{await context.setOffline(false)}
 })
