@@ -1,5 +1,5 @@
 import {useSync} from '../sync/SyncContext'
-import {cloudAccountPresentation} from '../domain/cloudAccount'
+import {CloudAccountShortcut} from './CloudAccountShortcut'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { Cloud, House, BookOpen, BrainCircuit, RotateCcw, ClipboardList, FlaskConical, ChartNoAxesCombined, Settings, CodeXml, ChevronRight, DownloadCloud, Ellipsis, X } from 'lucide-react'
@@ -16,7 +16,7 @@ export const nav=[
 function Brand(){return <Link to="/" className="brand"><span className="brand-icon"><CodeXml size={24} strokeWidth={2.5}/></span><div><strong>And<span>Code</span></strong><small>ITPEC FE Preparation</small></div></Link>}
 export function Shell({children}:{children:ReactNode}){
   const {profile,loading,error,retry}=useProfile()
-  const pwa=usePwa(),sync=useSync(),cloud=cloudAccountPresentation(sync)
+  const pwa=usePwa(),sync=useSync()
   const study=useStudy(),activeStudy=study.sessions.some(s=>s.status==='active'),runningExam=study.sessions.find(s=>s.kind==='exam'&&s.status==='active')
   const path=useLocation()
   const main=useRef<HTMLElement>(null)
@@ -49,14 +49,14 @@ export function Shell({children}:{children:ReactNode}){
       <nav aria-label="Main navigation" className="sidebar-nav">
         {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20} aria-hidden="true"/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15} aria-hidden="true"/></NavLink>)}
       </nav>
-      <div className="sidebar-footer"><small>AndCode v1.27.1</small></div>
+      <div className="sidebar-footer"><small>AndCode v1.27.2</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
         <div className="mobile-brand"><Brand/></div>
         <span className="desktop-context">ITPEC FE Preparation</span>
         <div className="topbar-actions">
-          <Link to="/sync" className="cloud-account-chip" data-tone={cloud.tone} aria-label={'Cloud account · '+sync.status+(cloud.label==='Cloud account'?'':' · '+cloud.label)} title={sync.status}><span className="cloud-account-dot" aria-hidden="true"/><span>{cloud.label}</span></Link>
+          <CloudAccountShortcut sync={sync}/>
           <Link to="/settings" className="icon-button" aria-label="Settings"><Settings size={21}/></Link>
         </div>
       </header>
