@@ -38,7 +38,7 @@ export function Evaluation(){
   try{
    // No account or profile identifiers, raw answer options, tokens or exam
    // drafts. The report is separate from recoverable study backups.
-   const recorded={format:'andcode-learning-evaluation',formatVersion:1,appVersion:'1.27.1',exportedAt:new Date().toISOString(),timeZone:'Asia/Yangon',
+   const recorded={format:'andcode-learning-evaluation',formatVersion:1,appVersion:'1.27.2',exportedAt:new Date().toISOString(),timeZone:'Asia/Yangon',
     scope:'Observed local/synced study history and device-local self-reported feedback. Not an independent learner trial or a pass prediction.',
     evidence:evaluation,feedback:notes}
    const url=URL.createObjectURL(new Blob([JSON.stringify(recorded,null,2)],{type:'application/json'})),a=document.createElement('a')
@@ -64,7 +64,7 @@ export function Evaluation(){
  <Panel><h2>Timed rehearsal evidence</h2><p>{evaluation.baseline.timed.length} earlier · {evaluation.recent.timed.length} recent completed tests. Review comparable formats; no official passing prediction.</p>{evaluation.recent.timed.length===0?<p>No completed timed tests in the recent period.</p>:evaluation.recent.timed.slice(0,6).map(e=><div className="analytics-row" key={e.id}><div><Link className="text-link" to={'/exams/session/'+e.id}>{miniPlan(e.planId)?.title} · {e.day}</Link><p>{e.correct}/{e.total} correct · {e.total-e.answered} unanswered · {duration(e.elapsed)} elapsed</p><p>{e.fresh===null?'Prior assignment unknown':e.freshCorrect+'/'+e.fresh+' correct on not previously assigned questions'}{!e.current?' · Older question versions':''}</p></div></div>)}<Link to="/exams" className="text-link">Open timed practice</Link></Panel>
  </>}
  <Panel><h2>Study feedback journal</h2><p>Record what was clear, confusing, inaccurate or difficult. Entries are stored only in this browser and are not included in the normal study backup or Firebase synchronization. Export from each device before clearing browser data.</p>
- <EvaluationFeedback target={{kind:'general',id:'learning-evaluation',version:'1.27.1',title:'General learning experience'}} label="Add study feedback"/>
+ <EvaluationFeedback target={{kind:'general',id:'learning-evaluation',version:'1.27.2',title:'General learning experience'}} label="Add study feedback"/>
  {journalLoading?<p role="status">Opening feedback journal…</p>:journalError?<p role="alert">{journalError}</p>:<>
  <p>{notes.length} {notes.length===1?'entry':'entries'} on this device.</p>
  {notes.slice(0,shown).map(n=><div className="analytics-row evaluation-note" key={n.id}><div><strong>{n.target.title}</strong><p className="helper-text">{n.target.id} · v{n.target.version} · {new Date(n.createdAt).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})}</p><p>{feedbackCategories.find(c=>c[0]===n.category)?.[1]} · {ratingLabel(n.rating)}</p><p className="evaluation-note-text">{n.note}</p>
