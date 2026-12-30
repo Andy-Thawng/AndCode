@@ -1,7 +1,8 @@
 import {useSync} from '../sync/SyncContext'
+import {cloudAccountPresentation} from '../domain/cloudAccount'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { Cloud, CloudAlert, CheckCircle2, House, BookOpen, BrainCircuit, RotateCcw, ClipboardList, FlaskConical, ChartNoAxesCombined, Settings, CodeXml, Wifi, WifiOff, ChevronRight, DownloadCloud, Ellipsis, X } from 'lucide-react'
+import { Cloud, House, BookOpen, BrainCircuit, RotateCcw, ClipboardList, FlaskConical, ChartNoAxesCombined, Settings, CodeXml, ChevronRight, DownloadCloud, Ellipsis, X } from 'lucide-react'
 import {useStudy} from '../storage/StudyContext'
 import { useProfile } from '../storage/ProfileContext'
 import { usePwa } from '../pwa/PwaContext'
@@ -15,7 +16,7 @@ export const nav=[
 function Brand(){return <Link to="/" className="brand"><span className="brand-icon"><CodeXml size={24} strokeWidth={2.5}/></span><div><strong>And<span>Code</span></strong><small>ITPEC FE Preparation</small></div></Link>}
 export function Shell({children}:{children:ReactNode}){
   const {profile,loading,error,retry}=useProfile()
-  const pwa=usePwa(),sync=useSync()
+  const pwa=usePwa(),sync=useSync(),cloud=cloudAccountPresentation(sync)
   const study=useStudy(),activeStudy=study.sessions.some(s=>s.status==='active'),runningExam=study.sessions.find(s=>s.kind==='exam'&&s.status==='active')
   const path=useLocation()
   const main=useRef<HTMLElement>(null)
@@ -38,7 +39,7 @@ export function Shell({children}:{children:ReactNode}){
   },[prefs.palette,prefs.appearance,prefs.reducedMotion])
   useEffect(()=>{
     const item=nav.find(n=>n.to===path.pathname||(n.to==='/learn'||n.to==='/practice'||n.to==='/review'||n.to==='/exams')&&path.pathname.startsWith(n.to+'/'))
-    document.title=(path.pathname==='/sync'?'Device sync':path.pathname==='/evaluation'?'Learning evaluation':item?.name??'Page not found')+' · AndCode'
+    document.title=(path.pathname==='/sync'?'Cloud account':path.pathname==='/evaluation'?'Learning evaluation':item?.name??'Page not found')+' · AndCode'
     if(previous.current!==path.pathname){closeMore();window.scrollTo(0,0);main.current?.focus({preventScroll:true});previous.current=path.pathname}
   },[path.pathname])
   return <>
@@ -48,21 +49,20 @@ export function Shell({children}:{children:ReactNode}){
       <nav aria-label="Main navigation" className="sidebar-nav">
         {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20} aria-hidden="true"/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15} aria-hidden="true"/></NavLink>)}
       </nav>
-      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.27.0</small></div>
+      <div className="sidebar-footer"><small>AndCode v1.27.1</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
         <div className="mobile-brand"><Brand/></div>
         <span className="desktop-context">ITPEC FE Preparation</span>
         <div className="topbar-actions">
-          <span className="connection-label" title={pwa.online?'Network available':'Offline'}>{pwa.online?<Wifi size={18}/>:<WifiOff size={18}/>}<span>{pwa.online?'Online':'Offline'}</span></span>
-          <Link to="/sync" className="icon-button sync-shortcut" aria-label={'Device sync · '+sync.status} title={sync.status}>{sync.issue||sync.preview?<CloudAlert size={20}/>:(sync.status==='Synced'||sync.status==='Checkpoint synced')?<CheckCircle2 size={20}/>:<Cloud size={20}/>}</Link>
+          <Link to="/sync" className="cloud-account-chip" data-tone={cloud.tone} aria-label={'Cloud account · '+sync.status+(cloud.label==='Cloud account'?'':' · '+cloud.label)} title={sync.status}><span className="cloud-account-dot" aria-hidden="true"/><span>{cloud.label}</span></Link>
           <Link to="/settings" className="icon-button" aria-label="Settings"><Settings size={21}/></Link>
         </div>
       </header>
       <main id="main-content" className="main" ref={main} tabIndex={-1}>
-        {path.pathname!=='/sync'&&(sync.preview||sync.issue)&&<div className="notice"><div>{sync.preview?'Device sync needs your review.':'Device sync needs attention. Your progress is saved here.'} <Link className="text-link" to="/sync">Check sync</Link></div></div>}
-        {runningExam&&!path.pathname.startsWith('/exams/session/')&&<div className="notice"><div><strong>Timed pilot test in progress.</strong> The clock continues when you leave. <Link className="text-link" to={'/exams/session/'+runningExam.id}>Return to test</Link></div></div>}
+        {path.pathname!=='/sync'&&(sync.preview||sync.issue)&&<div className="notice"><div>{sync.preview?'Cloud account needs your review.':'Cloud account needs attention. Your progress is saved here.'} <Link className="text-link" to="/sync">Check sync</Link></div></div>}
+        {runningExam&&!path.pathname.startsWith('/exams/session/')&&<div className="notice"><div><strong>Timed test in progress.</strong> The clock continues when you leave. <Link className="text-link" to={'/exams/session/'+runningExam.id}>Return to test</Link></div></div>}
         {pwa.update&&<div className="update-banner" role="status"><DownloadCloud size={21}/><span>Application update available.{activeStudy?' Finish timed tests or pause untimed sessions before applying.':''}</span><button className="button secondary small" disabled={activeStudy||study.loading||pwa.applying} onClick={()=>void pwa.applyUpdate()}>{pwa.applying?'Applying update…':'Apply update'}</button>{pwa.error&&<span role="alert">{pwa.error}</span>}</div>}
         {error&&<div className="error-banner" role="alert">{error} <button className="button secondary small" onClick={retry}>Retry</button></div>}
         {loading&&<div className="sr-only" role="status">Opening local storage.</div>}
@@ -80,7 +80,7 @@ export function Shell({children}:{children:ReactNode}){
         <div className="panel-top"><h2 id="mobile-more-title">More</h2><button autoFocus type="button" className="icon-button" aria-label="Close more" onClick={closeMore}><X size={22} aria-hidden="true"/></button></div>
         <nav aria-label="Additional navigation" className="more-links">
           {nav.slice(5).map(n=><NavLink key={n.to} to={n.to} onClick={closeMore} className={({isActive})=>'more-link'+(isActive?' active':'')}><span className="feature-icon"><n.icon size={21} aria-hidden="true"/></span><strong>{n.name}</strong><ChevronRight size={18} aria-hidden="true"/></NavLink>)}
-          <NavLink to="/sync" onClick={closeMore} className={({isActive})=>'more-link'+(isActive?' active':'')}><span className="feature-icon"><Cloud size={21} aria-hidden="true"/></span><div><strong>Device sync</strong><p>{sync.status}</p></div><ChevronRight size={18} aria-hidden="true"/></NavLink>
+          <NavLink to="/sync" onClick={closeMore} className={({isActive})=>'more-link'+(isActive?' active':'')}><span className="feature-icon"><Cloud size={21} aria-hidden="true"/></span><div><strong>Cloud account</strong><p>{sync.status}</p></div><ChevronRight size={18} aria-hidden="true"/></NavLink>
         </nav>
       </div>
     </dialog>

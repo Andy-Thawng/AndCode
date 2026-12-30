@@ -52,7 +52,7 @@ export function parseFeedbackImport(text:string){
  catch{throw Error('Invalid or incompatible feedback file. Choose an AndCode feedback backup or evaluation report.')}
 }
 export async function createFeedbackBackup(d=evaluationDb){
- return backupSchema.parse({format:'andcode-feedback-backup',formatVersion:1,appVersion:'1.27.0',exportedAt:new Date().toISOString(),feedback:await listFeedback(d)})
+ return backupSchema.parse({format:'andcode-feedback-backup',formatVersion:1,appVersion:'1.27.1',exportedAt:new Date().toISOString(),feedback:await listFeedback(d)})
 }
 const stable=(rows:FeedbackEntry[])=>JSON.stringify([...rows].sort((a,b)=>a.id.localeCompare(b.id)))
 function planFeedbackImport(current:FeedbackEntry[],incoming:FeedbackEntry[]){

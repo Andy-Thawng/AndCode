@@ -45,7 +45,7 @@ export function SyncPage(){
  const last=s.link?.lastSync
  return <>
  <Link className="text-link" to="/settings"><ArrowLeft size={16}/>Settings</Link>
- <PageHeading title="Device sync" description="Continue studying on your computer or phone."/>
+ <PageHeading title="Cloud account" description="Continue studying on your computer or phone."/>
  <Panel className="settings-panel sync-card">
   <div className="settings-title"><span className="feature-icon">{s.enabled?<CheckCircle2 size={22}/>:<Cloud size={22}/>}</span><div><h2 aria-live="polite">{s.status}</h2>
   {s.account&&<p>{s.account}</p>}{s.lastChecked&&<p>Cloud checked · {new Date(s.lastChecked).toLocaleTimeString('en-GB',{timeZone:'Asia/Yangon'})} Yangon</p>}{last&&<p>Last successful sync · {new Date(last).toLocaleString('en-GB',{timeZone:'Asia/Yangon'})} Yangon</p>}</div></div>
@@ -61,7 +61,7 @@ export function SyncPage(){
    </form>
    <p className="helper-text">Use your personal device. Your study data stays here after signing out. The account is created in Firebase Authentication.</p>
   </>}
-  {s.enabled&&!s.preview&&<p>Untimed study checkpoints upload automatically as you study. Visible devices check for incoming progress every few seconds. Switching away pauses your session. Wait for Synced or Checkpoint synced before switching, when possible. Open AndCode on your other device to resume the latest synced checkpoint. Sync now is available as a fallback.</p>}
+  {s.enabled&&!s.preview&&<p>Study checkpoints upload automatically. Open AndCode on your other device to resume; when possible, wait until the account is synced before switching. Use Sync now if needed.</p>}
   {(linked||s.account)&&!s.preview&&<div className="button-row">
    {(s.enabled||s.account&&s.account!=='Sign-out incomplete')&&<button className="button primary" disabled={s.busy||!s.online||s.active} onClick={()=>void s.syncNow()}><RefreshCw size={17}/>{s.enabled?'Sync now':'Retry preview'}</button>}
    <button className="button secondary" disabled={s.busy} onClick={()=>void s.signOut()}><LogOut size={17}/>Turn off and sign out</button>

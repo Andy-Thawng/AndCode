@@ -43,7 +43,7 @@ export function FullBackupPanel(){
   if(!preview||!confirmed||!begin())return
   try{
    await restoreFullBackup(preview.backup,preview.currentKey)
-   clearPreview();setMessage({type:'success',text:'Full study backup restored. Your settings, study history, saved sessions, bookmarks and Lab records have been replaced. Device sync is off.'})
+   clearPreview();setMessage({type:'success',text:'Full study backup restored. Your settings, study history, saved sessions, bookmarks and Lab records have been replaced. Cloud sync is off.'})
   }catch(e){clearPreview();setMessage({type:'error',text:'Restore stopped. '+(e instanceof Error&&/Local data changed|Finish your current timed test/.test(e.message)?e.message:'The backup or local storage could not be validated or written. No partial restore was performed.')})}
   finally{end()}
  }

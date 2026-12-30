@@ -84,7 +84,7 @@ export async function createFullBackup(database=db):Promise<FullBackup>{
 }
 export async function backupFromCollection(c:Collection):Promise<FullBackup>{
  validateCollection(c)
- const payload=payloadSchema.parse({...collection.parse({profile:c.profile,sessions:c.sessions,bookmarks:c.bookmarks,labActivities:c.labActivities}),format:'andcode-study-backup',formatVersion:1,schemaVersion:4,appVersion:'1.27.0',contentRelease:catalog?.releaseId??'unavailable',exportedAt:new Date().toISOString()})
+ const payload=payloadSchema.parse({...collection.parse({profile:c.profile,sessions:c.sessions,bookmarks:c.bookmarks,labActivities:c.labActivities}),format:'andcode-study-backup',formatVersion:1,schemaVersion:4,appVersion:'1.27.1',contentRelease:catalog?.releaseId??'unavailable',exportedAt:new Date().toISOString()})
  sizeCheck(json({...payload,checksum:'0'.repeat(64)}))
  return {...payload,checksum:await digest(payload)}
 }

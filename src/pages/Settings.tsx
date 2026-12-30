@@ -75,7 +75,7 @@ export function Settings(){
  {message&&<div className={message.type==='error'?'error-banner':'save-banner'} role={message.type==='error'?'alert':'status'}>{message.text}</div>}
  {!profile?<Notice>{loading?'Opening settings…':'Local settings are unavailable. Retry local storage from the warning above.'}</Notice>:<>
  <Panel className="settings-panel">
-  <SettingsRow icon={Target} title="Study preferences" description="Set your independent-question goal and optional exam date."/>
+  <SettingsRow icon={Target} title="Study preferences" description="Set a daily question goal and optional exam date."/>
   <form onSubmit={e=>{e.preventDefault();const patch={dailyGoal:Number(goal),examDate:date||null};if(!preferenceSchema.safeParse({...prefs,...patch}).success){setMessage({type:'error',text:'Enter a daily goal between 1 and 200 and a valid exam date.'});return}void change(patch)}} className="settings-form">
   <label>Daily question goal<input type="number" min={1} max={200} required value={goal} onChange={e=>setGoal(e.target.value)}/></label>
   <label>Exam date (optional)<input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label>
@@ -94,9 +94,9 @@ export function Settings(){
   {fixed&&<p className="helper-text">This palette preserves Andō's original fixed appearance.</p>}
  </Panel>
  <Panel className="settings-panel">
-  <SettingsRow icon={Cloud} title="Device sync" description={sync.status}/>
+  <SettingsRow icon={Cloud} title="Cloud account" description={sync.status}/>
   <p>Untimed study checkpoints sync automatically. Leaving AndCode pauses study. Timed tests stay here until submitted.</p>
-  <Link className="text-link" to="/sync">Manage device sync</Link>
+  <Link className="text-link" to="/sync">Manage cloud account</Link>
  </Panel>
  <Panel className="settings-panel">
   <SettingsRow icon={HardDrive} title="Local data" description="Study records are saved on this device. Cloud sync is optional."/>
@@ -119,6 +119,6 @@ export function Settings(){
   {pwa.installSupported&&!pwa.standalone?<button className="button primary" onClick={()=>void pwa.install()}>Install AndCode</button>:!pwa.standalone&&<p className="helper-text">On iPhone, open in Safari, tap Share, then Add to Home Screen. On desktop, use the browser install option if offered.</p>}
   <p className="helper-text">First load needs internet. Offline readiness means the foundation shell is cached; the included curriculum is precached with the release.</p>
  </Panel>
- <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.27.0 · Final Bug Fixes and Release Preparation</p><p className="helper-text">Learn. Practice. Master. Designed and developed by Andy. A personal study companion, not an official ITPEC application.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><p className="helper-text">This release improves recovery of your private feedback journal and final release readiness. Performance analytics, optional Firebase synchronization and existing study records are preserved. Independent review and learner trials remain pending.</p><Link className="text-link" to="/practice?revised=1">Practice revised questions</Link><p className="helper-text">Full study backups are manual and local. Back up the separate feedback journal from Learning evaluation. Sync does not replace a backup.</p></Panel>
+ <Panel className="settings-panel"><SettingsRow icon={Info} title="About AndCode"/><p>Version 1.27.1 · Production UI Cleanup and Terminology Refinement</p><p className="helper-text">Designed and developed by Andy. A personal ITPEC FE study companion.</p><ExternalLink href="https://itpec.org/about/itpec-common-exam.html">ITPEC examination information</ExternalLink><details className="study-detail"><summary>Content and methodology</summary><p>AndCode contains 181 original lessons and 1,000 practice questions, checked by the author. Independent subject-matter review and learner calibration remain pending. Content retains its original pilot classification; no independently reviewed bank or held-out mock exam has been released.</p><p>Lesson completion records reading, not mastery. Daily goals count unique question IDs with submitted answers, including review and completed timed tests. Study activity counts all submitted attempts; accuracy uses distinct question versions. Performance analytics uses current-version independent practice and timed answers, excluding review. Guided lab activity is tracked separately.</p><p>Difficulty and duration estimates are author-assigned. Practice-bank timed rehearsals are not official exam papers or pass predictions.</p></details><Link className="text-link" to="/practice?revised=1">Practice revised questions</Link><p className="helper-text">Full study backups are manual and local. Back up the separate feedback journal from Learning evaluation. Sync does not replace a backup.</p></Panel>
  </>
 }
