@@ -1,13 +1,11 @@
 import { BookOpen, Search, Cpu, ClipboardCheck, BriefcaseBusiness, CodeXml, FlaskConical, Binary, Workflow, BrainCircuit, RotateCcw, Bookmark, ListChecks, GraduationCap, ChartNoAxesCombined, ArrowRight, Clock } from 'lucide-react'
 import { useSearchParams,Link } from 'react-router-dom'
 import { useState } from 'react'
-import {useLab} from '../storage/LabContext'
 import {useStudy} from '../storage/StudyContext'
 import {metrics} from '../domain/study'
-import {reviewStats} from '../domain/review'
 import {SessionList,StudyWarning} from '../components/StudyControls'
 import { catalog, pilotById, previewCounts, questionCandidates } from '../content/repository'
-import { ContentError } from './Content'
+import { ContentError } from '../components/ContentBlocks'
 import { tracks, planned, examPlans } from '../domain/planning'
 import { PageHeading, Panel, EmptyState, Status, TextLink, SectionHeading, ExternalLink, Notice } from '../components/UI'
 
@@ -32,17 +30,4 @@ export function Learn(){
   {!matching.length&&<Panel><EmptyState icon={Search} title="No matching tracks" description="Try another search term or switch subjects."/></Panel>}
   <Link className="feature-link" to="/lab"><FlaskConical size={22}/><div><strong>Interactive Lab</strong><span>Number systems and pseudocode tools</span></div><ArrowRight size={19}/></Link>
  </>
-}
-export function Progress(){
- const {sessions,loading,error,today}=useStudy(),m=metrics(sessions,today),review=reviewStats(sessions,today)
- const lab=useLab()
- const timed=sessions.filter(s=>s.kind==='exam'&&s.status==='completed').length
- const pct=(n:number|null)=>n===null?'—':n+'%'
- return <><PageHeading title="Progress" description="Track learning evidence without overstating exam readiness."/>
- <Panel><h2>Released curriculum</h2><p>No independently reviewed lessons or questions have been released yet.</p><div className="metric-grid"><div><p>Lessons completed</p><strong>0 / 181 planned</strong></div><div><p>Independent answers</p><strong>0</strong></div><div><p>Accuracy</p><strong>—</strong></div></div>{tracks.map(t=><div key={t.id} className="coverage-row"><div><strong>{t.name}</strong><span>0 / {t.lessons} planned</span></div><progress value={0} max={t.lessons} aria-label={t.name+' planned coverage'}/></div>)}</Panel>
- <StudyWarning/>{loading?<Panel><p role="status">Opening study history…</p></Panel>:error?<Panel><p role="alert">{error}</p></Panel>:<>
- <div className="metric-grid"><Panel className="metric"><BookOpen size={22}/><span>Pilot lessons completed</span><strong>{m.completed} / {previewCounts.lessons}</strong></Panel><Panel className="metric"><ListChecks size={22}/><span>Pilot answers</span><strong>{m.answered}</strong><p>{m.distinct} distinct question versions</p></Panel><Panel className="metric"><ChartNoAxesCombined size={22}/><span>First-attempt pilot accuracy</span><strong>{pct(m.firstAccuracy)}</strong><p>Latest: {pct(m.latestAccuracy)}</p></Panel></div>
- <Panel><h2>Timed practice</h2><p>{timed} completed pilot timed tests · submitted answers included in pilot activity only.</p><Link className="text-link" to="/exams">Open timed practice</Link></Panel><Panel><h2>Pilot review progress</h2><p>{review.reviewAnswers} review answers · {review.corrected} previously missed question versions now answered correctly · {review.mistakes} unresolved current mistakes · {review.due} due for repetition.</p><Link className="text-link" to="/review">Open review</Link></Panel><Panel><h2>Pilot activity</h2><p>{m.today} unique questions answered today · {m.days} active practice days</p><p className="helper-text">Repeats count as additional attempts, but only once per question ID per study day. First and latest accuracy use distinct question versions. Reading completion is not mastery.</p></Panel>
- <Panel><h2>Guided lab activity</h2><p>{lab.loading?'Opening lab history…':lab.error?'Lab activity unavailable.':lab.activities.length+' recorded guided exercises · not included in independent question counts.'}</p><Link className="text-link" to="/lab">Open Interactive Lab</Link></Panel><Panel><h2>Pilot module progress</h2>{catalog?.pilots.map(p=>{const attempts=m.attempts.filter(a=>a.lessonId===p.id),current=questionCandidates('all','all',p.id),currentKeys=new Set(current.map(q=>q.id+'@'+q.version)),distinct=new Set(attempts.map(a=>a.key)).size,covered=new Set(attempts.filter(a=>currentKeys.has(a.key)).map(a=>a.key)).size;return <div className="coverage-row" key={p.id}><div><Link to={'/learn/lesson/'+p.id} className="text-link">{p.title}</Link><span>{m.completedIds.includes(p.id)?'Read':'Not completed'}</span></div><progress aria-label={p.title+' question coverage'} value={covered} max={current.length}/><p>{distinct} question versions answered · {attempts.length} attempts</p></div>})}</Panel>
- </>}</>
 }

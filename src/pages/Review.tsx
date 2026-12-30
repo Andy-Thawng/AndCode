@@ -5,7 +5,7 @@ import {RotateCcw,ListChecks,Bookmark as BookmarkIcon,CheckCircle2} from 'lucide
 import {Panel,PageHeading,Notice,EmptyState} from '../components/UI'
 import {SessionList,StudyWarning} from '../components/StudyControls'
 import {BookmarkButton} from '../components/BookmarkButton'
-import {Blocks} from './Content'
+import {Blocks} from '../components/ContentBlocks'
 import {catalog,pilotById,questionById,hasLessonRevision,hasQuestionRevision} from '../content/repository'
 import {defaultFilters,unfinished,results,type Filters,type ReviewType,type PracticeSession} from '../domain/study'
 import {availableQuestions,keyOf,queue,reviewStats,intervals,type ReviewSelection,type ReviewItem} from '../domain/review'

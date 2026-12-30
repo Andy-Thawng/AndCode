@@ -40,7 +40,7 @@ export function SyncProvider({children}:{children:ReactNode}){
  const lock=useRef(false),counter=useRef(0),connection=useRef<Channel|undefined>(undefined)
  const active=sessions.some(s=>s.status==='active'),timed=sessions.some(s=>s.status==='active'&&s.kind==='exam')
  const enabled=!!link?.enabled
- const status=enabled&&!online?'Offline · saved here':(phase||checking&&enabled&&!timed)?(phase||'Checking cloud…'):issue?'Check sync':preview?'Review merge':!enabled?'Sync off':timed?'Waiting for exam':active?(pending?'Checkpoint pending':'Checkpoint synced'):pending?'Changes pending':'Synced'
+ const status=enabled&&!online?'Offline · saved here':(phase||(checking||recovering)&&enabled&&!timed)?(phase||'Checking cloud…'):issue?'Check sync':preview?'Review merge':!enabled?'Sync off':timed?'Waiting for exam':active?(pending?'Checkpoint pending':'Checkpoint synced'):pending?'Changes pending':'Synced'
  useEffect(()=>{
   const sub=liveQuery(()=>db.syncLinks.get('personal')).subscribe({
    next(value){if(!seenLink.current&&value?.enabled)setChecking(true);seenLink.current=true;setLink(value);setLinkReady(true);if(!value?.enabled){setChecking(false);connection.current=undefined;setAccount('');setPending(true);setPreview(undefined);setLastChecked(undefined)}},
@@ -132,7 +132,7 @@ export function SyncProvider({children}:{children:ReactNode}){
   let stopped=false,timer:number|undefined,blurTimer:number|undefined,due=Infinity,allowHidden=false
   let ready=false,activeLocal=false,timedLocal=false,dirty=false,lastCheckpoint=0
   let retryAfter=0,lastProbe=0,urgent=false
-  let recovery:Promise<unknown>|undefined,needsPull=false,away=document.visibilityState==='hidden'
+  let recovery:Promise<unknown>|undefined,needsPull=false,refreshEpoch=0,away=document.visibilityState==='hidden'
   const visible=()=>document.visibilityState!=='hidden'
   const finishRefresh=()=>{needsPull=false;setRecovering(false);setChecking(false)}
   const clear=()=>{window.clearTimeout(timer);timer=undefined;due=Infinity;allowHidden=false}
@@ -153,11 +153,15 @@ export function SyncProvider({children}:{children:ReactNode}){
      lastCheckpoint=Date.now()
     }
     urgent=false
+    const epoch=refreshEpoch
     const probe=!current.dirty
     await invoke.current(current.active&&current.dirty,probe)
     lastProbe=Date.now()
     retryAfter=failures.current?Date.now()+Math.min(30000,2000*2**failures.current):0
-    if(!stopped&&!recovery)finishRefresh()
+    // A return to the foreground can arrive while an older request is
+    // in flight. Only the request serving the latest refresh may unlock
+    // the study controls; the queued urgent pass must still run.
+    if(!stopped&&!recovery&&epoch===refreshEpoch)finishRefresh()
    }catch{if(!stopped){finishRefresh();setIssue('Local sync status could not be read. Your records are kept.')}}
   }
   function schedule(ms:number,hidden=false){
@@ -171,12 +175,12 @@ export function SyncProvider({children}:{children:ReactNode}){
   function refresh(){
    if(stopped||!visible()||blocked.current||!navigator.onLine)return
    if(ready&&timedLocal)return
-   if(!activeLocal)setChecking(true)
+   if(!activeLocal){refreshEpoch++;setRecovering(true);setChecking(true)}
    urgent=true;schedule(0)
   }
   function handoff(foreground:boolean){
    if(stopped)return
-   if(foreground){needsPull=true;setRecovering(true);if(navigator.onLine&&!blocked.current)setChecking(true)}
+   if(foreground){refreshEpoch++;needsPull=true;setRecovering(true);if(navigator.onLine&&!blocked.current)setChecking(true)}
    if(!recovery){
     recovery=autoPauseForHandoff().then(result=>{
      if(stopped)return

@@ -1,4 +1,4 @@
-import {useState,useRef} from 'react'
+import {useState,useRef,useLayoutEffect} from 'react'
 import {Link} from 'react-router-dom'
 import {useStudy} from '../storage/StudyContext'
 import {act,type Action} from '../storage/studyRepository'
@@ -22,3 +22,15 @@ export function SessionList({sessions}:{sessions:StudySession[]}){
 }
 export function StudyWarning(){return <Notice>Pilot mode · Author-checked drafts awaiting independent review. Saved activity is separate from released exam-preparation metrics.</Notice>}
 export function ProgressLine({value,max,label}:{value:number,max:number,label:string}){return <div className="study-progress"><div><strong>{label}</strong><span>{value} / {max}</span></div><progress value={value} max={max} aria-label={label}/></div>}
+
+// Focus only after a saved step changes, not on a radio selection or timer tick.
+// The focus target is programmatically focusable but not an extra Tab stop.
+export function useStepFocus<T extends HTMLElement>(step:number,active=true){
+ const target=useRef<T>(null),previous=useRef(step)
+ useLayoutEffect(()=>{
+  const changed=previous.current!==step
+  previous.current=step
+  if(changed&&active&&target.current){target.current.focus({preventScroll:true});target.current.scrollIntoView({block:'start',behavior:'instant'})}
+ },[step,active])
+ return target
+}

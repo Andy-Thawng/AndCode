@@ -1,4 +1,4 @@
-import {createContext,useContext,useEffect,useState,type ReactNode} from 'react'
+import {createContext,useContext,useEffect,useState,useMemo,useCallback,type ReactNode} from 'react'
 import {liveQuery} from 'dexie'
 import {useProfile} from './ProfileContext'
 import {actExam} from './examRepository'
@@ -33,7 +33,10 @@ export function StudyProvider({children}:{children:ReactNode}){
   void expire();const timer=window.setInterval(expire,1000);window.addEventListener('focus',expire);document.addEventListener('visibilitychange',expire)
   return()=>{stopped=true;clearInterval(timer);window.removeEventListener('focus',expire);document.removeEventListener('visibilitychange',expire)}
  },[state.sessions,profile?.profileId])
- function commit(row:StudySession){if(row.profileId===profile?.profileId)setState(prev=>prev.epoch===row.profileId?({...prev,sessions:merge(prev.sessions,[row])}):prev)}
- return <Context.Provider value={{...state,loading:state.loading||state.epoch!==profile?.profileId,profileId:profile?.profileId,sessions:state.sessions.filter(s=>s.profileId===profile?.profileId),commit,today}}>{children}</Context.Provider>
+ const profileId=profile?.profileId
+ const commit=useCallback((row:StudySession)=>{if(row.profileId===profileId)setState(prev=>prev.epoch===row.profileId?({...prev,sessions:merge(prev.sessions,[row])}):prev)},[profileId])
+ const visibleSessions=useMemo(()=>state.sessions.filter(s=>s.profileId===profileId),[state.sessions,profileId])
+ const value=useMemo(()=>({...state,loading:state.loading||state.epoch!==profileId,profileId,sessions:visibleSessions,commit,today}),[state,profileId,visibleSessions,commit,today])
+ return <Context.Provider value={value}>{children}</Context.Provider>
 }
 export const useStudy=()=>useContext(Context)
