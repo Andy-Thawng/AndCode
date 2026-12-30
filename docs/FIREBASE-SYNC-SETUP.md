@@ -1,4 +1,4 @@
-# AndCode v1.25.0 · Connect your PC and iPhone
+# AndCode v1.27.0 · Connect your PC and iPhone
 
 This guide uses the Firebase console, your existing GitHub repository and the installed AndCode app. You can keep studying locally if you leave sync off. No local development tools are needed.
 
@@ -31,7 +31,7 @@ Already linked in v1.20.0 or a later release? Keep your existing Firebase projec
 
 1. Upload the **contents** of the extracted AndCode folder to the root of your existing GitHub repository. Include the new src/sync files, updated pages, other source, scripts, tests and both package files. Preserve directories and check that the upload includes every file. If GitHub limits the upload, use smaller groups and keep the source paths intact. The included dist folder is a reference build, and your workflow rebuilds it.
 2. Keep the existing deployment workflow in .github/workflows and its secrets. Commit the update as usual and check **Actions** until the build and Hosting deployment succeed. Hosting deployment does not publish the Firestore rules.
-3. Open [AndCode](https://andcode-39537.web.app) on both devices and accept the update banner. Confirm **Settings → About AndCode** shows **1.25.0**. Close old tabs if the database upgrade is waiting.
+3. Open [AndCode](https://andcode-39537.web.app) on both devices and accept the update banner. Confirm **Settings → About AndCode** shows **1.27.0**. Close old tabs if the database upgrade is waiting.
 
 ## 5. Connect one device at a time
 
@@ -44,7 +44,7 @@ Already linked in v1.20.0 or a later release? Keep your existing Firebase projec
 
 Once linked, study lessons, practice and review normally. AndCode saves local changes and uploads a resumable paused checkpoint while you study. Switching away automatically pauses untimed sessions and attempts to upload remaining progress. Open or return to the other device; it checks for updates automatically. An already-visible device also checks the cloud head roughly every five seconds. While a foreground refresh is pending, study controls stay locked and show Checking cloud… until the newest cloud request finishes. Resume the latest synced session. **Pause and exit** and **Sync now** are optional fallbacks. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. Use one device at a time. When disconnected, keep working on the same device until it reconnects and finishes syncing. iOS can suspend a PWA before the final network transfer, so the other device can only retrieve the last successfully uploaded checkpoint.
 
-Running timed tests stay on their original device. Submit there, or reopen the original app after the deadline so it can finalize the result. Unrecorded Lab work and appearance preferences stay local. Full backups remain useful because the cloud holds the current merged copy. A full restore replaces local data and turns off automatic sync. Reconnecting will offer a new merge with the existing cloud copy.
+Running timed tests stay on their original device. Submit there, or reopen the original app after the deadline so it can finalize the result. Unrecorded Lab work and appearance preferences stay local. Full backups remain useful because the cloud holds the current merged copy. The optional learning-evaluation journal is device-local; export its separate JSON report from Progress → Learning evaluation on each device. A full restore replaces local data and turns off automatic sync. Reconnecting will offer a new merge with the existing cloud copy.
 
 For physical device validation after updating, follow [the PC/iPhone checklist](DEVICE-VALIDATION-CHECKLIST.md).
 
@@ -64,3 +64,5 @@ For physical device validation after updating, follow [the PC/iPhone checklist](
 **Turn off and sign out** stops that device and retains its local records and last merge checkpoint. It leaves the cloud copy for your other device. This personal app is suitable for your own trusted browser profiles. Keep regular private backups.
 
 [Hosting configuration](https://firebase.google.com/docs/hosting/reserved-urls) · [Email and password accounts](https://firebase.google.com/docs/auth/web/password-auth) · [Rules and authentication](https://firebase.google.com/docs/firestore/security/rules-conditions)
+
+Feedback journal notes are not synced and are not part of a full study backup. Export a separate feedback backup from each device under Progress → Learning evaluation; v1.27.0 can merge notes from that file or a prior evaluation report without changing study or Firebase records.

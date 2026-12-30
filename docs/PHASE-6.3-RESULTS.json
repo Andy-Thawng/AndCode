@@ -1,0 +1,79 @@
+{
+  "release": "1.26.0",
+  "phase": "6.3",
+  "baseline": "1.25.0",
+  "baselineSha256": "7a51ee3dae8c3f0fe174c3db2223e8fcc4e8168ebd26d5f8b96c269075336ce8",
+  "unit": {
+    "passed": 262,
+    "files": 23,
+    "newTests": 9
+  },
+  "browser": {
+    "chromiumDistinctPassed": 47,
+    "webkitDistinctPassed": 3,
+    "totalDistinctPassed": 50,
+    "offlineLessonsVerified": 181,
+    "initialChromium": {
+      "passed": 45,
+      "failed": 2
+    },
+    "finalChromiumTargetedRerun": {
+      "passed": 4,
+      "includingBothOriginalFailures": true
+    },
+    "initialWebkit": {
+      "passed": 2,
+      "failed": 1
+    },
+    "finalWebkitTargetedRerun": {
+      "passed": 2,
+      "includingOriginalFailure": true
+    },
+    "validationNote": "Full regression ran before the final feedback CSS/class and test-locator isolation fix; affected flows passed targeted reruns on final build. No single all-tests-pass run of the final build."
+  },
+  "firebase": {
+    "syncAndRulesPassed": 2,
+    "foregroundRacePassed": 1,
+    "note": "Passed on the candidate before final cosmetic selector isolation fix. Sync implementation, security rules, hosting config, dependencies and core database schema unchanged; no new production-latency measurement."
+  },
+  "pwaUpgrade": {
+    "chromiumPassed": true,
+    "mobileWebkitPassed": true,
+    "finalBuild": true,
+    "from": "1.25.0",
+    "to": "1.26.0",
+    "foregroundDiscoveryPassed": true,
+    "activeStudyAndExamUpdateGatePassed": true,
+    "offlineRestorePassed": true
+  },
+  "build": {
+    "typescriptPassed": true,
+    "vitePassed": true,
+    "precacheEntries": 67,
+    "precacheKiB": 2559.05,
+    "unchangedCurriculumChunks": 29,
+    "dependenciesChanged": false,
+    "firebaseRulesChanged": false,
+    "hostingChanged": false,
+    "coreStudySchemaChanged": false,
+    "separateDeviceLocalFeedbackDB": true
+  },
+  "curriculum": {
+    "modules": 28,
+    "lessons": 181,
+    "objectives": 543,
+    "questions": 1000,
+    "structuralProblems": 0,
+    "riskInventoryMatches": true,
+    "singleItemObjectives": 96,
+    "shortRationaleReviewLeads": 247,
+    "verbatimCueCandidatesNarrowHeuristic": 0,
+    "existingLengthCuesWithheldTimed": 33
+  },
+  "limitations": [
+    "Real learner outcomes, physical iPhone/PC validation, production Firebase network and independent subject review remain pending.",
+    "Feedback is device-local; separate export report is not a restore file.",
+    "Tests use synthetic data; no official exam calibration or effectiveness claim.",
+    "No production deployment or fresh dependency advisory audit; existing locked dependencies reused."
+  ]
+}

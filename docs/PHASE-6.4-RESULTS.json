@@ -1,0 +1,75 @@
+{
+  "release": "1.27.0",
+  "phase": "6.4",
+  "milestone": "release candidate",
+  "baseline": "1.26.0",
+  "baselineSha256": "a1a51df2081adabeddadb71b3c0c82b706d9a345adc0fd2236f0ba15c824ce63",
+  "unit": {
+    "passed": 269,
+    "files": 24,
+    "newTests": 7
+  },
+  "browser": {
+    "chromiumPassed": 49,
+    "chromiumFailed": 0,
+    "mobileWebkitDistinctPassed": 3,
+    "mobileWebkitOfflineFeedbackImportRerunPassed": true,
+    "allOfflineLessonsVerified": 181,
+    "axeChecksPassed": true
+  },
+  "firebase": {
+    "syncAndRulesPassed": 2,
+    "foregroundRacePassed": 1,
+    "note": "Local emulator tests; no new latency benchmark or production network guarantee."
+  },
+  "pwaUpgrade": {
+    "chromiumPassed": true,
+    "mobileWebkitPassed": true,
+    "from": "1.26.0",
+    "to": "1.27.0",
+    "foregroundDiscoveryPassed": true,
+    "timedExamUpdateGatePassed": true,
+    "offlineCheckpointRetained": true,
+    "previousJournalEntryRetained": true
+  },
+  "build": {
+    "typescriptPassed": true,
+    "vitePassed": true,
+    "precacheEntries": 68,
+    "precacheKiB": 2569.29,
+    "unchangedCurriculumChunks": 29,
+    "dependenciesChanged": false,
+    "firebaseRulesChanged": false,
+    "hostingChanged": false,
+    "coreStudySchemaChanged": false
+  },
+  "curriculum": {
+    "modules": 28,
+    "lessons": 181,
+    "objectives": 543,
+    "questions": 1000,
+    "structuralProblems": 0,
+    "singleItemObjectives": 96,
+    "shortRawRationaleReviewLeads": 247,
+    "existingLengthCueExclusions": 33,
+    "workedExplanationsAdded": 16,
+    "broadLexicalReviewLeads": 3,
+    "scoredQuestionsChanged": 0
+  },
+  "feedbackRecovery": {
+    "maxEntries": 500,
+    "maxFileMiB": 12,
+    "legacyEvaluationReportSupported": true,
+    "previewReadOnly": true,
+    "duplicatesSkipped": true,
+    "conflictsRejected": true,
+    "stalePreviewRejected": true,
+    "cloudWritesAdded": false
+  },
+  "limitations": [
+    "Physical iPhone/PC acceptance and deployment not performed.",
+    "Actual real-world learner outcomes and independent item review remain pending.",
+    "No source bank changes or official score claims.",
+    "Existing locks reused; no fresh advisory audit or npm ci performed in this release."
+  ]
+}
