@@ -80,7 +80,7 @@ test('mobile WebKit full-length Subject A and B exams keep controls usable on po
    await expect(page.getByRole('heading',{name:'Timed pilot test results'})).toBeVisible()
    await page.getByLabel('Review questions').selectOption('flagged')
    await expect(page.locator('details.study-detail')).toHaveCount(1)
-   await expect(page.locator('details.study-detail summary')).toContainText('Question 1')
+   await expect(page.locator('details.study-detail > summary')).toContainText('Question 1')
    await page.setViewportSize({width:320,height:568})
    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
    const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()

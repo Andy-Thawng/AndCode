@@ -7,7 +7,7 @@ test('Home does not execute optional route chunks; opening Progress loads only r
   page.on('request',r=>requests.push(new URL(r.url()).pathname))
   await page.goto('/')
   await expect(page.getByRole('img',{name:/0 of 20 pilot questions answered today/})).toBeVisible()
-  expect(requests.some(p=>/\/assets\/(Progress|Settings|Practice|Exams|Lab|Review|Sync|Learning|Content)-.*\.js$/.test(p))).toBe(false)
+  expect(requests.some(p=>/\/assets\/(Progress|Evaluation|Settings|Practice|Exams|Lab|Review|Sync|Learning|Content)-.*\.js$/.test(p))).toBe(false)
   await page.getByRole('link',{name:'View progress',exact:true}).click()
   await expect(page.getByRole('heading',{name:'Performance analytics'})).toBeVisible()
   expect(requests.some(p=>/\/assets\/Progress-.*\.js$/.test(p))).toBe(true)
@@ -47,7 +47,7 @@ test('first visits to all deferred primary routes work offline after precache',a
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller),{timeout:20000}).toBe(true)
  await context.setOffline(true)
  try{
-  for(const [route,title] of [['/learn','Learn'],['/practice','Practice'],['/review','Review'],['/exams','Exams'],['/lab','Interactive Lab'],['/progress','Progress'],['/settings','Settings'],['/sync','Device sync']]){
+  for(const [route,title] of [['/learn','Learn'],['/practice','Practice'],['/review','Review'],['/exams','Exams'],['/lab','Interactive Lab'],['/progress','Progress'],['/evaluation','Learning evaluation'],['/settings','Settings'],['/sync','Device sync']]){
    await page.goto(route)
    await expect(page.locator('h1')).toContainText(title)
    await expect(page.getByRole('heading',{name:'Page could not open'})).toHaveCount(0)
