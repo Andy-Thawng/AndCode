@@ -1,0 +1,105 @@
+{
+  "release": "1.27.1",
+  "baseline": "1.27.0",
+  "baselineSha256": "0a8181156702254c0648b4ce9212b9718bed614a98e4d1aab742eaf4107ac31c",
+  "unit": {
+    "passed": 284,
+    "files": 25
+  },
+  "browser": {
+    "chromiumDistinctPassed": 51,
+    "chromiumInitialRunPassed": 50,
+    "chromiumInitialRunFailed": 1,
+    "correctedObsoleteLabTextSelectorRerunPassed": true,
+    "completedLessonHomeProgressRerunPassed": true,
+    "mobileWebKitPassed": 3,
+    "all181OfflineLessonFlowsPassed": true,
+    "axePassed": true,
+    "checkedHeaderWidths": [
+      320,
+      390,
+      844,
+      1440
+    ]
+  },
+  "firebase": {
+    "syncAndRulesPassed": 2,
+    "foregroundRacePassed": 1,
+    "latencyAndActiveReceiverPassed": 1,
+    "measured": {
+      "engine": "Chromium + mobile WebKit",
+      "samples": [
+        {
+          "direction": "Phone → PC",
+          "step": 2,
+          "uploadMs": 704,
+          "retrievalMs": 5429,
+          "totalMs": 6133
+        },
+        {
+          "direction": "Phone → PC",
+          "step": 3,
+          "uploadMs": 646,
+          "retrievalMs": 5198,
+          "totalMs": 5843
+        },
+        {
+          "direction": "PC → phone",
+          "step": 4,
+          "uploadMs": 386,
+          "retrievalMs": 5388,
+          "totalMs": 5774
+        },
+        {
+          "direction": "PC → phone",
+          "step": 5,
+          "uploadMs": 577,
+          "retrievalMs": 5571,
+          "totalMs": 6149
+        }
+      ],
+      "reads": {
+        "pc": 13,
+        "phone": 14
+      },
+      "writes": {
+        "pc": 3,
+        "phone": 3
+      }
+    },
+    "network": "Disposable loopback Firebase emulators, not real device/network latency. Two samples per direction."
+  },
+  "pwaUpgrade": {
+    "from": "1.27.0",
+    "to": "1.27.1",
+    "chromiumPassed": true,
+    "mobileWebKitPassed": true,
+    "nextUpdateDiscoveryPassed": true,
+    "timedExamUpdateGatePassed": true,
+    "savedCheckpointAndFeedbackRetained": true
+  },
+  "build": {
+    "typescriptPassed": true,
+    "vitePassed": true,
+    "precacheEntries": 69,
+    "precacheKiB": 2566.57,
+    "unchangedCurriculumChunks": 29,
+    "dependenciesChanged": false,
+    "rulesChanged": false,
+    "hostingChanged": false,
+    "studyDataSchemaChanged": false,
+    "syncEngineChanged": false
+  },
+  "content": {
+    "modules": 28,
+    "lessons": 181,
+    "objectives": 543,
+    "questions": 1000,
+    "structuralProblems": 0,
+    "independentReviewPending": true,
+    "learnerCalibrationPending": true,
+    "scoredQuestionsChanged": 0
+  },
+  "productionDeployed": false,
+  "physicalDevicesTested": false
+}

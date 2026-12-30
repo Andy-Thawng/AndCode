@@ -1,4 +1,4 @@
-# AndCode v1.27.0 — release candidate and stable-release gates
+# AndCode v1.27.1 — release candidate and stable-release gates
 
 This is Phase 6.4, not a declaration that every learning item is independently reviewed. All automated checks use disposable local test environments. The existing Firebase project, published rules and account are not changed.
 
@@ -7,13 +7,13 @@ This is Phase 6.4, not a declaration that every learning item is independently r
 1. On each device, finish any running timed test, pause active untimed sessions and wait for “Checkpoint synced” or “Synced” if cloud sync is enabled.
 2. Download **Settings → Local data → Export full backup** on each device. In **Progress → Learning evaluation**, export the separate feedback backup from each device. Keep JSON files private. Do not clear site data.
 3. Extract the ZIP and copy the included AndCode source folders/files over the existing repository root. Preserve paths, .github/workflows/deploy.yml, repository secrets, and Firebase project. Do not include node_modules or use the reference dist instead of the source. If GitHub's file upload cap requires several batches, stage all batches on a branch before merging into the deployment branch. Check the workflow passes before opening the update.
-4. Apply the update only after study is safely paused and no timed exam is running. Verify **Settings → About AndCode** reads 1.27.0 on both devices. If a stale update remains, close all tabs/PWA windows and reopen; never reset site data simply to update.
+4. Apply the update only after study is safely paused and no timed exam is running. Verify **Settings → About AndCode** reads 1.27.1 on both devices. If a stale update remains, close all tabs/PWA windows and reopen; never reset site data simply to update.
 
 ## Physical PC and iPhone acceptance (not performed by automated QA)
 
 | Check | Expected outcome | Record |
 |---|---|---|
-| Existing PWA update on both devices | Version 1.27.0; existing settings, bookmarks, progress and feedback retained | Pending |
+| Existing PWA update on both devices | Version 1.27.1; existing settings, bookmarks, progress and feedback retained | Pending |
 | Phone → PC and PC → phone handoff | Untimed checkpoint arrives automatically; verify cloud checkmark and receiver resume, record elapsed time | Pending |
 | Background, foreground, app switching and reconnect | Latest saved checkpoint appears; no stale conflict or lost answers | Pending |
 | Existing full backup and new feedback backup | Export files without losing records; inspect files privately; note imports merge rather than replace, duplicate entries skipped | Pending |
