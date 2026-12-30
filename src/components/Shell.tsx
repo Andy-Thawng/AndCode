@@ -1,7 +1,7 @@
 import {useSync} from '../sync/SyncContext'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { Cloud, CloudAlert, CheckCircle2, House, BookOpen, BrainCircuit, RotateCcw, ClipboardList, FlaskConical, ChartNoAxesCombined, Settings, CodeXml, Wifi, WifiOff, ChevronRight, DownloadCloud } from 'lucide-react'
+import { Cloud, CloudAlert, CheckCircle2, House, BookOpen, BrainCircuit, RotateCcw, ClipboardList, FlaskConical, ChartNoAxesCombined, Settings, CodeXml, Wifi, WifiOff, ChevronRight, DownloadCloud, Ellipsis, X } from 'lucide-react'
 import {useStudy} from '../storage/StudyContext'
 import { useProfile } from '../storage/ProfileContext'
 import { usePwa } from '../pwa/PwaContext'
@@ -19,6 +19,10 @@ export function Shell({children}:{children:ReactNode}){
   const study=useStudy(),activeStudy=study.sessions.some(s=>s.status==='active'),runningExam=study.sessions.find(s=>s.kind==='exam'&&s.status==='active')
   const path=useLocation()
   const main=useRef<HTMLElement>(null)
+  const menu=useRef<HTMLDialogElement>(null),[moreOpen,setMoreOpen]=useState(false)
+  const moreActive=['/lab','/progress','/settings','/sync'].includes(path.pathname)
+  function closeMore(){if(menu.current?.open)menu.current.close()}
+  useEffect(()=>{const mq=matchMedia('(min-width:1024px)');const change=()=>{if(mq.matches)closeMore()};mq.addEventListener('change',change);return()=>mq.removeEventListener('change',change)},[])
   const previous=useRef(path.pathname)
   const prefs=profile?.preferences??DEFAULT_PREFERENCES
   useEffect(()=>{
@@ -35,16 +39,16 @@ export function Shell({children}:{children:ReactNode}){
   useEffect(()=>{
     const item=nav.find(n=>n.to===path.pathname||(n.to==='/learn'||n.to==='/practice'||n.to==='/review'||n.to==='/exams')&&path.pathname.startsWith(n.to+'/'))
     document.title=(path.pathname==='/sync'?'Device sync':item?.name??'Page not found')+' · AndCode'
-    if(previous.current!==path.pathname){window.scrollTo(0,0);main.current?.focus();previous.current=path.pathname}
+    if(previous.current!==path.pathname){closeMore();window.scrollTo(0,0);main.current?.focus({preventScroll:true});previous.current=path.pathname}
   },[path.pathname])
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <aside className="sidebar">
       <Brand/>
       <nav aria-label="Main navigation" className="sidebar-nav">
-        {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20}/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15}/></NavLink>)}
+        {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20} aria-hidden="true"/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15} aria-hidden="true"/></NavLink>)}
       </nav>
-      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.20.3</small></div>
+      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.25.0</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar">
@@ -59,16 +63,26 @@ export function Shell({children}:{children:ReactNode}){
       <main id="main-content" className="main" ref={main} tabIndex={-1}>
         {path.pathname!=='/sync'&&(sync.preview||sync.issue)&&<div className="notice"><div>{sync.preview?'Device sync needs your review.':'Device sync needs attention. Your progress is saved here.'} <Link className="text-link" to="/sync">Check sync</Link></div></div>}
         {runningExam&&!path.pathname.startsWith('/exams/session/')&&<div className="notice"><div><strong>Timed pilot test in progress.</strong> The clock continues when you leave. <Link className="text-link" to={'/exams/session/'+runningExam.id}>Return to test</Link></div></div>}
-        {pwa.update&&<div className="update-banner" role="status"><DownloadCloud size={21}/><span>Application update available.{activeStudy?' Finish timed tests or pause untimed sessions before applying.':''}</span><button className="button secondary small" disabled={activeStudy||study.loading} onClick={()=>void pwa.applyUpdate()}>Apply update</button></div>}
+        {pwa.update&&<div className="update-banner" role="status"><DownloadCloud size={21}/><span>Application update available.{activeStudy?' Finish timed tests or pause untimed sessions before applying.':''}</span><button className="button secondary small" disabled={activeStudy||study.loading||pwa.applying} onClick={()=>void pwa.applyUpdate()}>{pwa.applying?'Applying update…':'Apply update'}</button>{pwa.error&&<span role="alert">{pwa.error}</span>}</div>}
         {error&&<div className="error-banner" role="alert">{error} <button className="button secondary small" onClick={retry}>Retry</button></div>}
         {loading&&<div className="sr-only" role="status">Opening local storage.</div>}
         {sync.checking&&path.pathname!=='/sync'&&<div className="notice" role="status">Checking for study updates…</div>}
-        <div style={{display:'contents'}} inert={sync.checking&&path.pathname!=='/sync'}>{children}</div>
+        <div className="route-content" aria-busy={pwa.applying||sync.checking&&path.pathname!=='/sync'} inert={pwa.applying||sync.checking&&path.pathname!=='/sync'}>{children}</div>
       </main>
       <footer className="main-footer">AndCode <span>·</span> Designed and developed by Andy</footer>
     </div>
     <nav aria-label="Mobile navigation" className="tabbar">
-      {nav.slice(0,5).map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'tab-item'+(isActive?' active':'')}><n.icon size={21}/><span>{n.name}</span></NavLink>)}
+      {nav.slice(0,5).map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'tab-item'+(isActive?' active':'')}><n.icon size={21} aria-hidden="true"/><span>{n.name}</span></NavLink>)}
+      <button type="button" className={'tab-item'+(moreActive?' active':'')} aria-haspopup="dialog" aria-expanded={moreOpen} aria-controls="mobile-more" onClick={()=>{menu.current?.showModal();setMoreOpen(true)}}><Ellipsis size={23} aria-hidden="true"/><span>More</span></button>
     </nav>
+    <dialog ref={menu} id="mobile-more" className="more-dialog" aria-labelledby="mobile-more-title" onClose={()=>setMoreOpen(false)} onClick={e=>{if(e.target===e.currentTarget)closeMore()}}>
+      <div className="more-dialog-inner">
+        <div className="panel-top"><h2 id="mobile-more-title">More</h2><button autoFocus type="button" className="icon-button" aria-label="Close more" onClick={closeMore}><X size={22} aria-hidden="true"/></button></div>
+        <nav aria-label="Additional navigation" className="more-links">
+          {nav.slice(5).map(n=><NavLink key={n.to} to={n.to} onClick={closeMore} className={({isActive})=>'more-link'+(isActive?' active':'')}><span className="feature-icon"><n.icon size={21} aria-hidden="true"/></span><strong>{n.name}</strong><ChevronRight size={18} aria-hidden="true"/></NavLink>)}
+          <NavLink to="/sync" onClick={closeMore} className={({isActive})=>'more-link'+(isActive?' active':'')}><span className="feature-icon"><Cloud size={21} aria-hidden="true"/></span><div><strong>Device sync</strong><p>{sync.status}</p></div><ChevronRight size={18} aria-hidden="true"/></NavLink>
+        </nav>
+      </div>
+    </dialog>
   </>
 }

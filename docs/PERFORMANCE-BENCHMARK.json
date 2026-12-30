@@ -1,0 +1,157 @@
+{
+  "scenario": "7 fresh Chromium contexts per version, 390x844, service workers blocked, local production previews, alternating order, shared CPU host",
+  "results": {
+    "v1.22.0": {
+      "median": {
+        "readyMs": 508,
+        "jsRequests": 34,
+        "jsDecodedBytes": 2360450,
+        "progressMs": 127,
+        "hiddenRows": 181,
+        "detailRows": 181,
+        "expandMs": 113
+      },
+      "samples": [
+        {
+          "readyMs": 580,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2360450,
+          "progressMs": 134,
+          "hiddenRows": 181,
+          "detailRows": 181,
+          "expandMs": 125
+        },
+        {
+          "readyMs": 415,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2360450,
+          "progressMs": 137,
+          "hiddenRows": 181,
+          "detailRows": 181,
+          "expandMs": 83
+        },
+        {
+          "readyMs": 508,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2360450,
+          "progressMs": 127,
+          "hiddenRows": 181,
+          "detailRows": 181,
+          "expandMs": 72
+        },
+        {
+          "readyMs": 536,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2360450,
+          "progressMs": 188,
+          "hiddenRows": 181,
+          "detailRows": 181,
+          "expandMs": 139
+        },
+        {
+          "readyMs": 556,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2360450,
+          "progressMs": 125,
+          "hiddenRows": 181,
+          "detailRows": 181,
+          "expandMs": 123
+        },
+        {
+          "readyMs": 490,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2360450,
+          "progressMs": 114,
+          "hiddenRows": 181,
+          "detailRows": 181,
+          "expandMs": 113
+        },
+        {
+          "readyMs": 448,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2360450,
+          "progressMs": 111,
+          "hiddenRows": 181,
+          "detailRows": 181,
+          "expandMs": 79
+        }
+      ]
+    },
+    "v1.23.0": {
+      "median": {
+        "readyMs": 506,
+        "jsRequests": 34,
+        "jsDecodedBytes": 2249925,
+        "progressMs": 108,
+        "hiddenRows": 0,
+        "detailRows": 181,
+        "expandMs": 124
+      },
+      "samples": [
+        {
+          "readyMs": 527,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2249925,
+          "progressMs": 108,
+          "hiddenRows": 0,
+          "detailRows": 181,
+          "expandMs": 91
+        },
+        {
+          "readyMs": 446,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2249925,
+          "progressMs": 103,
+          "hiddenRows": 0,
+          "detailRows": 181,
+          "expandMs": 107
+        },
+        {
+          "readyMs": 553,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2249925,
+          "progressMs": 120,
+          "hiddenRows": 0,
+          "detailRows": 181,
+          "expandMs": 124
+        },
+        {
+          "readyMs": 506,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2249925,
+          "progressMs": 109,
+          "hiddenRows": 0,
+          "detailRows": 181,
+          "expandMs": 134
+        },
+        {
+          "readyMs": 492,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2249925,
+          "progressMs": 95,
+          "hiddenRows": 0,
+          "detailRows": 181,
+          "expandMs": 144
+        },
+        {
+          "readyMs": 564,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2249925,
+          "progressMs": 111,
+          "hiddenRows": 0,
+          "detailRows": 181,
+          "expandMs": 113
+        },
+        {
+          "readyMs": 465,
+          "jsRequests": 34,
+          "jsDecodedBytes": 2249925,
+          "progressMs": 85,
+          "hiddenRows": 0,
+          "detailRows": 181,
+          "expandMs": 133
+        }
+      ]
+    }
+  }
+}

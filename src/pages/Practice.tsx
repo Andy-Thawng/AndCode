@@ -5,16 +5,25 @@ import {Panel,PageHeading,Notice,EmptyState} from '../components/UI'
 import {BookOpen} from 'lucide-react'
 import {BookmarkButton} from '../components/BookmarkButton'
 import {availableQuestions} from '../domain/review'
-import {Blocks} from './Content'
+import {Blocks} from '../components/ContentBlocks'
 import {catalog,previewCounts,revisionCounts} from '../content/repository'
 import {defaultFilters,eligible,results,unfinished,type Filters,type PracticeSession} from '../domain/study'
 import {useStudy} from '../storage/StudyContext'
 import {startPractice} from '../storage/studyRepository'
-import {ProgressLine,SessionList,StudyWarning,useSessionAction} from '../components/StudyControls'
+import {ProgressLine,SessionList,StudyWarning,useSessionAction,useStepFocus} from '../components/StudyControls'
+// The setup parameters are a navigation target, not a persisted session.
+// Reinitialize only this setup when the URL query changes. Session routes stay intact.
 export function Practice(){
+ const {search}=useLocation()
+ return <PracticeSetup key={search}/>
+}
+function PracticeSetup(){
  const {sessions,loading,error,commit,profileId}=useStudy(),navigate=useNavigate(),[params]=useSearchParams()
  const initial=params.get('lesson')??'all'
- const [filters,setFilters]=useState<Filters>({...defaultFilters,lesson:(catalog?.pilots.some(p=>p.id===initial)?initial:'all')})
+ const initialModule=params.get('module')??'all'
+ const initialLesson=catalog?.pilots.find(p=>p.id===initial)
+ const targetModule=catalog?.modules.find(m=>m.id===(initialLesson?initialLesson.id.split('.')[0]:initialModule))
+ const [filters,setFilters]=useState<Filters>({...defaultFilters,subject:targetModule?.subject??'all',module:targetModule?.id??'all',lesson:initialLesson?.id??'all'})
  const [count,setCount]=useState('5'),[busy,setBusy]=useState(false),[problem,setProblem]=useState('')
  const [revisedOnly,setRevisedOnly]=useState(params.get('revised')==='1')
  const available=eligible(filters,revisedOnly).length
@@ -41,7 +50,7 @@ export function Practice(){
 }
 function Feedback({slot}:{slot:PracticeSession['slots'][number]}){
  const q=slot.question
- return <div className="lesson-feedback"><strong>{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p>{revisionNotice(q)&&<p className="helper-text">{revisionNotice(q)}</p>}<ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}. {o.text}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link></div>
+ return <div className="lesson-feedback answer-feedback"><strong className={'answer-outcome '+(slot.skipped?'neutral':slot.answer?.correct?'correct':'incorrect')} role="status">{slot.skipped?'Skipped':slot.answer?.correct?'Correct':'Incorrect'}</strong><p>Correct answer: {q.options.find(o=>o.id===q.correctOptionId)?.text}</p><p>{displayRationale(q)}</p>{revisionNotice(q)&&<p className="helper-text">{revisionNotice(q)}</p>}<ul className="lesson-bullets">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <li key={id}><strong>{String.fromCharCode(65+i)}. {o.text}{id===q.correctOptionId?' (correct)':''}:</strong> {o.explanation}</li>})}</ul><Link to={'/learn/lesson/'+q.lessonId} className="text-link">Review related lesson</Link></div>
 }
 function Results({s}:{s:PracticeSession}){
  const r=results(s),review=s.mode==='review'
@@ -50,8 +59,9 @@ function Results({s}:{s:PracticeSession}){
 function ActivePractice({s}:{s:PracticeSession}){
  const {busy,error,run}=useSessionAction(),navigate=useNavigate(),[confirm,setConfirm]=useState(false)
  const slot=s.slots[s.position],q=slot.question,locked=!!slot.answer||slot.skipped,review=s.mode==='review',back=review?'/review':'/practice'
+ const stepFocus=useStepFocus<HTMLFieldSetElement>(s.position,s.status==='active')
  return <><PageHeading title={review?'Pilot review':'Pilot practice'} description="Untimed · saved on this device"/><StudyWarning/><Panel className="reader-panel"><ProgressLine value={s.position+1} max={s.slots.length} label="Question"/>{error&&<div className="error-banner" role="alert">{error}</div>}
- {s.status==='paused'?<><h2>{review?'Review paused':'Practice paused'}</h2><button disabled={busy} className="button primary" onClick={()=>void run(s,{type:'resume'})}>{review?'Resume review':'Resume practice'}</button></>:<><section className="preview-question"><fieldset><legend>Question {s.position+1} · {q.duration}</legend><Blocks items={q.stem}/><div className="choice-list">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <label className={'choice-row '+(slot.selected===id?'chosen':'')} key={id}><input type="radio" name={q.id} disabled={busy||locked} checked={slot.selected===id} onChange={()=>void run(s,{type:'select',optionId:id})}/><span>{String.fromCharCode(65+i)}. {o.text}</span></label>})}</div></fieldset>
+ {s.status==='paused'?<><h2>{review?'Review paused':'Practice paused'}</h2><button disabled={busy} className="button primary" onClick={()=>void run(s,{type:'resume'})}>{review?'Resume review':'Resume practice'}</button></>:<><section className="preview-question"><fieldset ref={stepFocus} tabIndex={-1} className="reader-step"><legend>Question {s.position+1} · {q.duration}</legend><Blocks items={q.stem}/><div className="choice-list">{slot.optionOrder.map((id,i)=>{const o=q.options.find(v=>v.id===id)!;return <label className={'choice-row '+(slot.selected===id?'chosen':'')} key={id}><input type="radio" name={q.id} disabled={busy||locked} checked={slot.selected===id} onChange={()=>void run(s,{type:'select',optionId:id})}/><span>{String.fromCharCode(65+i)}. {o.text}</span></label>})}</div></fieldset>
  <BookmarkButton target={{type:'question',targetId:q.id,version:q.version}} available={availableQuestions().some(v=>v.id===q.id&&v.version===q.version)}/>
  {locked?<><Feedback slot={slot}/><button className="button primary" disabled={busy} onClick={()=>void run(s,{type:'next'})}>{s.position===s.slots.length-1?(review?'Finish review':'Finish practice'):'Next question'}</button></>:<div className="button-row"><button className="button primary" disabled={busy||!slot.selected} onClick={()=>void run(s,{type:'submit'})}>Submit answer</button><button className="button secondary" disabled={busy} onClick={()=>void run(s,{type:'skip'})}>Skip question</button></div>}</section></>}
  <div className="divider"/><div className="button-row">{s.status==='active'&&<button className="button secondary" disabled={busy} onClick={()=>void run(s,{type:'pause'},()=>navigate(back))}>Pause and exit</button>}<button className="button secondary" disabled={busy} onClick={()=>setConfirm(v=>!v)}>Discard session</button></div>{confirm&&<div className="lesson-feedback"><p>End this session? Submitted answers remain in pilot history; unanswered items will not count.</p><div className="button-row"><button className="button secondary" onClick={()=>setConfirm(false)}>Cancel</button><button className="button primary" disabled={busy} onClick={()=>void run(s,{type:'abandon'},()=>navigate(back))}>Confirm discard</button></div></div>}</Panel></>
