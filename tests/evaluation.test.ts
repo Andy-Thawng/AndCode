@@ -100,7 +100,7 @@ describe('recoverable feedback (no study or cloud writes)',()=>{
  it('exports and merges v1.27 feedback and v1.26 report entries without replacing current notes or study',async()=>{
   const saved=await addFeedback(value,notes),before=await createFullBackup(main)
   const backup=await createFeedbackBackup(notes)
-  expect(backup).toMatchObject({format:'andcode-feedback-backup',appVersion:'1.27.1',feedback:[saved]})
+  expect(backup).toMatchObject({format:'andcode-feedback-backup',appVersion:'1.27.2',feedback:[saved]})
   const source=new EvaluationDB('feedback-source-'+crypto.randomUUID())
   try{
    const extra=await addFeedback({...value,note:'An older report entry.'},source)

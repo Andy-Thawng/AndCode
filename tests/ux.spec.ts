@@ -131,7 +131,9 @@ test('mobile WebKit navigation, safe-area sizing and reader focus',async({baseUR
  const page=await ctx.newPage()
  try{
   await page.goto('/')
-  await expect(page.locator('header .cloud-account-chip')).toHaveText('Sign in to sync')
+  await expect(page.locator('header .cloud-account-shortcut')).toHaveAttribute('data-indicator','signed-out')
+  await expect(page.locator('header .cloud-account-shortcut')).toHaveAccessibleName(/Sign in to sync/)
+  expect((await page.locator('header .cloud-account-shortcut').boundingBox())!.width).toBe(44)
   await expect(page.getByRole('progressbar',{name:'Learning progress'})).toBeVisible()
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await moreNavigation(page)

@@ -58,6 +58,8 @@ test('foreground recovery stays gated until a fresh read after an older in-fligh
   // The earlier probe must not reopen stale controls while the new pull is pending.
   await expect(gated).toHaveAttribute('aria-busy','true',{timeout:1000})
   await expect(b.getByRole('link',{name:'Cloud account · Checking cloud… · Checking cloud',exact:true})).toBeVisible()
+  await expect(b.locator('header .cloud-account-shortcut')).toHaveAttribute('data-indicator','checking')
+  await expect(b.locator('header .cloud-account-mark')).toHaveCount(0)
   releaseNew.resolve()
   await expect(b.getByLabel('Daily question goal')).toHaveValue('67',{timeout:20000})
   await expect(gated).toHaveAttribute('aria-busy','false')
