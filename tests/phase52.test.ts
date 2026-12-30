@@ -124,7 +124,7 @@ describe('Phase 5.2 persisted assessment compatibility',()=>{
   expect(results(s)).toMatchObject({total:20,correct:1,unanswered:19,raw:5})
   expect(s.finishReason).toBe('expired')
   const b=await createFullBackup(db)
-  expect(b.appVersion).toBe('1.27.1');expect(b.contentRelease).toBe('andcode-1.18.0-curriculum-qa-preview')
+  expect(b.appVersion).toBe('1.27.2');expect(b.contentRelease).toBe('andcode-1.18.0-curriculum-qa-preview')
   const preview=await previewFullRestore(JSON.stringify(b),dst)
   await restoreFullBackup(preview.backup,preview.currentKey,dst)
   const restored=await createFullBackup(dst)

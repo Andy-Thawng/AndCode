@@ -69,6 +69,8 @@ test.describe('Firebase emulator',()=>{
    const checkpoint=(page:Page)=>page.getByRole('link',{name:'Cloud account · Checkpoint synced',exact:true})
    // While active, save a resumable projection without moving the reader.
    await expect(checkpoint(b)).toBeVisible({timeout:20000})
+   await expect(checkpoint(b)).toHaveAttribute('data-indicator','synced')
+   await expect(checkpoint(b).locator('.cloud-account-mark')).toBeVisible()
    await expect(b.getByRole('button',{name:'Next section'})).toBeEnabled()
    await expect.poll(()=>commits).toBeGreaterThanOrEqual(2)
    const initialCommits=commits
@@ -113,6 +115,8 @@ test.describe('Firebase emulator',()=>{
    await b.evaluate(()=>window.dispatchEvent(new Event('pagehide')))
    await expect(b.getByRole('heading',{name:'Practice paused'})).toBeVisible({timeout:15000})
    await expect(b.getByRole('link',{name:/Cloud account · Offline/})).toBeVisible()
+   await expect(b.locator('header .cloud-account-shortcut')).toHaveAttribute('data-indicator','offline')
+   await expect(b.locator('header .cloud-account-mark')).toHaveCount(0)
    await phone.setOffline(false)
    await b.evaluate(()=>window.dispatchEvent(new Event('pageshow')))
    await expect(synced(b)).toBeVisible({timeout:20000})
@@ -138,6 +142,7 @@ test.describe('Firebase emulator',()=>{
    const examCommits=commits
    await a.evaluate(()=>window.dispatchEvent(new Event('pagehide')))
    await expect(a.getByRole('link',{name:'Cloud account · Waiting for exam · Exam in progress',exact:true})).toBeVisible()
+   await expect(a.locator('header .cloud-account-shortcut')).toHaveAttribute('data-indicator','exam')
    await a.evaluate(()=>window.dispatchEvent(new Event('pageshow')))
    await expect(a.getByRole('timer')).toBeVisible()
    await expect(a.getByRole('radio').first()).toBeChecked()
@@ -158,6 +163,8 @@ test.describe('Firebase emulator',()=>{
    await b.getByRole('button',{name:'Save preferences'}).click()
    await expect(b.getByRole('status')).toContainText('Settings saved')
    await expect(b.getByRole('link',{name:/Cloud account · Offline/})).toBeVisible()
+   await expect(b.locator('header .cloud-account-shortcut')).toHaveAttribute('data-indicator','offline')
+   await expect(b.locator('header .cloud-account-mark')).toHaveCount(0)
    expect(commits).toBe(preOffline)
    await phone.setOffline(false)
    await expect.poll(()=>commits,{timeout:20000}).toBe(preOffline+1)
