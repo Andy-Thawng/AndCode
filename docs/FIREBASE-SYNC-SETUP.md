@@ -1,8 +1,8 @@
-# AndCode v1.20.3 · Connect your PC and iPhone
+# AndCode v1.25.0 · Connect your PC and iPhone
 
 This guide uses the Firebase console, your existing GitHub repository and the installed AndCode app. You can keep studying locally if you leave sync off. No local development tools are needed.
 
-Already linked in v1.20.0, v1.20.1 or v1.20.2? Keep your existing Firebase project, account and rules. Export backups, then follow step 4 only. The update keeps the same sync metadata and signed-in account.
+Already linked in v1.20.0 or a later release? Keep your existing Firebase project, account and rules. Export backups, then follow step 4 only. The update keeps the same sync metadata and signed-in account.
 
 ## 1. Save a separate backup from each device
 
@@ -31,7 +31,7 @@ Already linked in v1.20.0, v1.20.1 or v1.20.2? Keep your existing Firebase proje
 
 1. Upload the **contents** of the extracted AndCode folder to the root of your existing GitHub repository. Include the new src/sync files, updated pages, other source, scripts, tests and both package files. Preserve directories and check that the upload includes every file. If GitHub limits the upload, use smaller groups and keep the source paths intact. The included dist folder is a reference build, and your workflow rebuilds it.
 2. Keep the existing deployment workflow in .github/workflows and its secrets. Commit the update as usual and check **Actions** until the build and Hosting deployment succeed. Hosting deployment does not publish the Firestore rules.
-3. Open [AndCode](https://andcode-39537.web.app) on both devices and accept the update banner. Confirm **Settings → About AndCode** shows **1.20.3**. Close old tabs if the database upgrade is waiting.
+3. Open [AndCode](https://andcode-39537.web.app) on both devices and accept the update banner. Confirm **Settings → About AndCode** shows **1.25.0**. Close old tabs if the database upgrade is waiting.
 
 ## 5. Connect one device at a time
 
@@ -42,9 +42,11 @@ Already linked in v1.20.0, v1.20.1 or v1.20.2? Keep your existing Firebase proje
 
 ## When you change devices
 
-Once linked, study lessons, practice and review normally. AndCode saves local changes and uploads a resumable paused checkpoint while you study. Switching away automatically pauses untimed sessions and attempts to upload remaining progress. Open or return to the other device; it checks for updates automatically. An already-visible device also checks the cloud head roughly every five seconds. Resume the latest synced session. **Pause and exit** and **Sync now** are optional fallbacks. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. Use one device at a time. When disconnected, keep working on the same device until it reconnects and finishes syncing. iOS can suspend a PWA before the final network transfer, so the other device can only retrieve the last successfully uploaded checkpoint.
+Once linked, study lessons, practice and review normally. AndCode saves local changes and uploads a resumable paused checkpoint while you study. Switching away automatically pauses untimed sessions and attempts to upload remaining progress. Open or return to the other device; it checks for updates automatically. An already-visible device also checks the cloud head roughly every five seconds. While a foreground refresh is pending, study controls stay locked and show Checking cloud… until the newest cloud request finishes. Resume the latest synced session. **Pause and exit** and **Sync now** are optional fallbacks. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. Use one device at a time. When disconnected, keep working on the same device until it reconnects and finishes syncing. iOS can suspend a PWA before the final network transfer, so the other device can only retrieve the last successfully uploaded checkpoint.
 
 Running timed tests stay on their original device. Submit there, or reopen the original app after the deadline so it can finalize the result. Unrecorded Lab work and appearance preferences stay local. Full backups remain useful because the cloud holds the current merged copy. A full restore replaces local data and turns off automatic sync. Reconnecting will offer a new merge with the existing cloud copy.
+
+For physical device validation after updating, follow [the PC/iPhone checklist](DEVICE-VALIDATION-CHECKLIST.md).
 
 ## If a check fails
 

@@ -1,0 +1,92 @@
+{
+  "release": "1.25.0",
+  "phase": "6.2",
+  "baseline": "1.24.0",
+  "baselineSha256": "47b28130a822c90118cfad72b37964a8b8d760edce59ff3365eec4eb2c7e4f6f",
+  "unit": {
+    "passed": 253,
+    "files": 22,
+    "newUpdateDiscoveryCases": 4
+  },
+  "browser": {
+    "chromiumPassed": 46,
+    "webkitPassed": 2,
+    "totalPassed": 48,
+    "webkitExecution": "individual fresh preview servers",
+    "offlineLessonsVerified": 181
+  },
+  "firebase": {
+    "finalRegressionPassed": 2,
+    "finalRaceRegressionPassed": 1,
+    "baselineRaceReproduced": true,
+    "latencyBenchmarkPassed": 1,
+    "latencyBuildNote": "candidate before final sync status-only adjustment; same lifecycle scheduler",
+    "activeReceiverRefreshPassed": true,
+    "samples": [
+      {
+        "direction": "phone-to-PC",
+        "uploadMs": 436,
+        "retrievalMs": 4621,
+        "totalMs": 5057
+      },
+      {
+        "direction": "phone-to-PC",
+        "uploadMs": 460,
+        "retrievalMs": 4355,
+        "totalMs": 4814
+      },
+      {
+        "direction": "PC-to-phone",
+        "uploadMs": 322,
+        "retrievalMs": 6024,
+        "totalMs": 6346
+      },
+      {
+        "direction": "PC-to-phone",
+        "uploadMs": 132,
+        "retrievalMs": 4948,
+        "totalMs": 5080
+      }
+    ],
+    "reads": {
+      "pc": 12,
+      "phone": 13
+    },
+    "writes": {
+      "pc": 3,
+      "phone": 3
+    }
+  },
+  "pwaUpgrade": {
+    "chromiumPassed": true,
+    "mobileWebkitPassed": true,
+    "oldVersion": "1.24.0",
+    "newVersion": "1.25.0",
+    "foregroundDiscoveryPassed": true,
+    "timedExamUpdateGatePassed": true,
+    "offlineRestorePassed": true
+  },
+  "build": {
+    "typescriptPassed": true,
+    "vitePassed": true,
+    "precacheEntries": 63,
+    "precacheKiB": 2534.11,
+    "unchangedCurriculumChunks": 29,
+    "dependenciesChanged": false,
+    "firebaseRulesChanged": false,
+    "schemaChanged": false
+  },
+  "curriculum": {
+    "modules": 28,
+    "lessons": 181,
+    "objectives": 543,
+    "questions": 1000,
+    "structuralProblems": 0
+  },
+  "limitations": [
+    "Local browser emulation; no physical iPhone or Windows machine, real iOS suspension, production network or account.",
+    "Four local latency measurements not a real-device guarantee.",
+    "Independent subject-matter review and learner trial remain pending.",
+    "No production deployment or fresh dependency advisory audit."
+  ]
+}

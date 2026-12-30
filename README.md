@@ -1,10 +1,30 @@
-# AndCode v1.20.3 — Synchronization Speed and Reliability
+# AndCode v1.25.0 — Cross-Device and PWA Validation
 
 **ITPEC FE Preparation** · Learn. Practice. Master. · Designed and developed by Andy
 
 Sync is optional and off by default. Start with the [one-time Firebase setup guide](docs/FIREBASE-SYNC-SETUP.md) and export a full backup from every device first. The existing GitHub workflow can deploy the update without a local install. The deployment only updates Hosting. If sync is already configured from v1.20.0, keep your existing account and published rules; no Firebase changes are needed. New users must set up the owner account and publish the included Firestore rules before signing in.
 
-Use **Settings → Device sync → Manage device sync**. Connect one device at a time. Preview the merge, choose which changes to keep if needed, and wait for **Synced**. Once linked, untimed study checkpoints upload automatically during study, with short batching and a two-second active upload throttle. An already-visible receiving device checks cloud metadata approximately every five seconds. Leave AndCode normally; the app attempts to pause and upload the remaining checkpoint. Open the other device and resume your latest synchronized session. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. **Sync now** remains a manual fallback. A running timed exam must finish where it started. See [release checks and limitations](docs/SYNC-1.20.3-REPORT.md).
+Use **Settings → Device sync → Manage device sync**. Connect one device at a time. Preview the merge, choose which changes to keep if needed, and wait for **Synced**. Once linked, untimed study checkpoints upload automatically during study, with short batching and a two-second active upload throttle. An already-visible receiving device checks cloud metadata approximately every five seconds. Leave AndCode normally; the app attempts to pause and upload the remaining checkpoint. Open the other device and resume your latest synchronized session. For a confirmed transfer, wait for the cloud checkmark (**Checkpoint synced** or **Synced**) before switching. **Sync now** remains a manual fallback. A running timed exam must finish where it started. See [synchronization checks and limitations](docs/SYNC-1.20.3-REPORT.md).
+
+## Phase 6.2 cross-device and PWA validation
+
+Foreground recovery now stays gated until the newest cloud read finishes, even when an older request was already in flight. App update discovery now checks while returning from the background, reconnecting, or remaining visible for at least a minute; it does not activate updates automatically. The connection indicator also rechecks on foreground. No extra Firebase polling was added, and the existing active-study upload batching, timed restrictions, conflict merge, rules, data and dependencies are unchanged. See [Phase 6.2 report](docs/PHASE-6.2-REPORT.md) and the [physical PC/iPhone checklist](docs/DEVICE-VALIDATION-CHECKLIST.md).
+
+## Phase 6.1 comprehensive quality assurance
+
+The previous release added deterministic filter, scoring, timed-lifecycle, and quantitative spot-check tests, plus full guided-lesson UI coverage and mobile exam checks. Practice setup now reinitializes its targeted lesson/module/revised-only filters when its URL query changes, without modifying saved sessions. The original curriculum and all Firebase rules, dependencies and data schemas are unchanged. See [Phase 6.1 report](docs/PHASE-6.1-REPORT.md) and the optional developer/CI command `bash scripts/check-release-qa.sh`. No new installation is needed to deploy the app.
+
+## Phase 6.0 performance and technical hardening
+
+Home starts without loading non-Home page modules. The deferred route modules are still included in the Workbox precache, so first visits after offline installation work without a network. The synchronous validated curriculum remains eager for compatibility. Progress computes and renders individual lesson coverage only when expanded; study metrics reuse derived values until the underlying history or calendar day changes. Route errors provide a safe return-home or reload action, without clearing data or resetting the timed exam clock. PWA updates now confirm worker activation before reloading. See [Phase 6.0 report](docs/PHASE-6.0-REPORT.md) and the reproducible `scripts/benchmark-startup.mjs`.
+
+## Phase 5.4 interface and accessibility
+
+Mobile navigation now includes More for Lab, Progress, Settings and Device sync. Home reflects actual distinct pilot answers for the daily goal while keeping independent exam metrics separate. Lesson, practice and timed exam navigation moves keyboard focus to the new section or question. Analytics offers a compact topic preview with an explicit expansion control. Safe-area spacing, touch targets, small-screen layouts and palette accessibility are refined. See [Phase 5.4 report](docs/PHASE-5.4-REPORT.md).
+
+## Phase 5.3 performance analytics
+
+Open Progress for subject filters, first/latest independent accuracy, distinct question coverage, topic performance, prioritized study links, seven-day activity, separate pilot rehearsal targets and measured timed-session pacing. All calculations use local submitted records and update when synchronized history arrives. No official pass prediction, no per-question timing, no AI service or new Firebase records. See [Phase 5.3 report](docs/PHASE-5.3-REPORT.md).
 
 ## Assessment and curriculum carried over from Phase 5.2
 
@@ -17,17 +37,17 @@ The Subject A learning-question estimates are longer than the exam budget; the a
 1. Extract this ZIP. In the existing AndCode GitHub repository, upload the contents of the AndCode folder, preserving paths and replacing matching files. Do not create a nested AndCode folder. Include all src files, including the expanded catalog, scripts folder, revision content and helper, tests/fixtures, package files and docs.
 2. Keep the existing .github/workflows/deploy.yml, repository secrets and Firebase project. Do not upload node_modules or any credentials. The included dist is a reference production build; GitHub Actions rebuilds it automatically, so uploading dist is not necessary. Export a full study backup before updating if possible.
 3. Commit to main, then check Actions for the successful test/build/deploy run. Visit https://andcode-39537.web.app.
-4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.20.3.
+4. If the previous PWA remains open, use the application update banner when ready; finish active timed tests or pause active untimed study sessions first. Reload; About AndCode should report 1.25.0. If the old v1.22.0 update prompt remains after applying, close all AndCode tabs/PWA windows and reopen after pausing study; do not clear browser data.
 
 No deployment was performed for this release. The existing Firebase hosting configuration is included unchanged. Optional account sync uses Firebase Authentication and the default Cloud Firestore database in andcode-39537. Monitor usage in the Firebase console. You can leave sync off.
 
 ## Dependency maintenance
 
-Vitest is pinned to 4.1.12, which removes the old Tinypool dependency and updates the affected Vitest mocker. A scoped npm override for Workbox Build 7.4.1 resolves Glob to 14.0.9 (with a patched Minimatch version); Vite, the PWA plugin, Workbox and all application runtime dependency pins remain unchanged. The corrected object-inspect@1.14.0 lock entry from v1.16.1 is preserved. This release retains @firebase/app 0.16.2 and @firebase/auth 1.13.6 for Authentication and the IndexedDB v5 store introduced in v1.20.0. No dependency or database schema change. Hosting configuration is unchanged. The unchanged content release identifier remains andcode-1.18.0-curriculum-qa-preview; the application version is 1.20.3. See docs/MAINTENANCE-1.16.2-REPORT.md and docs/HOTFIX-1.16.1-REPORT.md. Re-evaluate the scoped override when upgrading Workbox in the future.
+Vitest is pinned to 4.1.12, which removes the old Tinypool dependency and updates the affected Vitest mocker. A scoped npm override for Workbox Build 7.4.1 resolves Glob to 14.0.9 (with a patched Minimatch version); Vite, the PWA plugin, Workbox and all application runtime dependency pins remain unchanged. The corrected object-inspect@1.14.0 lock entry from v1.16.1 is preserved. This release retains @firebase/app 0.16.2 and @firebase/auth 1.13.6 for Authentication and the IndexedDB v5 store introduced in v1.20.0. No dependency or database schema change. Hosting configuration is unchanged. The unchanged content release identifier remains andcode-1.18.0-curriculum-qa-preview; the application version is 1.25.0. See docs/MAINTENANCE-1.16.2-REPORT.md and docs/HOTFIX-1.16.1-REPORT.md. Re-evaluate the scoped override when upgrading Workbox in the future.
 
 ## Content packaging
 
-The immutable base authoring source is src/content/catalog.json. The explicit versioned corrections in src/content/revisions.json are validated against that source by src/content/revisions.ts before the active repository is assembled. npm prebuild, pretest and predev generate metadata, eight-lesson static JSON packs, and separate supplemental-question packs of up to 25 items under src/content/generated; Vite emits bounded, independently content-hashed JavaScript assets. These generated files need not be uploaded. All packs are precached by Workbox on successful first online loading, and eager assembly preserves synchronous practice/review, exact IDs and offline functionality. Existing complete packs stay stable when material is appended. This is static chunking, not lazy fetching; the first load still reads the entire available curriculum, but future deployments can reuse unchanged assets. Never edit generated packs directly.
+The immutable base authoring source is src/content/catalog.json. The explicit versioned corrections in src/content/revisions.json are validated against that source by src/content/revisions.ts before the active repository is assembled. npm prebuild, pretest and predev generate metadata, eight-lesson static JSON packs, and separate supplemental-question packs of up to 25 items under src/content/generated; Vite emits bounded, independently content-hashed JavaScript assets. These generated files need not be uploaded. All packs are precached by Workbox on successful first online loading, and eager assembly preserves synchronous practice/review, exact IDs and offline functionality. Existing complete packs stay stable when material is appended. Curriculum packs are static chunks, not lazy fetched; the first load still reads the entire available curriculum (non-Home page code is deferred separately), but future deployments can reuse unchanged assets. Never edit generated packs directly.
 
 ## Optional developer commands
 
@@ -82,7 +102,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The E2E suite starts a production preview and uses Chromium. If a compatible local Chromium binary is available, set PLAYWRIGHT_CHROMIUM_EXECUTABLE to its path before running. On Windows PowerShell: `$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE = "C:\\path\\to\\chrome.exe"`. A browser binary is not shipped. Firebase integration and latency benchmark tests are opt-in. See docs/SYNC-1.20.3-REPORT.md for the isolated runner and verification.
+The E2E suite starts a production preview and uses Chromium. If a compatible local Chromium binary is available, set PLAYWRIGHT_CHROMIUM_EXECUTABLE to its path before running. On Windows PowerShell: `$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE = "C:\\path\\to\\chrome.exe"`. A browser binary is not shipped. Firebase integration and latency benchmark tests are opt-in. See docs/PHASE-5.3-REPORT.md for the isolated runner and verification.
 
 ## Next
 
