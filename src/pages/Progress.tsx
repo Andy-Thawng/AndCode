@@ -25,6 +25,7 @@ export function Progress(){
  const timed=sessions.filter(s=>s.kind==='exam'&&s.status==='completed').length
  const pct=(n:number|null)=>n===null?'—':n+'%'
  return <><PageHeading title="Progress" description="Understand your study evidence and choose what to practise next."/>
+ {!loading&&!error&&!sessions.some(s=>s.kind==='exam'&&s.status==='active')&&<Panel><h2>Learning evaluation</h2><p>Compare study periods and record feedback on your learning experience.</p><Link className="text-link" to="/evaluation">Open learning evaluation</Link></Panel>}
  {sessions.some(s=>s.kind==='exam'&&s.status==='active')?<Notice>Performance analytics is available after your timed test ends.</Notice>:!loading&&!error&&<PerformanceAnalytics sessions={sessions} today={today} examDate={profile?.preferences.examDate}/>}
  <Panel><h2>Released curriculum</h2><p>No independently reviewed lessons or questions have been released yet.</p><div className="metric-grid"><div><p>Lessons completed</p><strong>0 / 181 planned</strong></div><div><p>Independent answers</p><strong>0</strong></div><div><p>Accuracy</p><strong>—</strong></div></div>{tracks.map(t=><div key={t.id} className="coverage-row"><div><strong>{t.name}</strong><span>0 / {t.lessons} planned</span></div><progress value={0} max={t.lessons} aria-label={t.name+' planned coverage'}/></div>)}</Panel>
  <StudyWarning/>{loading?<Panel><p role="status">Opening study history…</p></Panel>:error?<Panel><p role="alert">{error}</p></Panel>:<>

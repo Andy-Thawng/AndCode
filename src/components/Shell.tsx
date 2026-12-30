@@ -20,7 +20,7 @@ export function Shell({children}:{children:ReactNode}){
   const path=useLocation()
   const main=useRef<HTMLElement>(null)
   const menu=useRef<HTMLDialogElement>(null),[moreOpen,setMoreOpen]=useState(false)
-  const moreActive=['/lab','/progress','/settings','/sync'].includes(path.pathname)
+  const moreActive=['/lab','/progress','/settings','/sync','/evaluation'].includes(path.pathname)
   function closeMore(){if(menu.current?.open)menu.current.close()}
   useEffect(()=>{const mq=matchMedia('(min-width:1024px)');const change=()=>{if(mq.matches)closeMore()};mq.addEventListener('change',change);return()=>mq.removeEventListener('change',change)},[])
   const previous=useRef(path.pathname)
@@ -38,7 +38,7 @@ export function Shell({children}:{children:ReactNode}){
   },[prefs.palette,prefs.appearance,prefs.reducedMotion])
   useEffect(()=>{
     const item=nav.find(n=>n.to===path.pathname||(n.to==='/learn'||n.to==='/practice'||n.to==='/review'||n.to==='/exams')&&path.pathname.startsWith(n.to+'/'))
-    document.title=(path.pathname==='/sync'?'Device sync':item?.name??'Page not found')+' · AndCode'
+    document.title=(path.pathname==='/sync'?'Device sync':path.pathname==='/evaluation'?'Learning evaluation':item?.name??'Page not found')+' · AndCode'
     if(previous.current!==path.pathname){closeMore();window.scrollTo(0,0);main.current?.focus({preventScroll:true});previous.current=path.pathname}
   },[path.pathname])
   return <>
@@ -48,7 +48,7 @@ export function Shell({children}:{children:ReactNode}){
       <nav aria-label="Main navigation" className="sidebar-nav">
         {nav.map(n=><NavLink key={n.to} to={n.to} end={n.to==='/'} className={({isActive})=>'nav-item'+(isActive?' active':'')}><n.icon size={20} aria-hidden="true"/><span>{n.name}</span><ChevronRight className="nav-chevron" size={15} aria-hidden="true"/></NavLink>)}
       </nav>
-      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.25.0</small></div>
+      <div className="sidebar-footer"><span className="connection"><span className={'connection-dot '+(pwa.online?'online':'')}/>{pwa.online?'Online':'Offline'}</span><small>AndCode v1.27.0</small></div>
     </aside>
     <div className="workspace">
       <header className="topbar">

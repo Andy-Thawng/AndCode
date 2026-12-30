@@ -427,3 +427,22 @@ html:has(.exam-timer-panel){scroll-padding-block-start:185px}
  .metric-grid:not(.analytics-metrics) .metric{overflow-wrap:anywhere}
 }
 @media(max-height:540px){.exam-timer-panel{position:static}html:has(.exam-timer-panel){scroll-padding-block-start:0}}
+
+/* Phase 6.3: learning evaluation follows the existing theme and mobile layout. */
+.evaluation-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.evaluation-filters label,.evaluation-form label{display:grid;gap:6px;min-width:0}
+.evaluation-filters input{width:100%;min-width:0;min-height:44px;background:var(--panel);border:1px solid var(--control-line);border-radius:10px;padding:9px 12px;font:inherit}
+.evaluation-feedback{width:100%;margin-top:8px;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.evaluation-feedback summary{cursor:pointer;font-weight:650;min-height:44px;padding-block:8px;line-height:1.4}
+.evaluation-feedback p{overflow-wrap:anywhere}
+.evaluation-form{display:grid;gap:12px;min-width:0;padding-block:8px}
+.evaluation-form textarea{width:100%;min-width:0;resize:vertical;color:var(--ink);background:var(--panel);border:1px solid var(--control-line);border-radius:10px;padding:10px;font-family:inherit;font-size:inherit;line-height:1.5}
+.evaluation-form textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.evaluation-note-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.evaluation-note>div{width:100%}
+.number-support{margin:12px 0;display:block}
+.number-support h3,.number-support p,.number-support .table-wrap{margin-top:10px}
+.number-support .table-wrap{overflow-x:auto;max-width:100%}
+.number-support table{border-collapse:collapse;width:100%}
+.number-support th,.number-support td{padding:8px 7px;border:1px solid var(--line);text-align:start}
+@media(max-width:599px){.evaluation-form textarea{font-size:16px}}
